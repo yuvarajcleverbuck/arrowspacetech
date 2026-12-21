@@ -1,0 +1,291 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --navy-900: #142D49;
+    --navy-800: #1B3B60;
+    --blue-600: #2563A6;
+    --blue-700: #1D4E83;
+    --blue-50: #EAF3FB;
+    --slate-bg: #F5F7FA;
+    --text-main: #263445;
+    --text-muted: #667487;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--slate-bg);
+    color: var(--text-main);
+  }
+
+  /* Accessible focus indicators */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #2563A6;
+    outline-offset: 2px;
+  }
+}
+
+/* ==========================================================================
+   Shared Corporate Motion Utilities & Interactive Polish
+   ========================================================================== */
+
+.corp-card {
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease,
+    background-color 220ms ease;
+}
+
+@media (hover: hover) {
+  .corp-card:hover {
+    transform: translate3d(0, -3px, 0);
+  }
+}
+
+.corp-btn {
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.corp-btn:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.corp-arrow {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .group:hover .corp-arrow-right,
+  button:hover .corp-arrow-right,
+  a:hover .corp-arrow-right {
+    transform: translate3d(3px, 0, 0);
+  }
+
+  .group:hover .corp-arrow-diag,
+  button:hover .corp-arrow-diag,
+  a:hover .corp-arrow-diag {
+    transform: translate3d(2px, -2px, 0);
+  }
+}
+
+.corp-nav-link {
+  position: relative;
+}
+
+.corp-nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.25rem;
+  height: 2px;
+  border-radius: 1px;
+  background-color: #2563A6;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.corp-nav-link[data-active='true']::after {
+  transform: scaleX(1);
+}
+
+@media (hover: hover) {
+  .corp-nav-link:hover::after,
+  .corp-nav-link:focus-visible::after {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes heroAmbientDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.34;
+  }
+  50% {
+    transform: translate3d(-14px, 10px, 0) scale(1.04);
+    opacity: 0.44;
+  }
+}
+
+.hero-ambient-drift {
+  animation: heroAmbientDrift 16s ease-in-out infinite;
+}
+
+@keyframes aiNodePulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes aiDataFlow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -128;
+  }
+}
+
+@keyframes aiRouteFlow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -64;
+  }
+}
+
+@keyframes aiRouteFlowReverse {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 64;
+  }
+}
+
+.ai-node-pulse {
+  animation: aiNodePulse 3.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.ai-node-ring {
+  animation: mapMarkerPulse 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.ai-data-flow {
+  animation: aiDataFlow 5.5s linear infinite;
+}
+
+.ai-route-flow {
+  animation: aiRouteFlow 3.4s linear infinite;
+}
+
+.ai-route-flow-slow {
+  animation: aiRouteFlowReverse 5.2s linear infinite;
+}
+
+.splash-paused .ai-node-pulse,
+.splash-paused .ai-node-ring,
+.splash-paused .ai-data-flow,
+.splash-paused .ai-route-flow,
+.splash-paused .ai-route-flow-slow {
+  animation-play-state: paused !important;
+}
+
+@keyframes mapMarkerPulse {
+  0% {
+    opacity: 0.75;
+    transform: scale(0.95);
+  }
+  70% {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+
+@keyframes mapMarkerBlink {
+  0%, 100% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.14);
+  }
+}
+
+@keyframes mapRouteFlow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -56;
+  }
+}
+
+.global-marker-ring {
+  animation: mapMarkerPulse 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.global-marker-ring-delayed {
+  animation: mapMarkerPulse 2.8s cubic-bezier(0.22, 1, 0.36, 1) 1.4s infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.global-marker-core {
+  animation: mapMarkerBlink 2.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.global-route-flow {
+  animation: mapRouteFlow 3.6s linear infinite;
+}
+
+@media (max-width: 639px) {
+  .hero-ambient-drift {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .corp-card,
+  .corp-btn,
+  .corp-arrow,
+  .corp-nav-link::after {
+    transition: none !important;
+  }
+
+  .corp-card:hover,
+  .corp-btn:active:not(:disabled) {
+    transform: none !important;
+  }
+
+  .hero-ambient-drift,
+  .ai-node-pulse,
+  .ai-node-ring,
+  .ai-data-flow,
+  .ai-route-flow,
+  .ai-route-flow-slow,
+  .global-marker-ring,
+  .global-marker-ring-delayed,
+  .global-marker-core,
+  .global-route-flow {
+    animation: none !important;
+  }
+
+  .global-marker-ring,
+  .global-marker-ring-delayed {
+    opacity: 0.32;
+    transform: scale(1.55);
+  }
+}
+
+
