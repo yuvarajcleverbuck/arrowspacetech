@@ -303,8 +303,8 @@
 
 /* Title scanner: light sweeping down the record */
 @keyframes scan {
-  from { top: 0; }
-  to { top: calc(100% + 4rem); }
+  from { transform: translateY(0); }
+  to { transform: translateY(calc(100% + 4rem)); }
 }
 
 /* Countdown bar under the selected rebar photo */
@@ -315,11 +315,17 @@
 
 /* "How We Work": light flowing along the process line */
 @keyframes flow-x {
-  from { left: -20%; }
-  to { left: 100%; }
+  from { transform: translateX(-100%); }
+  to { transform: translateX(500%); }
 }
 
 @keyframes flow-y {
-  from { top: -50%; }
-  to { top: 100%; }
+  from { transform: translateY(-100%); }
+  to { transform: translateY(200%); }
+}
+
+/* Sections outside the screen keep still, so they cost nothing while scrolling */
+.is-offscreen,
+.is-offscreen * {
+  animation-play-state: paused !important;
 }

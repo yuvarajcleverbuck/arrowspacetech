@@ -1,3 +1,4 @@
+import { runWhenStill } from '../performance';
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useInView, useReducedMotion } from 'motion/react';
 import {
@@ -68,8 +69,7 @@ export const AboutTransform: React.FC<{ onNavigate: (page: PageId) => void }> = 
   // Keeps walking through the threads; pointing at a row moves it there.
   useEffect(() => {
     if (!running) return;
-    const timer = window.setTimeout(() => setActive((i) => (i + 1) % THREADS.length), 2600);
-    return () => window.clearTimeout(timer);
+    return runWhenStill(() => setActive((i) => (i + 1) % THREADS.length), 2600);
   }, [running, active]);
 
   return (
@@ -193,7 +193,9 @@ export const AboutTransform: React.FC<{ onNavigate: (page: PageId) => void }> = 
             ))}
 
             {/* The logo where it gets worked out */}
-            <SplashEmblem className="relative w-44 h-auto overflow-visible drop-shadow-[0_0_14px_rgba(56,189,248,0.45)]" />
+            {/* A painted halo, far cheaper than a glow filter on a moving drawing */}
+            <span aria-hidden="true" className="absolute w-64 h-52 bg-[radial-gradient(closest-side,rgba(56,189,248,0.22),transparent)]" />
+            <SplashEmblem className="relative w-44 h-auto overflow-visible" />
           </div>
         </div>
       </div>

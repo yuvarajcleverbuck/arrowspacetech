@@ -1,3 +1,4 @@
+import { runWhenStill } from '../performance';
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useInView, useReducedMotion } from 'motion/react';
 import { ArrowRight, Check, Pause, Play } from 'lucide-react';
@@ -33,8 +34,7 @@ export const RebarShowcase: React.FC<RebarShowcaseProps> = ({ onNavigate }) => {
   // Tours the services. A click jumps there and restarts the countdown; only the button pauses.
   useEffect(() => {
     if (!running) return;
-    const timer = window.setTimeout(() => setActive((i) => (i + 1) % LEGACY_REBAR_OFFERINGS.length), SECONDS * 1000);
-    return () => window.clearTimeout(timer);
+    return runWhenStill(() => setActive((i) => (i + 1) % LEGACY_REBAR_OFFERINGS.length), SECONDS * 1000);
   }, [running, active]);
 
   return (
@@ -87,7 +87,7 @@ export const RebarShowcase: React.FC<RebarShowcaseProps> = ({ onNavigate }) => {
                   {HIGHLIGHTS[offering.id]?.map((point) => (
                     <li
                       key={point}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 backdrop-blur-sm px-3 py-1 text-xs"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs"
                     >
                       <Check className="w-3.5 h-3.5 text-[#67E8F9]" aria-hidden="true" />
                       {point}

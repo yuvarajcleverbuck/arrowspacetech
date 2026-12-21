@@ -473,7 +473,7 @@ export const GlobalPresenceSection: React.FC<GlobalPresenceSectionProps> = ({ on
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2, ease: CORPORATE_EASE }}
               onClick={() => setSelectedHub(null)}
-              className="fixed inset-0 bg-[#0F2035]/70 backdrop-blur-[2px]"
+              className="fixed inset-0 bg-[#0F2035]/70"
             />
 
             {/* Dialog Card */}

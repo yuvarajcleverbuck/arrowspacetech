@@ -1,3 +1,4 @@
+import { runWhenStill } from '../performance';
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useInView, useReducedMotion } from 'motion/react';
 import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
@@ -57,8 +58,7 @@ export const StructureCards: React.FC<{ onNavigate: (page: PageId) => void }> = 
   // Slides on by itself and loops; arrows and swipes just restart the countdown.
   useEffect(() => {
     if (!running) return;
-    const timer = window.setTimeout(() => goTo(view.index + 1), 3000);
-    return () => window.clearTimeout(timer);
+    return runWhenStill(() => goTo(view.index + 1), 3000);
   }, [running, view.index, view.stops]);
 
   const arrow =

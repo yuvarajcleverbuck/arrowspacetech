@@ -1,3 +1,4 @@
+import { isScrolling } from '../performance';
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { PageLink } from './PageLink';
 import { AnimatePresence, motion } from 'motion/react';
@@ -52,6 +53,7 @@ export const ImageCarousel: React.FC<ImageCarouselProps> = ({ slides, onNavigate
     }
 
     const timer = window.setInterval(() => {
+      if (isScrolling()) return;
       goToNext();
     }, 3000);
 

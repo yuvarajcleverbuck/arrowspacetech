@@ -6,6 +6,7 @@ import { getPageMetadata } from './seo';
 import { SITE_URL, pagePath, readLocation } from './routes';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
+import { useCalmScrolling } from './performance';
 import { PageTransition } from './components/MotionPrimitives';
 import { SvgSplashScreen } from './components/SvgSplashScreen';
 import { HomePage } from './pages/HomePage';
@@ -17,6 +18,7 @@ const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ defa
 const LegalPage = lazy(() => import('./pages/LegalPage').then((m) => ({ default: m.LegalPage })));
 
 export default function App() {
+  useCalmScrolling();
   const [currentPage, setCurrentPage] = useState<PageId>(readLocation);
   const [quoteCategory, setQuoteCategory] = useState<ServiceCategory>('software-ai');
   const [showSplash, setShowSplash] = useState<boolean>(() => typeof window !== 'undefined');

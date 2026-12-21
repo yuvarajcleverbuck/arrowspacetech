@@ -1,3 +1,4 @@
+import { runWhenStill } from '../performance';
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useInView, useReducedMotion } from 'motion/react';
 import { Pause, Play } from 'lucide-react';
@@ -35,8 +36,7 @@ export const IndustrySwitchboard: React.FC<IndustrySwitchboardProps> = ({ getIco
   // On desktop, opens the industries one by one. Pointing holds the current one; it carries on afterwards.
   useEffect(() => {
     if (!running) return;
-    const timer = window.setTimeout(() => setActive((i) => (i + 1) % HOMEPAGE_INDUSTRIES.length), 3500);
-    return () => window.clearTimeout(timer);
+    return runWhenStill(() => setActive((i) => (i + 1) % HOMEPAGE_INDUSTRIES.length), 3500);
   }, [running, active]);
 
   return (

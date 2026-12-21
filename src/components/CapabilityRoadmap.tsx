@@ -57,7 +57,7 @@ export const CapabilityRoadmap: React.FC<CapabilityRoadmapProps> = ({ selected, 
             {/* Line flowing on to the next stage */}
             {idx < STAGES.length - 1 && (
               <span aria-hidden="true" className="absolute left-[1.0625rem] top-9 bottom-0 sm:top-1/2 sm:bottom-auto sm:h-full w-0.5 overflow-hidden bg-[#BFDBFE]">
-                <span className="absolute inset-x-0 h-1/2 bg-gradient-to-b from-transparent to-[#2563A6] motion-safe:animate-[flow-y_1.8s_linear_infinite] motion-reduce:hidden" />
+                <span className="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-transparent to-[#2563A6] motion-safe:animate-[flow-y_1.8s_linear_infinite] motion-reduce:hidden" />
               </span>
             )}
               <span className="relative w-9 h-9 rounded-full bg-[#142D49] text-white flex items-center justify-center ring-4 ring-[#F8FAFC]">

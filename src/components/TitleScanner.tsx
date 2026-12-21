@@ -1,3 +1,4 @@
+import { runWhenStill } from '../performance';
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useInView, useReducedMotion } from 'motion/react';
 import { Check, FileSignature, Landmark, Pause, Play, Repeat, ScanSearch, Stamp } from 'lucide-react';
@@ -45,8 +46,7 @@ export const TitleScanner: React.FC = () => {
   // Tours the chain. A click jumps there and restarts the countdown; only the button pauses.
   useEffect(() => {
     if (!running) return;
-    const timer = window.setTimeout(() => setActive((i) => (i + 1) % RECORDS.length), 3000);
-    return () => window.clearTimeout(timer);
+    return runWhenStill(() => setActive((i) => (i + 1) % RECORDS.length), 3000);
   }, [running, active]);
 
   const complete = active === RECORDS.length - 1;
@@ -68,9 +68,11 @@ export const TitleScanner: React.FC = () => {
       {!reduceMotion && (
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 h-16 -mt-16 bg-gradient-to-b from-transparent to-[#22D3EE]/25 border-b border-[#67E8F9]/70 pointer-events-none animate-[scan_4s_linear_infinite]"
+          className="absolute inset-0 pointer-events-none animate-[scan_4s_linear_infinite]"
           style={{ animationPlayState: running ? 'running' : 'paused' }}
-        />
+        >
+          <div className="absolute inset-x-0 -top-16 h-16 bg-gradient-to-b from-transparent to-[#22D3EE]/25 border-b border-[#67E8F9]/70" />
+        </div>
       )}
 
       <div className="relative">

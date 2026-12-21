@@ -58,7 +58,7 @@ export const ProcessFlow: React.FC = () => {
           />
           {/* Light that keeps flowing from first stage to last */}
           <span className="absolute inset-x-0 -top-px h-1 overflow-hidden">
-            <span className="absolute inset-y-0 w-1/5 rounded-full bg-gradient-to-r from-transparent via-[#67E8F9] to-white motion-safe:animate-[flow-x_2.8s_linear_infinite] motion-reduce:hidden" />
+            <span className="absolute inset-y-0 left-0 w-1/5 rounded-full bg-gradient-to-r from-transparent via-[#67E8F9] to-white motion-safe:animate-[flow-x_2.8s_linear_infinite] motion-reduce:hidden" />
           </span>
         </li>
 
@@ -78,7 +78,7 @@ export const ProcessFlow: React.FC = () => {
               {idx < last && (
                 <span aria-hidden="true" className="lg:hidden absolute left-6 top-12 bottom-0 w-0.5 overflow-hidden bg-white/15">
                   <span
-                    className="absolute inset-x-0 h-1/2 bg-gradient-to-b from-transparent via-[#67E8F9] to-white motion-safe:animate-[flow-y_1.8s_linear_infinite] motion-reduce:hidden"
+                    className="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-transparent via-[#67E8F9] to-white motion-safe:animate-[flow-y_1.8s_linear_infinite] motion-reduce:hidden"
                     style={{ animationDelay: `${idx * 0.45}s` }}
                   />
                 </span>

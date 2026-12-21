@@ -1,3 +1,4 @@
+import { isScrolling } from '../performance';
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useInView, useReducedMotion } from 'motion/react';
 import { Globe2, Pause, Play, ScanSearch, ShieldCheck, Workflow } from 'lucide-react';
@@ -71,7 +72,7 @@ export const WhyChoose: React.FC = () => {
   // The core walks through the four strengths until someone takes over.
   useEffect(() => {
     if (!running || hovering) return;
-    const timer = window.setInterval(() => setActive((i) => (i + 1) % PILLARS.length), 3000);
+    const timer = window.setInterval(() => !isScrolling() && setActive((i) => (i + 1) % PILLARS.length), 3000);
     return () => window.clearInterval(timer);
   }, [running, hovering]);
 
@@ -83,8 +84,8 @@ export const WhyChoose: React.FC = () => {
     <section className="relative overflow-hidden bg-[#0B1C31] text-white py-12 sm:py-14">
       {/* Drifting aurora and a fading grid */}
       <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
-        <div className="absolute -top-40 left-1/4 w-[34rem] h-[34rem] rounded-full bg-[#2563A6]/35 blur-[110px] motion-safe:animate-[drift_14s_ease-in-out_infinite_alternate]" style={playState} />
-        <div className="absolute -bottom-52 right-1/5 w-[30rem] h-[30rem] rounded-full bg-[#22D3EE]/20 blur-[120px] motion-safe:animate-[drift_18s_ease-in-out_infinite_alternate-reverse]" style={playState} />
+        <div className="absolute -top-40 left-1/4 w-[34rem] h-[34rem] rounded-full bg-[radial-gradient(closest-side,rgba(37,99,166,0.45),transparent)] scale-125 motion-safe:animate-[drift_14s_ease-in-out_infinite_alternate]" style={playState} />
+        <div className="absolute -bottom-52 right-1/5 w-[30rem] h-[30rem] rounded-full bg-[radial-gradient(closest-side,rgba(34,211,238,0.22),transparent)] motion-safe:animate-[drift_18s_ease-in-out_infinite_alternate-reverse]" style={playState} />
         <div className="absolute inset-0 opacity-[0.09] bg-[linear-gradient(#90CDF4_1px,transparent_1px),linear-gradient(90deg,#90CDF4_1px,transparent_1px)] [background-size:40px_40px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
       </div>
 
@@ -129,7 +130,7 @@ export const WhyChoose: React.FC = () => {
                       stroke="#67E8F9"
                       strokeWidth="4"
                       strokeDasharray="14 86"
-                      className="motion-safe:animate-[beam_1.5s_linear_infinite] drop-shadow-[0_0_6px_#22D3EE]"
+                      className="motion-safe:animate-[beam_1.5s_linear_infinite]"
                       style={playState}
                     />
                   )}

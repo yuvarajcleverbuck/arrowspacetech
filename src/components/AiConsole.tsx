@@ -1,3 +1,4 @@
+import { runWhenStill } from '../performance';
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useInView, useReducedMotion } from 'motion/react';
 import { ArrowRight, Pause, Play } from 'lucide-react';
@@ -93,8 +94,7 @@ export const AiConsole: React.FC<AiConsoleProps> = ({ onNavigate, getIcon }) => 
   // Tours the services. A click jumps there and restarts the countdown; only the button pauses.
   useEffect(() => {
     if (!running) return;
-    const timer = window.setTimeout(() => setActive((i) => (i + 1) % AI_SOFTWARE_HIGHLIGHTS.length), 4500);
-    return () => window.clearTimeout(timer);
+    return runWhenStill(() => setActive((i) => (i + 1) % AI_SOFTWARE_HIGHLIGHTS.length), 4500);
   }, [running, active]);
 
   return (
