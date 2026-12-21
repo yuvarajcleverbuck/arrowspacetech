@@ -94,10 +94,6 @@ export const CapabilityRoadmap: React.FC<CapabilityRoadmapProps> = ({ selected, 
         ))}
       </ol>
 
-      {/* Phones have no right-hand card beside the roadmap, so the description stays here */}
-      <div className="lg:hidden mt-4">
-        <CapabilityDetail selected={selected} />
-      </div>
     </div>
   );
 };

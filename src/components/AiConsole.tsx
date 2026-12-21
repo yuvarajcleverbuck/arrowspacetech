@@ -243,7 +243,7 @@ export const AiConsole: React.FC<AiConsoleProps> = ({ onNavigate, getIcon }) => 
               intelligent digital operations, connect AI to your existing software, and build for scale.
             </p>
           </div>
-          <div className="hidden lg:block" aria-live="polite">
+          <div aria-live="polite">
             <CapabilityDetail selected={capability} dark />
           </div>
           <PageLink

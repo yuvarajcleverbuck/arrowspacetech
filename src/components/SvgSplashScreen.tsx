@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useMotionValue, useTransform } from 'motion/react';
 import { CORPORATE_EASE } from './MotionPrimitives';
+import { BrainCircuit, Building2, Code2, FileCheck2 } from 'lucide-react';
 
 interface SvgSplashScreenProps {
   onComplete: () => void;
@@ -267,7 +268,7 @@ export const SvgSplashScreen: React.FC<SvgSplashScreenProps> = ({ onComplete }) 
 
             {/* Mobile / Portrait Gold Structural PCB Accent Track Aligned With Arrow Tip */}
             <g stroke="url(#splashGoldTrace)" strokeWidth="1.2" strokeOpacity="0.46" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M 309 316 L 385 240 V 140 L 435 90" />
+              <path d="M 319.8 301.2 L 385 234 V 140 L 435 90" />
               <path d="M 45 565 H 145 L 195 515" />
             </g>
 
@@ -305,7 +306,7 @@ export const SvgSplashScreen: React.FC<SvgSplashScreenProps> = ({ onComplete }) 
               className="ai-route-flow-slow"
               opacity="0.78"
             >
-              <path d="M 435 90 L 385 140 V 240 L 309 316" />
+              <path d="M 435 90 L 385 140 V 234 L 319.8 301.2" />
               <path d="M 20 360 H 115 L 145 330 H 180" />
             </g>
 
@@ -334,7 +335,7 @@ export const SvgSplashScreen: React.FC<SvgSplashScreenProps> = ({ onComplete }) 
 
             {/* Desktop Subtle Gold Structural PCB Accent Tracks */}
             <g stroke="url(#splashGoldTrace)" strokeWidth="1.2" strokeOpacity="0.46" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M 801 274 L 921 154 H 1125 L 1190 89 H 1340" />
+              <path d="M 812.7 256.7 L 912 154 H 1125 L 1190 89 H 1340" />
               <path d="M 150 560 H 335 L 430 465" />
               <path d="M 75 480 H 400 L 505 375" />
             </g>
@@ -373,7 +374,7 @@ export const SvgSplashScreen: React.FC<SvgSplashScreenProps> = ({ onComplete }) 
               className="ai-route-flow-slow"
               opacity="0.78"
             >
-              <path d="M 1340 89 H 1190 L 1125 154 H 921 L 801 274" />
+              <path d="M 1340 89 H 1190 L 1125 154 H 912 L 812.7 256.7" />
               <path d="M 60 330 H 310 L 350 290 H 525 L 570 335 H 637" />
             </g>
 
@@ -385,8 +386,8 @@ export const SvgSplashScreen: React.FC<SvgSplashScreenProps> = ({ onComplete }) 
               <circle cx="1365" cy="480" r="3" fill="#90CDF4" fillOpacity="0.65" />
               <circle cx="60" cy="330" r="2.5" fill="#90CDF4" fillOpacity="0.45" />
               <circle cx="1380" cy="304" r="2.5" fill="#90CDF4" fillOpacity="0.45" />
-              <circle cx="921" cy="154" r="5" fill="#FDE68A" className="ai-node-pulse" style={{ animationDelay: '0.3s' }} />
-              <circle cx="921" cy="154" r="10.5" fill="none" stroke="#FDE68A" strokeOpacity="0.55" strokeWidth="1.3" className="ai-node-ring" />
+              <circle cx="912" cy="154" r="5" fill="#FDE68A" className="ai-node-pulse" style={{ animationDelay: '0.3s' }} />
+              <circle cx="912" cy="154" r="10.5" fill="none" stroke="#FDE68A" strokeOpacity="0.55" strokeWidth="1.3" className="ai-node-ring" />
             </g>
           </>
         )}
@@ -541,9 +542,9 @@ export const SvgSplashScreen: React.FC<SvgSplashScreenProps> = ({ onComplete }) 
               <circle cx="56" cy="38" r="2.6" />
             </g>
 
-            {/* Aligned 45° Collinear Diagonal Upward Arrow: (-32, 56) -> (66, -42) */}
+            {/* Aligned 45° Collinear Diagonal Upward Arrow: (-32, 56) -> (76, -56) */}
             <motion.path
-              d="M -32 56 L 51.9 -27.9"
+              d="M -32 56 L 60 -39.5"
               stroke="#38BDF8"
               strokeWidth="12"
               strokeOpacity="0.24"
@@ -551,14 +552,14 @@ export const SvgSplashScreen: React.FC<SvgSplashScreenProps> = ({ onComplete }) 
               style={{ pathLength: arrowDrawMV }}
             />
             <motion.path
-              d="M -32 56 L 51.9 -27.9"
+              d="M -32 56 L 60 -39.5"
               stroke="url(#splashArrowStroke)"
               strokeWidth="5.4"
               strokeLinecap="round"
               style={{ pathLength: arrowDrawMV }}
             />
             <path
-              d="M -32 56 L 51.9 -27.9"
+              d="M -32 56 L 60 -39.5"
               stroke="#E0F2FE"
               strokeWidth="2.2"
               strokeDasharray="4 12"
@@ -566,11 +567,11 @@ export const SvgSplashScreen: React.FC<SvgSplashScreenProps> = ({ onComplete }) 
               className="ai-route-flow"
             />
             <motion.polygon
-              points="66,-42 39.8,-34.2 58.2,-15.8"
+              points="76,-56 45.7,-46.9 55.2,-41.9 63,-36 67.8,-26.7"
               fill="#BAE6FD"
               stroke="#E0F2FE"
-              strokeWidth="1.2"
-              strokeLinejoin="round"
+              strokeWidth="0.8"
+              strokeLinejoin="miter"
               style={{ opacity: arrowHeadOpacityMV }}
             />
 
@@ -583,7 +584,7 @@ export const SvgSplashScreen: React.FC<SvgSplashScreenProps> = ({ onComplete }) 
 
         {/* 4 Arrowspace Core Service Icons Gliding Along Circuit Traces to Ignite the Emblem */}
         <g key={isCompactViewport ? 'compact-icons' : 'wide-icons'}>
-          {/* 1. AI Development & Agentic AI — AI Neural Microchip */}
+          {/* 1. AI Development & Agentic AI — AI brain circuit */}
           <motion.g
             style={{
               x: icon1X,
@@ -596,16 +597,11 @@ export const SvgSplashScreen: React.FC<SvgSplashScreenProps> = ({ onComplete }) 
             <g transform={`scale(${badgeScale})`}>
               <circle r="24.5" fill="#071526" fillOpacity="0.92" stroke="#38BDF8" strokeOpacity="0.34" strokeWidth="1" />
               <circle r="18" fill="url(#splashBadgeFill)" stroke="url(#splashEmblemStroke)" strokeWidth="1.5" />
-              <g stroke="#E0F2FE" strokeWidth="1.45" strokeLinecap="round" strokeLinejoin="round" fill="none">
-                <rect x="-5" y="-5" width="10" height="10" rx="2" />
-                <path d="M -2.2 -5 V -8 M 2.2 -5 V -8 M -2.2 5 V 8 M 2.2 5 V 8" stroke="#7DD3FC" />
-                <path d="M -5 -2.2 H -8 M -5 2.2 H -8 M 5 -2.2 H 8 M 5 2.2 H 8" stroke="#7DD3FC" />
-                <path d="M 0 -2.9 L 0.85 -0.85 L 2.9 0 L 0.85 0.85 L 0 2.9 L -0.85 0.85 L -2.9 0 L -0.85 -0.85 Z" fill="#FDE68A" stroke="none" />
-              </g>
+              <BrainCircuit x={-10.5} y={-10.5} width={21} height={21} color="#E0F2FE" strokeWidth={1.8} />
             </g>
           </motion.g>
 
-          {/* 2. Web, Mobile & Software Consulting — Application Code Window */}
+          {/* 2. Web, Mobile & Software Consulting — Code */}
           <motion.g
             style={{
               x: icon2X,
@@ -618,17 +614,11 @@ export const SvgSplashScreen: React.FC<SvgSplashScreenProps> = ({ onComplete }) 
             <g transform={`scale(${badgeScale})`}>
               <circle r="24.5" fill="#071526" fillOpacity="0.92" stroke="#38BDF8" strokeOpacity="0.34" strokeWidth="1" />
               <circle r="18" fill="url(#splashBadgeFill)" stroke="url(#splashEmblemStroke)" strokeWidth="1.5" />
-              <g stroke="#E0F2FE" strokeWidth="1.45" strokeLinecap="round" strokeLinejoin="round" fill="none">
-                <rect x="-8" y="-6.5" width="16" height="13" rx="2.2" stroke="#7DD3FC" />
-                <path d="M -8 -2.8 H 8" stroke="#7DD3FC" strokeWidth="1.2" />
-                <path d="M -2.9 0.5 L -5.1 2.6 L -2.9 4.7" />
-                <path d="M 2.9 0.5 L 5.1 2.6 L 2.9 4.7" />
-                <path d="M 0.9 0.1 L -0.9 5.1" stroke="#FDE68A" />
-              </g>
+              <Code2 x={-10.5} y={-10.5} width={21} height={21} color="#E0F2FE" strokeWidth={1.8} />
             </g>
           </motion.g>
 
-          {/* 3. Construction – Rebar Detailing & Estimation — Structural Rebar Mesh */}
+          {/* 3. Construction – Rebar Detailing & Estimation — Building */}
           <motion.g
             style={{
               x: icon3X,
@@ -641,18 +631,11 @@ export const SvgSplashScreen: React.FC<SvgSplashScreenProps> = ({ onComplete }) 
             <g transform={`scale(${badgeScale})`}>
               <circle r="24.5" fill="#071526" fillOpacity="0.92" stroke="#38BDF8" strokeOpacity="0.34" strokeWidth="1" />
               <circle r="18" fill="url(#splashBadgeFill)" stroke="url(#splashEmblemStroke)" strokeWidth="1.5" />
-              <g stroke="#E0F2FE" strokeWidth="1.65" strokeLinecap="round" fill="none">
-                <path d="M -7.5 -3 H 7.5 M -7.5 3 H 7.5" />
-                <path d="M -3 -7.5 V 7.5 M 3 -7.5 V 7.5" stroke="#7DD3FC" />
-                <circle cx="-3" cy="-3" r="1.55" fill="#FDE68A" stroke="none" />
-                <circle cx="3" cy="-3" r="1.55" fill="#FDE68A" stroke="none" />
-                <circle cx="-3" cy="3" r="1.55" fill="#FDE68A" stroke="none" />
-                <circle cx="3" cy="3" r="1.55" fill="#FDE68A" stroke="none" />
-              </g>
+              <Building2 x={-10.5} y={-10.5} width={21} height={21} color="#E0F2FE" strokeWidth={1.8} />
             </g>
           </motion.g>
 
-          {/* 4. Property Title Services — Verified Title Deed & Seal */}
+          {/* 4. Property Title Services — Verified document */}
           <motion.g
             style={{
               x: icon4X,
@@ -665,13 +648,7 @@ export const SvgSplashScreen: React.FC<SvgSplashScreenProps> = ({ onComplete }) 
             <g transform={`scale(${badgeScale})`}>
               <circle r="24.5" fill="#071526" fillOpacity="0.92" stroke="#38BDF8" strokeOpacity="0.34" strokeWidth="1" />
               <circle r="18" fill="url(#splashBadgeFill)" stroke="url(#splashEmblemStroke)" strokeWidth="1.5" />
-              <g stroke="#E0F2FE" strokeWidth="1.45" strokeLinecap="round" strokeLinejoin="round" fill="none">
-                <path d="M -5.8 -7.5 H 1.8 L 5.2 -4.1 V 7.5 H -5.8 Z" />
-                <path d="M 1.8 -7.5 V -4.1 H 5.2" />
-                <path d="M -3.2 -1.2 H 2.4 M -3.2 1.8 H 0.4" stroke="#7DD3FC" />
-                <circle cx="3.6" cy="4.4" r="3" fill="#09192E" stroke="#FDE68A" strokeWidth="1.4" />
-                <path d="M 2.3 4.4 L 3.25 5.35 L 5 3.45" stroke="#FDE68A" strokeWidth="1.35" />
-              </g>
+              <FileCheck2 x={-10.5} y={-10.5} width={21} height={21} color="#E0F2FE" strokeWidth={1.8} />
             </g>
           </motion.g>
         </g>
