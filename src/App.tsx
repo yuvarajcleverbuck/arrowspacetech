@@ -108,7 +108,13 @@ export default function App() {
             <main id="main-content" className="flex-1 focus:outline-none" tabIndex={-1}>
               <PageTransition pageKey={currentPage}>
                 <Suspense fallback={<div className="min-h-screen" />}>
-                {currentPage === 'home' && <HomePage onNavigate={handleNavigate} />}
+                {currentPage === 'home' && <HomePage
+                    onNavigate={handleNavigate}
+                    onRequestQuote={(category) => {
+                      setQuoteCategory(category);
+                      handleNavigate('quote');
+                    }}
+                  />}
                 {currentPage === 'about' && <AboutPage onNavigate={handleNavigate} />}
 
                 {/* AI & Software Consulting Service Pages */}

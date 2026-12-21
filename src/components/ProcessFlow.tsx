@@ -56,6 +56,10 @@ export const ProcessFlow: React.FC = () => {
             animate={{ scaleX: reach / last }}
             transition={rail}
           />
+          {/* Light that keeps flowing from first stage to last */}
+          <span className="absolute inset-x-0 -top-px h-1 overflow-hidden">
+            <span className="absolute inset-y-0 w-1/5 rounded-full bg-gradient-to-r from-transparent via-[#67E8F9] to-white motion-safe:animate-[flow-x_2.8s_linear_infinite] motion-reduce:hidden" />
+          </span>
         </li>
 
         {HOW_WE_WORK_STEPS.map((step, idx) => {
@@ -72,7 +76,12 @@ export const ProcessFlow: React.FC = () => {
             >
               {/* Mobile / tablet rail segment */}
               {idx < last && (
-                <span aria-hidden="true" className="lg:hidden absolute left-6 top-12 bottom-0 w-0.5 bg-white/15" />
+                <span aria-hidden="true" className="lg:hidden absolute left-6 top-12 bottom-0 w-0.5 overflow-hidden bg-white/15">
+                  <span
+                    className="absolute inset-x-0 h-1/2 bg-gradient-to-b from-transparent via-[#67E8F9] to-white motion-safe:animate-[flow-y_1.8s_linear_infinite] motion-reduce:hidden"
+                    style={{ animationDelay: `${idx * 0.45}s` }}
+                  />
+                </span>
               )}
 
               <div

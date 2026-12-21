@@ -300,3 +300,26 @@
   from { transform: translate3d(-60px, 0, 0) scale(1); }
   to { transform: translate3d(80px, 30px, 0) scale(1.15); }
 }
+
+/* Title scanner: light sweeping down the record */
+@keyframes scan {
+  from { top: 0; }
+  to { top: calc(100% + 4rem); }
+}
+
+/* Countdown bar under the selected rebar photo */
+@keyframes fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* "How We Work": light flowing along the process line */
+@keyframes flow-x {
+  from { left: -20%; }
+  to { left: 100%; }
+}
+
+@keyframes flow-y {
+  from { top: -50%; }
+  to { top: 100%; }
+}

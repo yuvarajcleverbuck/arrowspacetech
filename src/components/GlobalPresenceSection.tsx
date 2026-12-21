@@ -215,12 +215,12 @@ export const GlobalPresenceSection: React.FC<GlobalPresenceSectionProps> = ({ on
             </div>
 
             {/* Distinct, shape-coded hub selector controls (non-hue-only differentiation + mobile-readable labels) */}
-            <div className="flex flex-wrap items-center gap-2 text-xs">
+            <div className="flex items-center gap-2 text-[11px] sm:text-xs">
               <button
                 type="button"
                 onClick={() => toggleHubSelection('usa')}
                 aria-pressed={selectedHub === 'usa'}
-                className={`corp-btn inline-flex items-center gap-2 px-3 py-1.5 rounded-md border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#BAE6FD] ${
+                className={`corp-btn flex-auto sm:flex-none inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-2 sm:py-1.5 whitespace-nowrap rounded-md border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#BAE6FD] ${
                   activeHub === 'usa'
                     ? 'bg-[#2563A6] border-[#BAE6FD] text-white'
                     : 'bg-white/5 border-white/15 text-white/90 hover:bg-white/10'
@@ -236,7 +236,7 @@ export const GlobalPresenceSection: React.FC<GlobalPresenceSectionProps> = ({ on
                 type="button"
                 onClick={() => toggleHubSelection('india')}
                 aria-pressed={selectedHub === 'india'}
-                className={`corp-btn inline-flex items-center gap-2 px-3 py-1.5 rounded-md border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#BAE6FD] ${
+                className={`corp-btn flex-auto sm:flex-none inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-2 sm:py-1.5 whitespace-nowrap rounded-md border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#BAE6FD] ${
                   activeHub === 'india'
                     ? 'bg-[#2563A6] border-[#BAE6FD] text-white'
                     : 'bg-white/5 border-white/15 text-white/90 hover:bg-white/10'
