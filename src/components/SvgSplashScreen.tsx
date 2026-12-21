@@ -7,6 +7,17 @@ interface SvgSplashScreenProps {
   onComplete: () => void;
 }
 
+const TONES = {
+  plain: '',
+  impact: 'bg-gradient-to-r from-[#FDE68A] to-[#FBBF24] bg-clip-text text-transparent',
+  craft: 'bg-gradient-to-r from-[#7DD3FC] to-[#38BDF8] bg-clip-text text-transparent',
+};
+
+const HEADLINE: [string, keyof typeof TONES][][] = [
+  [['Engineering', 'plain'], ['Real-World', 'plain'], ['Business', 'impact'], ['Impact', 'impact']],
+  [['Through', 'plain'], ['Technology', 'craft'], ['and', 'plain'], ['Precision.', 'craft']],
+];
+
 const SPLASH_DURATION_MS = 3800;
 const REDUCED_MOTION_DURATION_MS = 950;
 const CONVERGE_DURATION_MS = 2300;
@@ -689,17 +700,33 @@ export const SvgSplashScreen: React.FC<SvgSplashScreenProps> = ({ onComplete }) 
       </div>
 
       {/* Bottom Website Motive Headline & Progress Indicator */}
-      <div className="relative z-10 max-w-3xl w-full mx-auto px-5 sm:px-8 pb-6 sm:pb-10 flex flex-col items-center text-center">
-        <motion.p
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: prefersReducedMotion ? 0.15 : 0.5, delay: 0.2, ease: CORPORATE_EASE }}
-          className="mb-4 sm:mb-5 text-base sm:text-xl lg:text-2xl font-bold tracking-tight leading-snug text-balance bg-gradient-to-r from-[#E0F2FE] via-[#7DD3FC] to-[#FDE68A] bg-clip-text text-transparent drop-shadow-[0_2px_14px_rgba(56,189,248,0.28)]"
-        >
-          Engineering Real-World Business Impact Through Technology and Precision.
-        </motion.p>
+      <div className="relative z-10 max-w-5xl w-full mx-auto px-5 sm:px-8 pb-6 sm:pb-10 flex flex-col items-center text-center">
+        {/* A soft shade keeps the circuit lines from running through the words */}
+        <div
+          aria-hidden="true"
+          className="absolute -inset-x-10 -top-10 bottom-0 bg-[radial-gradient(closest-side,rgba(7,21,38,0.95),rgba(7,21,38,0.75)_60%,transparent)] pointer-events-none"
+        />
 
-        <div className="w-full max-w-xs sm:max-w-lg h-[3px] bg-white/15 rounded-full overflow-hidden">
+        {/* Words arrive one by one; the ones that matter are lit */}
+        <p className="relative mb-4 sm:mb-6 font-bold tracking-tight leading-[1.15] text-white text-[clamp(1.6rem,min(4vw,6vh),3.1rem)]">
+          {HEADLINE.map((line, row) => (
+            <span key={row} className="sm:block">
+              {line.map(([word, tone], i) => (
+                <motion.span
+                  key={word}
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 22 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.45, delay: 0.25 + (row * HEADLINE[0].length + i) * 0.13, ease: CORPORATE_EASE }}
+                  className={`inline-block pb-[0.08em] mr-[0.26em] ${TONES[tone]}`}
+                >
+                  {word}
+                </motion.span>
+              ))}
+            </span>
+          ))}
+        </p>
+
+        <div className="relative w-full max-w-xs sm:max-w-lg h-[3px] bg-white/15 rounded-full overflow-hidden">
           <motion.div
             style={{ scaleX: progressMV, transformOrigin: 'left' }}
             className="w-full h-full bg-gradient-to-r from-[#60A5FA] via-[#90CDF4] to-[#FBBF24]"
