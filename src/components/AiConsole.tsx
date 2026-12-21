@@ -6,6 +6,7 @@ import { PageId } from '../types';
 import { AI_SOFTWARE_HIGHLIGHTS } from '../data/companyData';
 import { CapabilityDetail, CapabilityRoadmap } from './CapabilityRoadmap';
 import { PageLink } from './PageLink';
+import { ToolRow } from './ToolRow';
 import { CORPORATE_EASE } from './MotionPrimitives';
 
 interface Diagram {
@@ -75,6 +76,12 @@ const DIAGRAMS: Record<string, Diagram> = {
   },
 };
 
+const SHORT_NAMES: Partial<Record<PageId, string>> = {
+  'mobile-app-development': 'Mobile Apps',
+  'web-app-development': 'Web Apps',
+  'software-consulting': 'Software Consulting',
+};
+
 interface AiConsoleProps {
   onNavigate: (page: PageId) => void;
   getIcon: (id: PageId, className?: string) => React.ReactNode;
@@ -120,7 +127,7 @@ export const AiConsole: React.FC<AiConsoleProps> = ({ onNavigate, getIcon }) => 
 
         <div className="grid grid-cols-1 lg:grid-cols-[17rem_minmax(0,1fr)]">
           {/* Service rail */}
-          <div className="flex flex-wrap lg:flex-col gap-1.5 p-3 border-b lg:border-b-0 lg:border-r border-white/10">
+          <div className="grid grid-cols-2 lg:flex lg:flex-col gap-1.5 p-3 border-b lg:border-b-0 lg:border-r border-white/10">
             {AI_SOFTWARE_HIGHLIGHTS.map((item, idx) => {
               const on = idx === active;
               return (
@@ -129,19 +136,23 @@ export const AiConsole: React.FC<AiConsoleProps> = ({ onNavigate, getIcon }) => 
                   type="button"
                   aria-pressed={on}
                   onClick={() => setActive(idx)}
-                  className={`relative overflow-hidden flex items-center gap-3 text-left rounded-xl px-3 py-2 lg:py-2.5 lg:flex-1 transition-colors ${
-                    on ? 'bg-[#2563A6]/40 ring-1 ring-[#67E8F9]/60' : 'hover:bg-white/[0.06]'
+                  className={`relative overflow-hidden flex items-center gap-2 lg:gap-3 text-left rounded-xl px-2 py-2 lg:px-3 lg:py-2.5 lg:flex-1 transition-colors max-lg:last:col-span-2 max-lg:last:justify-center ${
+                    on ? 'bg-[#2563A6]/40 ring-1 ring-[#67E8F9]/60' : 'max-lg:bg-white/[0.05] hover:bg-white/[0.06]'
                   }`}
                 >
                   <span
-                    className={`hidden lg:flex w-9 h-9 shrink-0 rounded-lg items-center justify-center transition-colors ${
+                    className={`flex w-8 h-8 lg:w-9 lg:h-9 shrink-0 rounded-lg items-center justify-center transition-colors ${
                       on ? 'bg-[#22D3EE] text-[#0B1C31]' : 'bg-white/10 text-[#90CDF4]'
                     }`}
                   >
                     {getIcon(item.id)}
                   </span>
                   <span className="min-w-0">
-                    <span className="block text-xs sm:text-sm font-semibold leading-snug">{item.title}</span>
+                    <span className="block text-xs sm:text-sm font-semibold leading-snug">
+                      {/* Shorter names keep the phone tabs to one or two lines */}
+                      <span className="lg:hidden">{SHORT_NAMES[item.id] ?? item.title}</span>
+                      <span className="hidden lg:inline">{item.title}</span>
+                    </span>
                     <span className="hidden lg:block text-[11px] text-white/55 leading-snug">{item.categoryLabel}</span>
                   </span>
                 </button>
@@ -213,6 +224,7 @@ export const AiConsole: React.FC<AiConsoleProps> = ({ onNavigate, getIcon }) => 
                     <h3 className="text-xl font-bold leading-snug mt-1">{item.title}</h3>
                     {item.headline && <p className="text-xs font-semibold text-[#67E8F9] mt-1.5 leading-snug">{item.headline}</p>}
                     <p className="text-[13px] text-white/75 leading-relaxed mt-2.5">{item.description}</p>
+                    <ToolRow service={item.id} />
                     <PageLink
                       page={item.id}
                       onFollow={() => onNavigate(item.id)}

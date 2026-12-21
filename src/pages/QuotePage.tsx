@@ -4,7 +4,8 @@ import { COMPANY_INFO } from '../data/companyData';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { QuoteForm } from '../components/QuoteForm';
 import { HeroReveal, StaggerGrid, StaggerItem } from '../components/MotionPrimitives';
-import { Phone, Mail, ShieldCheck, Clock, FileSpreadsheet } from 'lucide-react';
+import { Phone, Mail, ShieldCheck, Clock, FileSpreadsheet, MousePointerClick, ClipboardList, Send } from 'lucide-react';
+import { PageHero } from '../components/PageHero';
 
 interface QuotePageProps {
   onNavigate: (page: PageId) => void;
@@ -21,17 +22,30 @@ export const QuotePage: React.FC<QuotePageProps> = ({ onNavigate, initialCategor
           onNavigate={onNavigate}
         />
 
-        <HeroReveal className="mt-4 mb-10 max-w-3xl space-y-3">
-          <div className="text-xs font-semibold text-[#2563A6] uppercase tracking-wider">
-            Project Intake &amp; Cost Estimation
-          </div>
-          <h1 className="text-3xl sm:text-4xl font-bold text-[#142D49] tracking-tight">
-            Request a Project Quote
-          </h1>
-          <p className="text-base text-[#667487] leading-relaxed">
-            Submit requirements for AI &amp; Software Consulting Services, Construction &ndash; Rebar Detailing &amp; Estimation, or Property Title Services. Our team reviews project specifications promptly to provide transparent turnaround estimates.
-          </p>
-        </HeroReveal>
+        <div className="mt-2 mb-10">
+          <PageHero
+            eyebrow="Project Intake &amp; Cost Estimation"
+            title="Request a Project Quote"
+            text={<p>Submit requirements for AI &amp; Software Consulting Services, Construction &ndash; Rebar Detailing &amp; Estimation, or Property Title Services. Our team reviews project specifications promptly to provide transparent turnaround estimates.</p>}
+            aside={
+              <ol className="space-y-2">
+                {[
+                  { Icon: MousePointerClick, step: 'Choose your service' },
+                  { Icon: ClipboardList, step: 'Describe your project' },
+                  { Icon: Send, step: 'Submit for review' },
+                ].map(({ Icon, step }, idx) => (
+                  <li key={step} className="flex items-center gap-3 rounded-xl border border-white/15 bg-white/[0.06] p-3">
+                    <span className="w-10 h-10 shrink-0 rounded-lg bg-[#22D3EE] text-[#0B1C31] flex items-center justify-center">
+                      <Icon className="w-5 h-5" aria-hidden="true" />
+                    </span>
+                    <span className="text-sm font-semibold">{step}</span>
+                    <span className="ml-auto font-mono text-lg font-bold text-white/40">{idx + 1}</span>
+                  </li>
+                ))}
+              </ol>
+            }
+          />
+        </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           

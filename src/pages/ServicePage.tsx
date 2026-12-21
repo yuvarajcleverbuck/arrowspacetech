@@ -1,10 +1,14 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React from 'react';
 import { PageLink } from '../components/PageLink';
 import { PageId } from '../types';
-import { BUSINESS_CATEGORY_LABELS, SERVICES_DATA, STRUCTURAL_ELEMENTS, INDUSTRIES, IMAGES } from '../data/companyData';
+import { BUSINESS_CATEGORY_LABELS, SERVICES_DATA, INDUSTRIES, IMAGES } from '../data/companyData';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { FallbackImage } from '../components/FallbackImage';
-import { HeroReveal, SectionReveal, StaggerGrid, StaggerItem } from '../components/MotionPrimitives';
+import { PageHero } from '../components/PageHero';
+import { ProcessFlow } from '../components/ProcessFlow';
+import { StructureCards } from '../components/StructureCards';
+import { ToolRow } from '../components/ToolRow';
+import { SectionReveal, StaggerGrid, StaggerItem } from '../components/MotionPrimitives';
 import {
   CheckCircle,
   FileText,
@@ -14,8 +18,6 @@ import {
   Building2,
   FileCheck2,
   Cpu,
-  Pause,
-  Play,
 } from 'lucide-react';
 
 interface ServicePageProps {
@@ -25,40 +27,6 @@ interface ServicePageProps {
 
 export const ServicePage: React.FC<ServicePageProps> = ({ pageId, onNavigate }) => {
   const service = SERVICES_DATA[pageId];
-  const videoRef = useRef<HTMLVideoElement | null>(null);
-  const [videoError, setVideoError] = useState(false);
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
-  const [isVideoPaused, setIsVideoPaused] = useState(false);
-
-  useEffect(() => {
-    if (typeof window === 'undefined' || !window.matchMedia) return;
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setPrefersReducedMotion(mq.matches);
-    setIsVideoPaused(mq.matches);
-    const onChange = (e: MediaQueryListEvent) => {
-      setPrefersReducedMotion(e.matches);
-      setIsVideoPaused(e.matches);
-    };
-    mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
-  }, []);
-
-  useEffect(() => {
-    setVideoError(false);
-    setIsVideoPaused(prefersReducedMotion);
-  }, [pageId, prefersReducedMotion]);
-
-  const toggleVideoPlayback = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (video.paused) {
-      video.play().catch(() => {});
-      setIsVideoPaused(false);
-    } else {
-      video.pause();
-      setIsVideoPaused(true);
-    }
-  };
 
   if (!service) {
     return (
@@ -134,97 +102,81 @@ export const ServicePage: React.FC<ServicePageProps> = ({ pageId, onNavigate }) 
           onNavigate={onNavigate}
         />
 
-        {/* Hero Section of Service */}
-        <div className="mt-4 mb-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          
-          <HeroReveal className="lg:col-span-7 space-y-4">
-            <div className="text-xs font-semibold uppercase tracking-wider text-[#2563A6]">
-              {divisionBadge}
-            </div>
-            <h1 className="text-3xl sm:text-4xl font-bold text-[#142D49] tracking-tight text-balance">
-              {service.title}
-            </h1>
-            <p className="text-base sm:text-lg font-semibold text-[#2563A6] leading-snug">
-              {service.kicker}
-            </p>
-            <p className="text-base text-[#667487] leading-relaxed">
-              {service.summary}
-            </p>
-
+        <div className="mt-2 mb-12">
+          <PageHero
+            eyebrow={divisionBadge}
+            title={service.title}
+            lead={service.kicker}
+            text={<p>{service.summary}</p>}
+            aside={
+              <div className="relative">
+                <FallbackImage
+                  key={pageId}
+                  src={service.heroImage}
+                  fallbackSrc={fallbackHeroImage}
+                  alt={service.title}
+                  title={service.title}
+                  subtitle={categoryLabel}
+                  icon={fallbackHeroIcon}
+                  containerClassName="rounded-2xl overflow-hidden ring-1 ring-[#67E8F9]/50 bg-[#142D49] aspect-4/3"
+                  imgClassName="w-full h-full object-cover"
+                  loading="eager"
+                  fallbackTestId="service-hero-image-fallback"
+                />
+                <ul aria-label="Delivery formats" className="absolute left-3 right-3 bottom-3 flex flex-wrap gap-1.5">
+                  {service.deliverables.map((deliv) => (
+                    <li key={deliv.title} className="rounded-full bg-[#0B1C31]/90 border border-white/20 px-2.5 py-1 text-[11px] font-mono">
+                      {deliv.format}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            }
+          >
+            <ToolRow service={pageId} />
             <div className="pt-2 flex flex-wrap items-center gap-3">
               <PageLink page="quote"
                 onFollow={() => onNavigate('quote')}
-                className="corp-btn px-5 py-3 text-sm font-semibold text-white bg-[#2563A6] hover:bg-[#1D4E83] rounded-lg transition-colors flex items-center gap-2 group shadow-sm"
+                className="corp-btn px-5 py-3 text-sm font-semibold text-white bg-[#2563A6] hover:bg-[#1D4E83] rounded-lg flex items-center gap-2"
               >
                 <span>Request a Quote for this Service</span>
                 <ArrowRight className="w-4 h-4 corp-arrow corp-arrow-right" />
               </PageLink>
               <PageLink page="contact"
                 onFollow={() => onNavigate('contact')}
-                className="corp-btn px-5 py-3 text-sm font-semibold text-[#142D49] hover:bg-[#EAF3FB] border border-[#CBD5E1] rounded-lg transition-colors"
+                className="corp-btn px-5 py-3 text-sm font-semibold text-white bg-white/10 hover:bg-white/15 border border-white/20 rounded-lg"
               >
                 Inquire Directly
               </PageLink>
             </div>
-          </HeroReveal>
-
-          <HeroReveal delay={0.1} className="lg:col-span-5">
-            {service.heroVideo && !videoError ? (
-              <div className="relative rounded-2xl overflow-hidden border border-[#E2E8F0] shadow-sm bg-[#142D49] aspect-4/3 group">
-                <video
-                  ref={videoRef}
-                  key={service.heroVideo}
-                  src={service.heroVideo}
-                  poster={service.heroImage}
-                  autoPlay={!prefersReducedMotion}
-                  loop
-                  muted
-                  playsInline
-                  preload="metadata"
-                  onError={() => setVideoError(true)}
-                  onPlay={() => setIsVideoPaused(false)}
-                  onPause={() => setIsVideoPaused(true)}
-                  aria-label={`${service.title} visual overview video`}
-                  className="w-full h-full object-cover"
-                />
-                <button
-                  type="button"
-                  onClick={toggleVideoPlayback}
-                  aria-label={isVideoPaused ? 'Play video' : 'Pause video'}
-                  className="absolute bottom-3 right-3 w-9 h-9 rounded-lg bg-[#142D49]/90 hover:bg-[#2563A6] text-white border border-white/20 flex items-center justify-center transition-colors shadow-sm"
-                  title={isVideoPaused ? 'Play video' : 'Pause video'}
-                >
-                  {isVideoPaused ? <Play className="w-4 h-4" /> : <Pause className="w-4 h-4" />}
-                </button>
-              </div>
-            ) : (
-              <FallbackImage
-                key={pageId}
-                src={service.heroImage}
-                fallbackSrc={fallbackHeroImage}
-                alt={service.title}
-                title={service.title}
-                subtitle={categoryLabel}
-                icon={fallbackHeroIcon}
-                containerClassName="rounded-2xl overflow-hidden border border-[#E2E8F0] shadow-sm bg-[#142D49] aspect-4/3"
-                imgClassName="w-full h-full object-cover"
-                loading="eager"
-                fallbackTestId="service-hero-image-fallback"
-              />
-            )}
-          </HeroReveal>
-
+          </PageHero>
         </div>
 
-        {/* Overview Section */}
-        <SectionReveal className="border-t border-[#E2E8F0] pt-12 mb-16">
-          <div className="max-w-3xl space-y-4">
+        {/* Overview beside the scope checklist */}
+        <SectionReveal className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">
+          <div className="lg:col-span-6 space-y-4">
             <h2 className="text-2xl font-bold text-[#142D49]">Service Overview</h2>
             {service.overview.map((para, idx) => (
               <p key={idx} className="text-sm text-[#263445] leading-relaxed">
                 {para}
               </p>
             ))}
+          </div>
+          <div className="lg:col-span-6">
+            <h3 className="text-lg font-bold text-[#142D49] mb-3">Core Scope &amp; Capabilities</h3>
+            <ul className="space-y-2">
+              {service.capabilities.map((cap) => (
+                <li
+                  key={cap}
+                  className="group flex items-start gap-3 rounded-xl bg-white border border-[#E2E8F0] px-4 py-3 text-sm text-[#263445] transition-all hover:border-[#2563A6] hover:translate-x-1 hover:shadow-md"
+                >
+                  <span className="w-6 h-6 shrink-0 rounded-md bg-[#EAF3FB] text-[#2563A6] group-hover:bg-[#2563A6] group-hover:text-white flex items-center justify-center transition-colors">
+                    <CheckCircle className="w-3.5 h-3.5" />
+                  </span>
+                  <span>{cap}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </SectionReveal>
 
@@ -267,27 +219,7 @@ export const ServicePage: React.FC<ServicePageProps> = ({ pageId, onNavigate }) 
         {/* Special Structural Elements & Industries Matrix if on that page */}
         {isStructuralPage && (
           <div className="mb-16 space-y-12">
-            <div>
-              <SectionReveal>
-                <h2 className="text-2xl font-bold text-[#142D49] mb-4">
-                  Supported Structural Classifications
-                </h2>
-              </SectionReveal>
-              <StaggerGrid staggerDelay={0.04} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                {STRUCTURAL_ELEMENTS.map((el, idx) => (
-                  <StaggerItem key={idx} className="flex">
-                    <div className="corp-card w-full p-4 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC]">
-                      <span className="text-xs font-bold text-[#142D49] block mb-1">
-                        {el.name}
-                      </span>
-                      <span className="text-[11px] text-[#667487] leading-normal block">
-                        {el.description}
-                      </span>
-                    </div>
-                  </StaggerItem>
-                ))}
-              </StaggerGrid>
-            </div>
+            <StructureCards onNavigate={onNavigate} hideViewAll />
 
             <div>
               <SectionReveal>
@@ -317,65 +249,34 @@ export const ServicePage: React.FC<ServicePageProps> = ({ pageId, onNavigate }) 
           </div>
         )}
 
-        {/* Two-Column: Core Capabilities & Input Requirements */}
-        <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-          
-          {/* Capabilities */}
-          <StaggerItem className="flex">
-            <div className="corp-card w-full border border-[#E2E8F0] rounded-2xl p-6 sm:p-8 bg-white">
-              <div className="flex items-center gap-2 mb-4">
-                <Layers className="w-5 h-5 text-[#2563A6]" />
-                <h3 className="text-lg font-bold text-[#142D49]">
-                  Core Scope &amp; Capabilities
-                </h3>
-              </div>
-              <ul className="space-y-3 text-xs sm:text-sm text-[#263445]">
-                {service.capabilities.map((cap, idx) => (
-                  <li key={idx} className="flex items-start gap-2.5">
-                    <CheckCircle className="w-4 h-4 text-[#2563A6] shrink-0 mt-0.5" />
-                    <span>{cap}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </StaggerItem>
+        {/* What the client sends, as numbered steps */}
+        <SectionReveal className="mb-12">
+          <h2 className="text-2xl font-bold text-[#142D49] mb-4">What We Need to Get Started</h2>
+          <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {service.inputRequirements.map((req, idx) => (
+              <li key={req} className="relative overflow-hidden rounded-2xl bg-white border border-[#E2E8F0] p-4 text-sm text-[#263445] leading-relaxed">
+                <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#2563A6] to-[#67E8F9]" />
+                <span className="block font-mono text-2xl font-bold text-[#2563A6] mb-1">{String(idx + 1).padStart(2, '0')}</span>
+                {req}
+              </li>
+            ))}
+          </ol>
+        </SectionReveal>
 
-          {/* Input Requirements */}
-          <StaggerItem className="flex">
-            <div className="corp-card w-full border border-[#E2E8F0] rounded-2xl p-6 sm:p-8 bg-[#F8FAFC]">
-              <div className="flex items-center gap-2 mb-4">
-                <FileCheck2 className="w-5 h-5 text-[#2563A6]" />
-                <h3 className="text-lg font-bold text-[#142D49]">
-                  What We Need to Get Started
-                </h3>
-              </div>
-              <ul className="space-y-3 text-xs sm:text-sm text-[#263445]">
-                {service.inputRequirements.map((req, idx) => (
-                  <li key={idx} className="flex items-start gap-2.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#2563A6] shrink-0 mt-2"></span>
-                    <span>{req}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </StaggerItem>
-
-        </StaggerGrid>
+        <div className="mb-16">
+          <ProcessFlow />
+        </div>
 
         {/* Why It Matters Callout */}
-        <SectionReveal className="p-8 rounded-2xl bg-[#EAF3FB] border border-[#BFDBFE] mb-16">
-          <div className="flex items-start gap-3">
-            <ShieldCheck className="w-6 h-6 text-[#2563A6] shrink-0 mt-0.5" />
-            <div className="space-y-1">
-              <h3 className="text-base font-bold text-[#142D49]">
-                {service.category === 'property-title'
-                  ? 'Precision You Can Review With Confidence.'
-                  : 'Why Precision Matters'}
-              </h3>
-              <p className="text-sm text-[#263445] leading-relaxed">
-                {service.whyItMatters}
-              </p>
-            </div>
+        <SectionReveal className="mb-16 rounded-2xl border-l-4 border-[#2563A6] bg-[#EAF3FB] p-6 sm:p-8 flex flex-col sm:flex-row items-start gap-4">
+          <span className="w-12 h-12 shrink-0 rounded-xl bg-[#142D49] text-[#67E8F9] flex items-center justify-center">
+            <ShieldCheck className="w-6 h-6" />
+          </span>
+          <div className="space-y-1.5">
+            <h3 className="text-lg font-bold text-[#142D49]">
+              {service.category === 'property-title' ? 'Precision You Can Review With Confidence.' : 'Why Precision Matters'}
+            </h3>
+            <p className="text-base text-[#263445] leading-relaxed">{service.whyItMatters}</p>
           </div>
         </SectionReveal>
 

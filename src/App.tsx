@@ -117,7 +117,15 @@ export default function App() {
                       handleNavigate('quote');
                     }}
                   />}
-                {currentPage === 'about' && <AboutPage onNavigate={handleNavigate} />}
+                {currentPage === 'about' && (
+                  <AboutPage
+                    onNavigate={handleNavigate}
+                    onRequestQuote={(category) => {
+                      setQuoteCategory(category);
+                      handleNavigate('quote');
+                    }}
+                  />
+                )}
 
                 {/* AI & Software Consulting Service Pages */}
                 {currentPage === 'ai-development' && (

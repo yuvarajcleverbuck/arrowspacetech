@@ -3,6 +3,9 @@ import { PageId } from '../types';
 import { COMPANY_INFO } from '../data/companyData';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { ContactForm } from '../components/ContactForm';
+import { GlobalPresenceSection } from '../components/GlobalPresenceSection';
+import { PageHero } from '../components/PageHero';
+import { SplashEmblem } from '../components/SplashEmblem';
 import { HeroReveal, StaggerGrid, StaggerItem } from '../components/MotionPrimitives';
 import { MapPin, Phone, Mail, Clock, Building2, Globe } from 'lucide-react';
 
@@ -20,17 +23,41 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
           onNavigate={onNavigate}
         />
 
-        <HeroReveal className="mt-4 mb-10 max-w-3xl space-y-3">
-          <div className="text-xs font-semibold text-[#2563A6] uppercase tracking-wider">
-            Let&apos;s Build What&apos;s Next Together
-          </div>
-          <h1 className="text-3xl sm:text-4xl font-bold text-[#142D49] tracking-tight">
-            Contact Arrowspace Technology
-          </h1>
-          <p className="text-base text-[#667487] leading-relaxed">
-            Get in touch with our AI &amp; Software Consulting Services team, Construction &ndash; Rebar Detailing &amp; Estimation desk, or Property Title Services specialists. We are available for technical consultations, scope reviews, and project kickoff meetings.
-          </p>
-        </HeroReveal>
+        <div className="mt-2 mb-6">
+          <PageHero
+            eyebrow="Let’s Build What’s Next Together"
+            title="Contact Arrowspace Technology"
+            text={<p>Get in touch with our AI &amp; Software Consulting Services team, Construction &ndash; Rebar Detailing &amp; Estimation desk, or Property Title Services specialists. We are available for technical consultations, scope reviews, and project kickoff meetings.</p>}
+            aside={<SplashEmblem className="w-full max-w-[16rem] mx-auto h-auto overflow-visible" />}
+          />
+        </div>
+
+        {/* One tap to call or write */}
+        <ul className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-10">
+          {[
+            { Icon: Phone, label: 'Call us', value: COMPANY_INFO.phoneDisplay, href: `tel:${COMPANY_INFO.phoneRaw}` },
+            { Icon: Mail, label: 'Email us', value: COMPANY_INFO.salesEmail, href: `mailto:${COMPANY_INFO.salesEmail}` },
+            { Icon: Clock, label: 'Business hours', value: COMPANY_INFO.operatingHours },
+          ].map(({ Icon, label, value, href }) => {
+            const Tag = href ? 'a' : 'div';
+            return (
+              <li key={label} className="flex">
+                <Tag
+                  {...(href ? { href } : {})}
+                  className="group w-full flex items-center gap-3 rounded-2xl bg-white border border-[#E2E8F0] p-4 transition-all hover:border-[#2563A6] hover:shadow-md"
+                >
+                  <span className="w-11 h-11 shrink-0 rounded-xl bg-[#142D49] text-[#67E8F9] flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <Icon className="w-5 h-5" aria-hidden="true" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-xs text-[#667487]">{label}</span>
+                    <span className="block text-sm font-bold text-[#142D49] break-words">{value}</span>
+                  </span>
+                </Tag>
+              </li>
+            );
+          })}
+        </ul>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           
@@ -42,51 +69,6 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
           {/* Office Directory & Coordinates (col-span-5) */}
           <StaggerGrid className="lg:col-span-5 space-y-6">
             
-            {/* Quick Contact Card */}
-            <StaggerItem>
-              <div className="corp-card bg-[#142D49] text-white rounded-2xl p-6 sm:p-8 space-y-5 shadow-sm">
-                <h3 className="text-base font-bold text-white uppercase tracking-wider border-b border-white/10 pb-3">
-                  Direct Communication
-                </h3>
-                
-                <div className="space-y-4 text-sm text-white/90">
-                  <div className="flex items-start gap-3">
-                    <Phone className="w-5 h-5 text-[#90CDF4] shrink-0 mt-0.5" />
-                    <div>
-                      <span className="text-xs text-white/60 block">Telephone (Direct)</span>
-                      <a
-                        href={`tel:${COMPANY_INFO.phoneRaw}`}
-                        className="font-medium hover:text-[#90CDF4] transition-colors"
-                      >
-                        {COMPANY_INFO.phoneDisplay}
-                      </a>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3">
-                    <Mail className="w-5 h-5 text-[#90CDF4] shrink-0 mt-0.5" />
-                    <div>
-                      <span className="text-xs text-white/60 block">Email Inquiries</span>
-                      <a
-                        href={`mailto:${COMPANY_INFO.salesEmail}`}
-                        className="font-medium hover:text-[#90CDF4] transition-colors"
-                      >
-                        {COMPANY_INFO.salesEmail}
-                      </a>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3">
-                    <Clock className="w-5 h-5 text-[#90CDF4] shrink-0 mt-0.5" />
-                    <div>
-                      <span className="text-xs text-white/60 block">Business Hours</span>
-                      <span className="text-xs text-white/80">{COMPANY_INFO.operatingHours}</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </StaggerItem>
-
             {/* US Office Location */}
             <StaggerItem>
               <div className="corp-card bg-white border border-[#E2E8F0] rounded-2xl p-6 shadow-xs space-y-3">
@@ -128,6 +110,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
         </div>
 
       </div>
+
+      <GlobalPresenceSection onNavigate={onNavigate} />
     </div>
   );
 };

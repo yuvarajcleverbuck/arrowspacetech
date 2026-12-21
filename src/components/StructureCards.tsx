@@ -19,7 +19,10 @@ const SKETCHES: [string, string][] = [
   ['M20 6h18v36H20zM14 14h30v18H14z', 'M24 6v36M34 6v36M14 19h30M14 27h30M52 8v12M46 14h12'],
 ];
 
-export const StructureCards: React.FC<{ onNavigate: (page: PageId) => void }> = ({ onNavigate }) => {
+export const StructureCards: React.FC<{ onNavigate: (page: PageId) => void; hideViewAll?: boolean }> = ({
+  onNavigate,
+  hideViewAll = false,
+}) => {
   const trackRef = useRef<HTMLUListElement>(null);
   const onScreen = useInView(trackRef, { amount: 'some' });
   const reduceMotion = useReducedMotion();
@@ -74,6 +77,7 @@ export const StructureCards: React.FC<{ onNavigate: (page: PageId) => void }> = 
         </p>
       </div>
       <div className="flex flex-wrap items-center gap-4 shrink-0">
+        {!hideViewAll && (
         <PageLink
           page="structural-elements-industries"
           onFollow={() => onNavigate('structural-elements-industries')}
@@ -82,6 +86,7 @@ export const StructureCards: React.FC<{ onNavigate: (page: PageId) => void }> = 
           <span>View All Supported Structures</span>
           <ArrowUpRight className="w-3.5 h-3.5" />
         </PageLink>
+        )}
         <PageLink
           page="quote"
           onFollow={() => onNavigate('quote')}
