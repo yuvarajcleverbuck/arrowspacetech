@@ -20,7 +20,9 @@ import mobileAppDevImg from '../assets/images/mobile_app_dev_1796907093324.webp'
 import webAppDevImg from '../assets/images/web_app_dev_1796907092034.webp';
 import heroEngineeringImg from '../assets/images/hero_rebar_engineering_1793254459275.webp';
 import shopDrawingsImg from '../assets/images/rebar_shop_drawings_1793254460818.webp';
+import rebarPendingSchedulesImg from '../assets/images/rebar_pending_schedules_1797870659725.jpg';
 import titleAbstractImg from '../assets/images/property_title_abstract_1793254462094.webp';
+import titleExaminationImg from '../assets/images/title_examination_review_1797870658699.jpg';
 import civilInfrastructureImg from '../assets/images/civil_infrastructure_rebar_1793254461567.webp';
 import commercialBuildingImg from '../assets/images/commercial_building_rebar_1793254460550.webp';
 import industryHealthcareImg from '../assets/images/industry_healthcare_tech_1797501717074.webp';
@@ -68,7 +70,9 @@ export const IMAGES = {
   webAppDev: webAppDevImg,
   heroEngineering: heroEngineeringImg,
   shopDrawings: shopDrawingsImg,
+  pendingSchedules: rebarPendingSchedulesImg,
   titleAbstract: titleAbstractImg,
+  titleExamination: titleExaminationImg,
   civilInfrastructure: civilInfrastructureImg,
   commercialBuilding: commercialBuildingImg,
   industryHealthcare: industryHealthcareImg,
@@ -319,8 +323,8 @@ export const LEGACY_REBAR_OFFERINGS: RebarOffering[] = [
     headline: 'From Structural Plans to Clear, Buildable Details.',
     description:
       'Structured bar bending schedules (BBS) and pending release tracking organized by pour sequence, shape code, cutting length, and weight for timely shop fabrication.',
-    image: IMAGES.shopDrawings,
-    imageAlt: 'Bar bending schedule and beam schedule drafting table documentation',
+    image: IMAGES.pendingSchedules,
+    imageAlt: 'Construction scheduler reviewing bar bending schedules on a tablet beside color-tagged steel rebar bundles inside a fabrication shop',
     targetPage: 'bar-bending-schedules',
   },
 ];
@@ -776,7 +780,7 @@ export const SERVICES_DATA: Record<string, ServiceDetail> = {
     kicker: 'Bringing Clarity to Complex Property Records',
     summary:
       'In-depth legal assessment of title chains, legal descriptions, probate matters, and potential title defects to support underwriter risk assessment and clean commitment preparation.',
-    heroImage: IMAGES.titleAbstract,
+    heroImage: IMAGES.titleExamination,
     overview: [
       'Title examination takes abstract records and applies disciplined analytical scrutiny to evaluate marketable title. Our examiners review vesting, probate documents, bankruptcy dockets, and marital rights.',
       'We identify defects, clouds on title, gap risks, and survey discrepancies early in the escrow lifecycle so cure requirements can be addressed promptly before closing.',
