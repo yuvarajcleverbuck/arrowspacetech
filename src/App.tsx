@@ -1,110 +1,45 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, lazy, Suspense } from 'react';
 import { AnimatePresence, MotionConfig } from 'motion/react';
 import { PageId, ServiceCategory } from './types';
-import { BUSINESS_CATEGORY_LABELS, SERVICES_DATA } from './data/companyData';
+import { SERVICES_DATA } from './data/companyData';
+import { getPageMetadata } from './seo';
+import { SITE_URL, pagePath, readLocation } from './routes';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { PageTransition } from './components/MotionPrimitives';
 import { SvgSplashScreen } from './components/SvgSplashScreen';
 import { HomePage } from './pages/HomePage';
-import { AboutPage } from './pages/AboutPage';
-import { ServicePage } from './pages/ServicePage';
-import { QuotePage } from './pages/QuotePage';
-import { ContactPage } from './pages/ContactPage';
-import { LegalPage } from './pages/LegalPage';
 
-const getPageMetadata = (page: PageId): { title: string; description: string } => {
-  const service = SERVICES_DATA[page];
-  if (service) {
-    const categoryName = BUSINESS_CATEGORY_LABELS[service.category];
-    return {
-      title: `${service.title} | ${categoryName} – Arrowspace Technology`,
-      description: service.summary,
-    };
-  }
-
-  switch (page) {
-    case 'about':
-      return {
-        title: 'About Arrowspace Technology | AI & Software Technology Company',
-        description:
-          'Learn about Arrowspace Technology—an AI and software technology company headquartered in Land O’ Lakes, Florida with a Global Delivery & Engineering Center in Salem, India.',
-      };
-    case 'quote':
-      return {
-        title: 'Request a Project Quote | Arrowspace Technology',
-        description:
-          'Submit project requirements for AI & Software Consulting Services, Construction – Rebar Detailing & Estimation, or Property Title Services to receive a scoped quote.',
-      };
-    case 'contact':
-      return {
-        title: 'Contact Us | Arrowspace Technology',
-        description:
-          'Contact Arrowspace Technology headquarters in Land O’ Lakes, Florida (+1 (813) 810-1331) or our Salem, India engineering and delivery center.',
-      };
-    case 'privacy-policy':
-      return {
-        title: 'Privacy Policy | Arrowspace Technology',
-        description:
-          'Review how Arrowspace Technology handles business contact information, inquiry files, and data confidentiality.',
-      };
-    case 'terms':
-      return {
-        title: 'Terms & Conditions | Arrowspace Technology',
-        description:
-          'Review terms of engagement and service scope guidelines for Arrowspace Technology services.',
-      };
-    default:
-      return {
-        title: 'Arrowspace Technology | AI & Software Consulting Services, Rebar Detailing & Title Services',
-        description:
-          'Arrowspace Technology is an AI and software technology company providing AI & Software Consulting Services, Construction – Rebar Detailing & Estimation, and Property Title Services.',
-      };
-  }
-};
+const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
+const ServicePage = lazy(() => import('./pages/ServicePage').then((m) => ({ default: m.ServicePage })));
+const QuotePage = lazy(() => import('./pages/QuotePage').then((m) => ({ default: m.QuotePage })));
+const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })));
+const LegalPage = lazy(() => import('./pages/LegalPage').then((m) => ({ default: m.LegalPage })));
 
 export default function App() {
-  const [currentPage, setCurrentPage] = useState<PageId>('home');
+  const [currentPage, setCurrentPage] = useState<PageId>(readLocation);
   const [quoteCategory, setQuoteCategory] = useState<ServiceCategory>('software-ai');
   const [showSplash, setShowSplash] = useState<boolean>(() => typeof window !== 'undefined');
   const handleSplashComplete = useCallback(() => setShowSplash(false), []);
 
   useEffect(() => {
-    const parseHash = (): PageId => {
-      const hash = window.location.hash.replace(/^#\/?/, '');
-      const validPages: PageId[] = [
-        'home',
-        'about',
-        'ai-development',
-        'agentic-ai',
-        'mobile-app-development',
-        'web-app-development',
-        'software-consulting',
-        'rebar-estimation',
-        'rebar-detailing',
-        'bar-bending-schedules',
-        'structural-elements-industries',
-        'title-abstracting',
-        'title-examination',
-        'quote',
-        'contact',
-        'privacy-policy',
-        'terms',
-      ];
-      if (validPages.includes(hash as PageId)) {
-        return hash as PageId;
-      }
-      return 'home';
+    const syncWithAddress = () => setCurrentPage(readLocation());
+
+    // popstate covers back/forward; hashchange catches old `#about` links typed into an open tab.
+    window.addEventListener('popstate', syncWithAddress);
+    window.addEventListener('hashchange', syncWithAddress);
+
+    // Honour a section anchor on first load, once the page has rendered.
+    const anchor = window.location.hash.slice(1);
+    const timer = anchor
+      ? window.setTimeout(() => document.getElementById(anchor)?.scrollIntoView({ block: 'start' }), 300)
+      : undefined;
+
+    return () => {
+      window.removeEventListener('popstate', syncWithAddress);
+      window.removeEventListener('hashchange', syncWithAddress);
+      window.clearTimeout(timer);
     };
-
-    setCurrentPage(parseHash());
-
-    const handleHashChange = () => {
-      setCurrentPage(parseHash());
-    };
-
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
   useEffect(() => {
@@ -118,6 +53,8 @@ export default function App() {
       }
     };
 
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', SITE_URL + pagePath(currentPage));
+    updateMeta('meta[property="og:url"]', SITE_URL + pagePath(currentPage));
     updateMeta('meta[name="description"]', description);
     updateMeta('meta[property="og:title"]', title);
     updateMeta('meta[property="og:description"]', description);
@@ -134,7 +71,10 @@ export default function App() {
     }
 
     setCurrentPage(page);
-    window.location.hash = page === 'home' ? '' : `#${page}`;
+    const path = pagePath(page);
+    if (window.location.pathname !== path || window.location.hash) {
+      window.history.pushState(null, '', path);
+    }
 
     if (anchorId) {
       window.setTimeout(() => {
@@ -167,6 +107,7 @@ export default function App() {
             {/* Main Content Area */}
             <main id="main-content" className="flex-1 focus:outline-none" tabIndex={-1}>
               <PageTransition pageKey={currentPage}>
+                <Suspense fallback={<div className="min-h-screen" />}>
                 {currentPage === 'home' && <HomePage onNavigate={handleNavigate} />}
                 {currentPage === 'about' && <AboutPage onNavigate={handleNavigate} />}
 
@@ -220,6 +161,7 @@ export default function App() {
                 {currentPage === 'terms' && (
                   <LegalPage pageId="terms" onNavigate={handleNavigate} />
                 )}
+                </Suspense>
               </PageTransition>
             </main>
 

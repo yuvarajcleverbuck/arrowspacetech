@@ -12,27 +12,27 @@ export const BUSINESS_CATEGORY_LABELS: Record<ServiceCategory, string> = {
   'construction-rebar': 'Construction – Rebar Detailing & Estimation',
   'property-title': 'Property Title Services',
 };
-import carouselAiEngineeringImg from '../assets/images/carousel_ai_engineering_1796903266089.jpg';
-import carouselSoftwareConsultingImg from '../assets/images/carousel_software_consulting_1796903266194.jpg';
-import aiDevelopmentImg from '../assets/images/ai_development_hero_1797827924286.jpg';
-import agenticAiImg from '../assets/images/agentic_ai_orchestration_1796907336047.jpg';
-import mobileAppDevImg from '../assets/images/mobile_app_dev_1796907093324.jpg';
-import webAppDevImg from '../assets/images/web_app_dev_1796907092034.jpg';
-import heroEngineeringImg from '../assets/images/hero_rebar_engineering_1793254459275.jpg';
-import shopDrawingsImg from '../assets/images/rebar_shop_drawings_1793254460818.jpg';
-import titleAbstractImg from '../assets/images/property_title_abstract_1793254462094.jpg';
-import civilInfrastructureImg from '../assets/images/civil_infrastructure_rebar_1793254461567.jpg';
-import commercialBuildingImg from '../assets/images/commercial_building_rebar_1793254460550.jpg';
-import industryHealthcareImg from '../assets/images/industry_healthcare_tech_1797501717074.jpg';
-import industryBankingFinanceImg from '../assets/images/industry_banking_finance_1797501715814.jpg';
-import industryLifeSciencesImg from '../assets/images/industry_life_sciences_1797501717909.jpg';
-import industryInsuranceTitleImg from '../assets/images/industry_insurance_title_1797601725728.jpg';
-import industryManufacturingImg from '../assets/images/industry_manufacturing_1797601725840.jpg';
-import industryAviationImg from '../assets/images/industry_aviation_1797601725750.jpg';
-import industryAutomotiveImg from '../assets/images/industry_automotive_1797601726212.jpg';
-import industryEducationImg from '../assets/images/industry_education_1797601726881.jpg';
-import industryCommercialBuildImg from '../assets/images/industry_commercial_build_1797601725475.jpg';
-import industryCivilInfrastructureImg from '../assets/images/industry_civil_infrastructure_1797838093963.jpg';
+import carouselAiEngineeringImg from '../assets/images/carousel_ai_engineering_1796903266089.webp';
+import carouselSoftwareConsultingImg from '../assets/images/carousel_software_consulting_1796903266194.webp';
+import aiDevelopmentImg from '../assets/images/ai_development_hero_1797827924286.webp';
+import agenticAiImg from '../assets/images/agentic_ai_orchestration_1796907336047.webp';
+import mobileAppDevImg from '../assets/images/mobile_app_dev_1796907093324.webp';
+import webAppDevImg from '../assets/images/web_app_dev_1796907092034.webp';
+import heroEngineeringImg from '../assets/images/hero_rebar_engineering_1793254459275.webp';
+import shopDrawingsImg from '../assets/images/rebar_shop_drawings_1793254460818.webp';
+import titleAbstractImg from '../assets/images/property_title_abstract_1793254462094.webp';
+import civilInfrastructureImg from '../assets/images/civil_infrastructure_rebar_1793254461567.webp';
+import commercialBuildingImg from '../assets/images/commercial_building_rebar_1793254460550.webp';
+import industryHealthcareImg from '../assets/images/industry_healthcare_tech_1797501717074.webp';
+import industryBankingFinanceImg from '../assets/images/industry_banking_finance_1797501715814.webp';
+import industryLifeSciencesImg from '../assets/images/industry_life_sciences_1797501717909.webp';
+import industryInsuranceTitleImg from '../assets/images/industry_insurance_title_1797601725728.webp';
+import industryManufacturingImg from '../assets/images/industry_manufacturing_1797601725840.webp';
+import industryAviationImg from '../assets/images/industry_aviation_1797601725750.webp';
+import industryAutomotiveImg from '../assets/images/industry_automotive_1797601726212.webp';
+import industryEducationImg from '../assets/images/industry_education_1797601726881.webp';
+import industryCommercialBuildImg from '../assets/images/industry_commercial_build_1797601725475.webp';
+import industryCivilInfrastructureImg from '../assets/images/industry_civil_infrastructure_1797838093963.webp';
 
 export const COMPANY_INFO = {
   name: 'Arrowspace Technology Solutions',

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { PageLink } from './PageLink';
 import { AnimatePresence, motion } from 'motion/react';
 import { PageId } from '../types';
 import { COMPANY_INFO } from '../data/companyData';
@@ -126,9 +127,8 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
 
           {/* Zone 1: Brand logo */}
-          <button
-            type="button"
-            onClick={() => handleNavClick('home')}
+          <PageLink page="home"
+            onFollow={() => handleNavClick('home')}
             className="flex items-center text-left shrink-0 rounded-md"
             aria-label="Arrowspace Technology Home"
           >
@@ -137,7 +137,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
               alt="Arrowspace Technology"
               className="h-9 sm:h-10 w-auto object-contain"
             />
-          </button>
+          </PageLink>
 
           {/* Zone 2: Desktop Navigation (Standardized Full Service Labels at xl+ so zero overlap/wrap occurs) */}
           <nav
@@ -145,16 +145,15 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
             aria-label="Main Navigation"
           >
             {/* 1. Home */}
-            <button
-              type="button"
-              onClick={() => handleNavClick('home')}
+            <PageLink page="home"
+              onFollow={() => handleNavClick('home')}
               data-active={currentPage === 'home'}
               className={`corp-nav-link hover:text-[#2563A6] transition-colors whitespace-nowrap shrink-0 py-2 ${
                 currentPage === 'home' ? 'text-[#2563A6] font-semibold' : ''
               }`}
             >
               Home
-            </button>
+            </PageLink>
 
             {/* 2. AI & Software Development Dropdown */}
             <div className="relative" ref={aiDropdownRef}>
@@ -189,9 +188,8 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
                       AI &amp; Software Consulting Services
                     </div>
                   <div className="py-1">
-                    <button
-                      type="button"
-                      onClick={() => handleNavClick('ai-development')}
+                    <PageLink page="ai-development"
+                      onFollow={() => handleNavClick('ai-development')}
                       className={`w-full text-left px-3 py-2.5 rounded-lg hover:bg-[#F5F7FA] text-sm transition-colors group flex flex-col ${
                         currentPage === 'ai-development' ? 'bg-[#EAF3FB]/70' : ''
                       }`}
@@ -202,10 +200,9 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
                       <span className="text-xs text-[#667487] mt-0.5">
                         Turn business data into intelligent decisions
                       </span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleNavClick('agentic-ai')}
+                    </PageLink>
+                    <PageLink page="agentic-ai"
+                      onFollow={() => handleNavClick('agentic-ai')}
                       className={`w-full text-left px-3 py-2.5 rounded-lg hover:bg-[#F5F7FA] text-sm transition-colors group flex flex-col ${
                         currentPage === 'agentic-ai' ? 'bg-[#EAF3FB]/70' : ''
                       }`}
@@ -216,10 +213,9 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
                       <span className="text-xs text-[#667487] mt-0.5">
                         From repetitive tasks to intelligent workflows
                       </span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleNavClick('mobile-app-development')}
+                    </PageLink>
+                    <PageLink page="mobile-app-development"
+                      onFollow={() => handleNavClick('mobile-app-development')}
                       className={`w-full text-left px-3 py-2.5 rounded-lg hover:bg-[#F5F7FA] text-sm transition-colors group flex flex-col ${
                         currentPage === 'mobile-app-development' ? 'bg-[#EAF3FB]/70' : ''
                       }`}
@@ -230,10 +226,9 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
                       <span className="text-xs text-[#667487] mt-0.5">
                         Better experiences, connected everywhere
                       </span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleNavClick('web-app-development')}
+                    </PageLink>
+                    <PageLink page="web-app-development"
+                      onFollow={() => handleNavClick('web-app-development')}
                       className={`w-full text-left px-3 py-2.5 rounded-lg hover:bg-[#F5F7FA] text-sm transition-colors group flex flex-col ${
                         currentPage === 'web-app-development' ? 'bg-[#EAF3FB]/70' : ''
                       }`}
@@ -244,10 +239,9 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
                       <span className="text-xs text-[#667487] mt-0.5">
                         Digital platforms built around your business
                       </span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleNavClick('software-consulting')}
+                    </PageLink>
+                    <PageLink page="software-consulting"
+                      onFollow={() => handleNavClick('software-consulting')}
                       className={`w-full text-left px-3 py-2.5 rounded-lg hover:bg-[#F5F7FA] text-sm transition-colors group flex flex-col ${
                         currentPage === 'software-consulting' ? 'bg-[#EAF3FB]/70' : ''
                       }`}
@@ -258,15 +252,14 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
                       <span className="text-xs text-[#667487] mt-0.5">
                         Clarity for every technology decision
                       </span>
-                    </button>
+                    </PageLink>
                     <div className="mt-1 pt-1 border-t border-[#F1F5F9]">
-                      <button
-                        type="button"
-                        onClick={() => handleNavClick('home', 'ai-software-section')}
+                      <PageLink page="home" anchorId="ai-software-section"
+                        onFollow={() => handleNavClick('home', 'ai-software-section')}
                         className="w-full text-left px-3 py-2 rounded-lg hover:bg-[#EAF3FB] text-xs font-semibold text-[#2563A6] transition-colors"
                       >
                         View AI &amp; Software Consulting Services on Home &rarr;
-                      </button>
+                      </PageLink>
                     </div>
                   </div>
                   </motion.div>
@@ -307,9 +300,8 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
                       Construction &ndash; Rebar Detailing &amp; Estimation
                     </div>
                   <div className="py-1">
-                    <button
-                      type="button"
-                      onClick={() => handleNavClick('rebar-estimation')}
+                    <PageLink page="rebar-estimation"
+                      onFollow={() => handleNavClick('rebar-estimation')}
                       className={`w-full text-left px-3 py-2.5 rounded-lg hover:bg-[#F5F7FA] text-sm transition-colors group flex flex-col ${
                         currentPage === 'rebar-estimation' ? 'bg-[#EAF3FB]/70' : ''
                       }`}
@@ -320,10 +312,9 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
                       <span className="text-xs text-[#667487] mt-0.5">
                         Accurate quantities for better project planning
                       </span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleNavClick('rebar-detailing')}
+                    </PageLink>
+                    <PageLink page="rebar-detailing"
+                      onFollow={() => handleNavClick('rebar-detailing')}
                       className={`w-full text-left px-3 py-2.5 rounded-lg hover:bg-[#F5F7FA] text-sm transition-colors group flex flex-col ${
                         currentPage === 'rebar-detailing' ? 'bg-[#EAF3FB]/70' : ''
                       }`}
@@ -334,10 +325,9 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
                       <span className="text-xs text-[#667487] mt-0.5">
                         Every bar and detail engineered with precision
                       </span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleNavClick('bar-bending-schedules')}
+                    </PageLink>
+                    <PageLink page="bar-bending-schedules"
+                      onFollow={() => handleNavClick('bar-bending-schedules')}
                       className={`w-full text-left px-3 py-2.5 rounded-lg hover:bg-[#F5F7FA] text-sm transition-colors group flex flex-col ${
                         currentPage === 'bar-bending-schedules' ? 'bg-[#EAF3FB]/70' : ''
                       }`}
@@ -348,10 +338,9 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
                       <span className="text-xs text-[#667487] mt-0.5">
                         From structural plans to clear, buildable details
                       </span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleNavClick('structural-elements-industries')}
+                    </PageLink>
+                    <PageLink page="structural-elements-industries"
+                      onFollow={() => handleNavClick('structural-elements-industries')}
                       className={`w-full text-left px-3 py-2.5 rounded-lg hover:bg-[#F5F7FA] text-sm transition-colors group flex flex-col ${
                         currentPage === 'structural-elements-industries' ? 'bg-[#EAF3FB]/70' : ''
                       }`}
@@ -362,15 +351,14 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
                       <span className="text-xs text-[#667487] mt-0.5">
                         Bridges, high-rise, industrial slabs, and foundations
                       </span>
-                    </button>
+                    </PageLink>
                     <div className="mt-1 pt-1 border-t border-[#F1F5F9]">
-                      <button
-                        type="button"
-                        onClick={() => handleNavClick('home', 'rebar-services-section')}
+                      <PageLink page="home" anchorId="rebar-services-section"
+                        onFollow={() => handleNavClick('home', 'rebar-services-section')}
                         className="w-full text-left px-3 py-2 rounded-lg hover:bg-[#EAF3FB] text-xs font-semibold text-[#2563A6] transition-colors leading-snug"
                       >
                         View Construction &ndash; Rebar Detailing &amp; Estimation on Home &rarr;
-                      </button>
+                      </PageLink>
                     </div>
                   </div>
                   </motion.div>
@@ -411,9 +399,8 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
                       Property Title Services
                     </div>
                   <div className="py-1">
-                    <button
-                      type="button"
-                      onClick={() => handleNavClick('title-abstracting')}
+                    <PageLink page="title-abstracting"
+                      onFollow={() => handleNavClick('title-abstracting')}
                       className={`w-full text-left px-3 py-2.5 rounded-lg hover:bg-[#F5F7FA] text-sm transition-colors group flex flex-col ${
                         currentPage === 'title-abstracting' ? 'bg-[#EAF3FB]/70' : ''
                       }`}
@@ -424,10 +411,9 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
                       <span className="text-xs text-[#667487] mt-0.5">
                         Every record matters—thorough, organized research
                       </span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleNavClick('title-examination')}
+                    </PageLink>
+                    <PageLink page="title-examination"
+                      onFollow={() => handleNavClick('title-examination')}
                       className={`w-full text-left px-3 py-2.5 rounded-lg hover:bg-[#F5F7FA] text-sm transition-colors group flex flex-col ${
                         currentPage === 'title-examination' ? 'bg-[#EAF3FB]/70' : ''
                       }`}
@@ -438,15 +424,14 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
                       <span className="text-xs text-[#667487] mt-0.5">
                         Bringing clarity to complex property records
                       </span>
-                    </button>
+                    </PageLink>
                     <div className="mt-1 pt-1 border-t border-[#F1F5F9]">
-                      <button
-                        type="button"
-                        onClick={() => handleNavClick('home', 'title-services-section')}
+                      <PageLink page="home" anchorId="title-services-section"
+                        onFollow={() => handleNavClick('home', 'title-services-section')}
                         className="w-full text-left px-3 py-2 rounded-lg hover:bg-[#EAF3FB] text-xs font-semibold text-[#2563A6] transition-colors"
                       >
                         View Property Title Services on Home &rarr;
-                      </button>
+                      </PageLink>
                     </div>
                   </div>
                   </motion.div>
@@ -455,49 +440,45 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
             </div>
 
             {/* 5. Industries */}
-            <button
-              type="button"
-              onClick={() => handleNavClick('home', 'industries-section')}
+            <PageLink page="home" anchorId="industries-section"
+              onFollow={() => handleNavClick('home', 'industries-section')}
               className="corp-nav-link hover:text-[#2563A6] transition-colors whitespace-nowrap shrink-0 py-2"
             >
               Industries
-            </button>
+            </PageLink>
 
             {/* 6. About */}
-            <button
-              type="button"
-              onClick={() => handleNavClick('about')}
+            <PageLink page="about"
+              onFollow={() => handleNavClick('about')}
               data-active={currentPage === 'about'}
               className={`corp-nav-link hover:text-[#2563A6] transition-colors whitespace-nowrap shrink-0 py-2 ${
                 currentPage === 'about' ? 'text-[#2563A6] font-semibold' : ''
               }`}
             >
               About
-            </button>
+            </PageLink>
 
             {/* 7. Contact */}
-            <button
-              type="button"
-              onClick={() => handleNavClick('contact')}
+            <PageLink page="contact"
+              onFollow={() => handleNavClick('contact')}
               data-active={currentPage === 'contact'}
               className={`corp-nav-link hover:text-[#2563A6] transition-colors whitespace-nowrap shrink-0 py-2 ${
                 currentPage === 'contact' ? 'text-[#2563A6] font-semibold' : ''
               }`}
             >
               Contact
-            </button>
+            </PageLink>
           </nav>
 
           {/* Zone 3: Primary desktop action */}
           <div className="hidden xl:flex items-center gap-3 shrink-0">
-            <button
-              type="button"
-              onClick={() => handleNavClick('quote')}
+            <PageLink page="quote"
+              onFollow={() => handleNavClick('quote')}
               className="corp-btn px-3.5 2xl:px-4 py-2.5 text-[13px] 2xl:text-sm font-semibold text-white bg-[#2563A6] hover:bg-[#1D4E83] rounded-lg whitespace-nowrap shrink-0 shadow-sm flex items-center gap-1.5 group"
             >
               <span>Request a Quote</span>
               <ArrowUpRight className="w-4 h-4 corp-arrow corp-arrow-diag" />
-            </button>
+            </PageLink>
           </div>
 
           {/* Tablet & Mobile hamburger trigger */}
@@ -525,15 +506,14 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
             >
             <div className="flex flex-col space-y-1">
               {/* 1. Home */}
-              <button
-                type="button"
-                onClick={() => handleNavClick('home')}
+              <PageLink page="home"
+                onFollow={() => handleNavClick('home')}
                 className={`w-full text-left px-3 py-2.5 min-h-[44px] text-base font-semibold rounded-md hover:bg-[#F5F7FA] ${
                   currentPage === 'home' ? 'text-[#2563A6] bg-[#EAF3FB]/60' : 'text-[#142D49]'
                 }`}
               >
                 Home
-              </button>
+              </PageLink>
 
               {/* 2. AI & Software Development (Expandable) */}
               <div className="border-t border-[#F1F5F9] pt-1">
@@ -565,9 +545,8 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
                       className="overflow-hidden"
                     >
                       <div className="pl-3 pr-1 pb-2 flex flex-col space-y-1">
-                    <button
-                      type="button"
-                      onClick={() => handleNavClick('ai-development')}
+                    <PageLink page="ai-development"
+                      onFollow={() => handleNavClick('ai-development')}
                       className={`text-left px-3 py-2.5 min-h-[44px] text-sm rounded-md hover:bg-[#F5F7FA] leading-snug ${
                         currentPage === 'ai-development'
                           ? 'text-[#2563A6] font-semibold bg-[#EAF3FB]/60'
@@ -575,10 +554,9 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
                       }`}
                     >
                       AI Development
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleNavClick('agentic-ai')}
+                    </PageLink>
+                    <PageLink page="agentic-ai"
+                      onFollow={() => handleNavClick('agentic-ai')}
                       className={`text-left px-3 py-2.5 min-h-[44px] text-sm rounded-md hover:bg-[#F5F7FA] leading-snug ${
                         currentPage === 'agentic-ai'
                           ? 'text-[#2563A6] font-semibold bg-[#EAF3FB]/60'
@@ -586,10 +564,9 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
                       }`}
                     >
                       Agentic AI
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleNavClick('mobile-app-development')}
+                    </PageLink>
+                    <PageLink page="mobile-app-development"
+                      onFollow={() => handleNavClick('mobile-app-development')}
                       className={`text-left px-3 py-2.5 min-h-[44px] text-sm rounded-md hover:bg-[#F5F7FA] leading-snug ${
                         currentPage === 'mobile-app-development'
                           ? 'text-[#2563A6] font-semibold bg-[#EAF3FB]/60'
@@ -597,10 +574,9 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
                       }`}
                     >
                       Mobile Application Development
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleNavClick('web-app-development')}
+                    </PageLink>
+                    <PageLink page="web-app-development"
+                      onFollow={() => handleNavClick('web-app-development')}
                       className={`text-left px-3 py-2.5 min-h-[44px] text-sm rounded-md hover:bg-[#F5F7FA] leading-snug ${
                         currentPage === 'web-app-development'
                           ? 'text-[#2563A6] font-semibold bg-[#EAF3FB]/60'
@@ -608,10 +584,9 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
                       }`}
                     >
                       Web Application Development
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleNavClick('software-consulting')}
+                    </PageLink>
+                    <PageLink page="software-consulting"
+                      onFollow={() => handleNavClick('software-consulting')}
                       className={`text-left px-3 py-2.5 min-h-[44px] text-sm rounded-md hover:bg-[#F5F7FA] leading-snug ${
                         currentPage === 'software-consulting'
                           ? 'text-[#2563A6] font-semibold bg-[#EAF3FB]/60'
@@ -619,7 +594,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
                       }`}
                     >
                       Software Consulting Services
-                    </button>
+                    </PageLink>
                       </div>
                     </motion.div>
                   )}
@@ -656,9 +631,8 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
                       className="overflow-hidden"
                     >
                       <div className="pl-3 pr-1 pb-2 flex flex-col space-y-1">
-                    <button
-                      type="button"
-                      onClick={() => handleNavClick('rebar-estimation')}
+                    <PageLink page="rebar-estimation"
+                      onFollow={() => handleNavClick('rebar-estimation')}
                       className={`text-left px-3 py-2.5 min-h-[44px] text-sm rounded-md hover:bg-[#F5F7FA] leading-snug ${
                         currentPage === 'rebar-estimation'
                           ? 'text-[#2563A6] font-semibold bg-[#EAF3FB]/60'
@@ -666,10 +640,9 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
                       }`}
                     >
                       Rebar Estimation &amp; Quantity Take-Offs
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleNavClick('rebar-detailing')}
+                    </PageLink>
+                    <PageLink page="rebar-detailing"
+                      onFollow={() => handleNavClick('rebar-detailing')}
                       className={`text-left px-3 py-2.5 min-h-[44px] text-sm rounded-md hover:bg-[#F5F7FA] leading-snug ${
                         currentPage === 'rebar-detailing'
                           ? 'text-[#2563A6] font-semibold bg-[#EAF3FB]/60'
@@ -677,10 +650,9 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
                       }`}
                     >
                       Rebar Detailing (Slabs, Columns, Beams)
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleNavClick('bar-bending-schedules')}
+                    </PageLink>
+                    <PageLink page="bar-bending-schedules"
+                      onFollow={() => handleNavClick('bar-bending-schedules')}
                       className={`text-left px-3 py-2.5 min-h-[44px] text-sm rounded-md hover:bg-[#F5F7FA] leading-snug ${
                         currentPage === 'bar-bending-schedules'
                           ? 'text-[#2563A6] font-semibold bg-[#EAF3FB]/60'
@@ -688,10 +660,9 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
                       }`}
                     >
                       Bar Bending &amp; Pending Schedules
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleNavClick('structural-elements-industries')}
+                    </PageLink>
+                    <PageLink page="structural-elements-industries"
+                      onFollow={() => handleNavClick('structural-elements-industries')}
                       className={`text-left px-3 py-2.5 min-h-[44px] text-sm rounded-md hover:bg-[#F5F7FA] leading-snug ${
                         currentPage === 'structural-elements-industries'
                           ? 'text-[#2563A6] font-semibold bg-[#EAF3FB]/60'
@@ -699,7 +670,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
                       }`}
                     >
                       Structures &amp; Industry Sectors
-                    </button>
+                    </PageLink>
                       </div>
                     </motion.div>
                   )}
@@ -736,9 +707,8 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
                       className="overflow-hidden"
                     >
                       <div className="pl-3 pr-1 pb-2 flex flex-col space-y-1">
-                    <button
-                      type="button"
-                      onClick={() => handleNavClick('title-abstracting')}
+                    <PageLink page="title-abstracting"
+                      onFollow={() => handleNavClick('title-abstracting')}
                       className={`text-left px-3 py-2.5 min-h-[44px] text-sm rounded-md hover:bg-[#F5F7FA] leading-snug ${
                         currentPage === 'title-abstracting'
                           ? 'text-[#2563A6] font-semibold bg-[#EAF3FB]/60'
@@ -746,10 +716,9 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
                       }`}
                     >
                       Title Abstracting
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleNavClick('title-examination')}
+                    </PageLink>
+                    <PageLink page="title-examination"
+                      onFollow={() => handleNavClick('title-examination')}
                       className={`text-left px-3 py-2.5 min-h-[44px] text-sm rounded-md hover:bg-[#F5F7FA] leading-snug ${
                         currentPage === 'title-examination'
                           ? 'text-[#2563A6] font-semibold bg-[#EAF3FB]/60'
@@ -757,7 +726,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
                       }`}
                     >
                       Title Examination
-                    </button>
+                    </PageLink>
                       </div>
                     </motion.div>
                   )}
@@ -766,41 +735,37 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
 
               {/* 5. Industries, 6. About, 7. Contact */}
               <div className="pt-2 border-t border-[#F1F5F9] space-y-1">
-                <button
-                  type="button"
-                  onClick={() => handleNavClick('home', 'industries-section')}
+                <PageLink page="home" anchorId="industries-section"
+                  onFollow={() => handleNavClick('home', 'industries-section')}
                   className="w-full text-left px-3 py-2.5 min-h-[44px] text-base font-semibold text-[#142D49] rounded-md hover:bg-[#F5F7FA] transition-colors"
                 >
                   Industries
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleNavClick('about')}
+                </PageLink>
+                <PageLink page="about"
+                  onFollow={() => handleNavClick('about')}
                   className={`w-full text-left px-3 py-2.5 min-h-[44px] text-base font-semibold rounded-md hover:bg-[#F5F7FA] transition-colors ${
                     currentPage === 'about' ? 'text-[#2563A6] bg-[#EAF3FB]/60' : 'text-[#142D49]'
                   }`}
                 >
                   About
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleNavClick('contact')}
+                </PageLink>
+                <PageLink page="contact"
+                  onFollow={() => handleNavClick('contact')}
                   className={`w-full text-left px-3 py-2.5 min-h-[44px] text-base font-semibold rounded-md hover:bg-[#F5F7FA] transition-colors ${
                     currentPage === 'contact' ? 'text-[#2563A6] bg-[#EAF3FB]/60' : 'text-[#142D49]'
                   }`}
                 >
                   Contact
-                </button>
+                </PageLink>
               </div>
 
               <div className="pt-4 px-3">
-                <button
-                  type="button"
-                  onClick={() => handleNavClick('quote')}
+                <PageLink page="quote"
+                  onFollow={() => handleNavClick('quote')}
                   className="corp-btn w-full py-3 px-4 min-h-[44px] text-center font-semibold text-white bg-[#2563A6] hover:bg-[#1D4E83] rounded-lg shadow-sm"
                 >
                   Request a Quote
-                </button>
+                </PageLink>
               </div>
             </div>
             </motion.nav>

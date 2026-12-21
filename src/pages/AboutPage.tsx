@@ -1,4 +1,5 @@
 import React from 'react';
+import { PageLink } from '../components/PageLink';
 import { PageId } from '../types';
 import {
   COMPANY_INFO,
@@ -315,14 +316,13 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                     </p>
                   </div>
                   <div className="pt-4 mt-5 border-t border-[#F1F5F9]">
-                    <button
-                      type="button"
-                      onClick={() => onNavigate(item.id)}
+                    <PageLink page={item.id}
+                      onFollow={() => onNavigate(item.id)}
                       className="text-xs font-semibold text-[#2563A6] hover:underline inline-flex items-center gap-1"
                     >
                       <span>Explore {item.title}</span>
                       <ArrowRight className="w-3.5 h-3.5 corp-arrow corp-arrow-right" />
-                    </button>
+                    </PageLink>
                   </div>
                 </div>
               </StaggerItem>
@@ -343,14 +343,13 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                   </p>
                 </div>
                 <div className="pt-4 mt-5 border-t border-[#E2E8F0]">
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('software-consulting')}
+                  <PageLink page="software-consulting"
+                    onFollow={() => onNavigate('software-consulting')}
                     className="text-xs font-semibold text-[#2563A6] hover:underline inline-flex items-center gap-1"
                   >
                     <span>Explore Software Consulting Services</span>
                     <ArrowRight className="w-3.5 h-3.5 corp-arrow corp-arrow-right" />
-                  </button>
+                  </PageLink>
                 </div>
               </div>
             </StaggerItem>
@@ -414,14 +413,13 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                 Arrowspace Technology adapts software engineering, AI workflows, and domain delivery to the operational realities of each industry.
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('home', 'industries-section')}
+            <PageLink page="home" anchorId="industries-section"
+              onFollow={() => onNavigate('home', 'industries-section')}
               className="group text-xs sm:text-sm font-semibold text-[#2563A6] hover:text-[#1D4E83] transition-colors inline-flex items-center gap-1 shrink-0 self-start md:self-auto"
             >
               <span>View Industries Overview</span>
               <ArrowRight className="w-4 h-4 corp-arrow corp-arrow-right" />
-            </button>
+            </PageLink>
           </SectionReveal>
 
           <StaggerGrid staggerDelay={0.035} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
@@ -503,22 +501,20 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                   </div>
                 </div>
                 <div className="pt-5 mt-5 border-t border-[#F1F5F9] flex flex-wrap gap-4">
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('rebar-estimation')}
+                  <PageLink page="rebar-estimation"
+                    onFollow={() => onNavigate('rebar-estimation')}
                     className="group text-xs font-semibold text-[#2563A6] hover:underline inline-flex items-center gap-1"
                   >
                     <span>Rebar Estimation</span>
                     <ArrowRight className="w-3.5 h-3.5 corp-arrow corp-arrow-right" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('rebar-detailing')}
+                  </PageLink>
+                  <PageLink page="rebar-detailing"
+                    onFollow={() => onNavigate('rebar-detailing')}
                     className="group text-xs font-semibold text-[#2563A6] hover:underline inline-flex items-center gap-1"
                   >
                     <span>Rebar Detailing</span>
                     <ArrowRight className="w-3.5 h-3.5 corp-arrow corp-arrow-right" />
-                  </button>
+                  </PageLink>
                 </div>
               </div>
             </StaggerItem>
@@ -558,22 +554,20 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                   </div>
                 </div>
                 <div className="pt-5 mt-5 border-t border-[#F1F5F9] flex flex-wrap gap-4">
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('title-abstracting')}
+                  <PageLink page="title-abstracting"
+                    onFollow={() => onNavigate('title-abstracting')}
                     className="group text-xs font-semibold text-[#2563A6] hover:underline inline-flex items-center gap-1"
                   >
                     <span>Title Abstracting</span>
                     <ArrowRight className="w-3.5 h-3.5 corp-arrow corp-arrow-right" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('title-examination')}
+                  </PageLink>
+                  <PageLink page="title-examination"
+                    onFollow={() => onNavigate('title-examination')}
                     className="group text-xs font-semibold text-[#2563A6] hover:underline inline-flex items-center gap-1"
                   >
                     <span>Title Examination</span>
                     <ArrowRight className="w-3.5 h-3.5 corp-arrow corp-arrow-right" />
-                  </button>
+                  </PageLink>
                 </div>
               </div>
             </StaggerItem>
@@ -647,21 +641,19 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             </p>
           </div>
           <div className="flex flex-col sm:flex-row gap-3 shrink-0">
-            <button
-              type="button"
-              onClick={() => onNavigate('quote')}
+            <PageLink page="quote"
+              onFollow={() => onNavigate('quote')}
               className="corp-btn group px-6 py-3 text-sm font-semibold text-white bg-[#2563A6] hover:bg-[#1D4E83] rounded-lg transition-colors whitespace-nowrap inline-flex items-center justify-center gap-2"
             >
               <span>Request a Quote</span>
               <ArrowRight className="w-4 h-4 corp-arrow corp-arrow-right" />
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('contact')}
+            </PageLink>
+            <PageLink page="contact"
+              onFollow={() => onNavigate('contact')}
               className="corp-btn px-6 py-3 text-sm font-semibold text-white/90 hover:text-white bg-white/10 hover:bg-white/15 border border-white/20 rounded-lg transition-colors whitespace-nowrap"
             >
               Contact Us
-            </button>
+            </PageLink>
           </div>
         </SectionReveal>
 

@@ -1,4 +1,5 @@
 import React from 'react';
+import { PageLink } from './PageLink';
 import { PageId } from '../types';
 import { COMPANY_INFO } from '../data/companyData';
 import { Phone, Mail, MapPin, ShieldCheck, ArrowRight } from 'lucide-react';
@@ -22,9 +23,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           
           {/* Brand & Mission Statement (col-span-4) */}
           <div className="lg:col-span-4 space-y-4">
-            <button
-              type="button"
-              onClick={() => handleNavClick('home')}
+            <PageLink page="home"
+              onFollow={() => handleNavClick('home')}
               className="inline-flex items-center bg-white rounded-lg px-3.5 py-2 shadow-xs"
               aria-label="Arrowspace Technology Home"
             >
@@ -33,7 +33,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 alt="Arrowspace Technology"
                 className="h-10 w-auto object-contain"
               />
-            </button>
+            </PageLink>
 
             <p className="text-sm text-white/75 leading-relaxed pr-4">
               Providing AI &amp; Software Consulting Services, Construction &ndash; Rebar Detailing &amp; Estimation, and Property Title Services for B2B organizations.
@@ -64,44 +64,44 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </h2>
             <ul className="space-y-2 text-sm text-white/75 pb-3">
               <li>
-                <button
-                  onClick={() => handleNavClick('ai-development')}
+                <PageLink page="ai-development"
+                  onFollow={() => handleNavClick('ai-development')}
                   className="hover:text-white transition-colors text-left"
                 >
                   AI Development
-                </button>
+                </PageLink>
               </li>
               <li>
-                <button
-                  onClick={() => handleNavClick('agentic-ai')}
+                <PageLink page="agentic-ai"
+                  onFollow={() => handleNavClick('agentic-ai')}
                   className="hover:text-white transition-colors text-left"
                 >
                   Agentic AI
-                </button>
+                </PageLink>
               </li>
               <li>
-                <button
-                  onClick={() => handleNavClick('mobile-app-development')}
+                <PageLink page="mobile-app-development"
+                  onFollow={() => handleNavClick('mobile-app-development')}
                   className="hover:text-white transition-colors text-left"
                 >
                   Mobile Application Development
-                </button>
+                </PageLink>
               </li>
               <li>
-                <button
-                  onClick={() => handleNavClick('web-app-development')}
+                <PageLink page="web-app-development"
+                  onFollow={() => handleNavClick('web-app-development')}
                   className="hover:text-white transition-colors text-left"
                 >
                   Web Application Development
-                </button>
+                </PageLink>
               </li>
               <li>
-                <button
-                  onClick={() => handleNavClick('software-consulting')}
+                <PageLink page="software-consulting"
+                  onFollow={() => handleNavClick('software-consulting')}
                   className="hover:text-white transition-colors text-left"
                 >
                   Software Consulting Services
-                </button>
+                </PageLink>
               </li>
             </ul>
 
@@ -110,37 +110,37 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </h2>
             <ul className="space-y-2 text-sm text-white/75">
               <li>
-                <button
-                  onClick={() => handleNavClick('rebar-estimation')}
+                <PageLink page="rebar-estimation"
+                  onFollow={() => handleNavClick('rebar-estimation')}
                   className="hover:text-white transition-colors text-left"
                 >
                   Estimation &amp; Quantity Take-Offs
-                </button>
+                </PageLink>
               </li>
               <li>
-                <button
-                  onClick={() => handleNavClick('rebar-detailing')}
+                <PageLink page="rebar-detailing"
+                  onFollow={() => handleNavClick('rebar-detailing')}
                   className="hover:text-white transition-colors text-left"
                 >
                   Detailing (Slabs, Columns, Beams)
-                </button>
+                </PageLink>
               </li>
               <li>
-                <button
-                  onClick={() => handleNavClick('bar-bending-schedules')}
+                <PageLink page="bar-bending-schedules"
+                  onFollow={() => handleNavClick('bar-bending-schedules')}
                   className="hover:text-white transition-colors text-left"
                 >
                   Bar Bending &amp; Pending Schedules
-                </button>
+                </PageLink>
               </li>
               <li>
-                <button
-                  onClick={() => handleNavClick('quote')}
+                <PageLink page="quote"
+                  onFollow={() => handleNavClick('quote')}
                   className="text-[#90CDF4] hover:text-white font-medium flex items-center gap-1.5 transition-colors pt-1 group"
                 >
                   <span>Request a Quote</span>
                   <ArrowRight className="w-3.5 h-3.5 corp-arrow corp-arrow-right" />
-                </button>
+                </PageLink>
               </li>
             </ul>
           </div>
@@ -152,20 +152,20 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </h2>
             <ul className="space-y-2.5 text-sm text-white/75">
               <li>
-                <button
-                  onClick={() => handleNavClick('title-abstracting')}
+                <PageLink page="title-abstracting"
+                  onFollow={() => handleNavClick('title-abstracting')}
                   className="hover:text-white transition-colors text-left"
                 >
                   Title Abstracting
-                </button>
+                </PageLink>
               </li>
               <li>
-                <button
-                  onClick={() => handleNavClick('title-examination')}
+                <PageLink page="title-examination"
+                  onFollow={() => handleNavClick('title-examination')}
                   className="hover:text-white transition-colors text-left"
                 >
                   Title Examination
-                </button>
+                </PageLink>
               </li>
               <li className="pt-2">
                 <h2 className="text-xs font-bold uppercase tracking-wider text-white/90 mb-2">
@@ -173,28 +173,28 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 </h2>
               </li>
               <li>
-                <button
-                  onClick={() => handleNavClick('structural-elements-industries')}
+                <PageLink page="structural-elements-industries"
+                  onFollow={() => handleNavClick('structural-elements-industries')}
                   className="hover:text-white transition-colors text-left"
                 >
                   Industries &amp; Structures
-                </button>
+                </PageLink>
               </li>
               <li>
-                <button
-                  onClick={() => handleNavClick('about')}
+                <PageLink page="about"
+                  onFollow={() => handleNavClick('about')}
                   className="hover:text-white transition-colors text-left"
                 >
                   About Our Team
-                </button>
+                </PageLink>
               </li>
               <li>
-                <button
-                  onClick={() => handleNavClick('contact')}
+                <PageLink page="contact"
+                  onFollow={() => handleNavClick('contact')}
                   className="hover:text-white transition-colors text-left"
                 >
                   Contact &amp; Offices
-                </button>
+                </PageLink>
               </li>
             </ul>
           </div>
@@ -240,19 +240,19 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           </div>
 
           <div className="flex items-center gap-6">
-            <button
-              onClick={() => handleNavClick('privacy-policy')}
+            <PageLink page="privacy-policy"
+              onFollow={() => handleNavClick('privacy-policy')}
               className="hover:text-white transition-colors"
             >
               Privacy Policy
-            </button>
+            </PageLink>
             <span className="text-white/20">·</span>
-            <button
-              onClick={() => handleNavClick('terms')}
+            <PageLink page="terms"
+              onFollow={() => handleNavClick('terms')}
               className="hover:text-white transition-colors"
             >
               Terms &amp; Conditions
-            </button>
+            </PageLink>
           </div>
         </div>
 

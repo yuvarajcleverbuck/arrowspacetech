@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { PageLink } from './PageLink';
 import { AnimatePresence, motion } from 'motion/react';
 import { PageId } from '../types';
 import { COMPANY_INFO } from '../data/companyData';
@@ -196,14 +197,13 @@ export const GlobalPresenceSection: React.FC<GlobalPresenceSectionProps> = ({ on
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={() => onNavigate('contact')}
+          <PageLink page="contact"
+            onFollow={() => onNavigate('contact')}
             className="corp-btn text-sm font-semibold text-[#2563A6] hover:text-[#1D4E83] inline-flex items-center gap-1.5 shrink-0 self-start lg:self-auto group"
           >
             <span>Connect With Our Offices</span>
             <ArrowRight className="w-4 h-4 corp-arrow corp-arrow-right" />
-          </button>
+          </PageLink>
         </SectionReveal>
 
         {/* Illustrative World Map Panel */}
@@ -579,9 +579,8 @@ export const GlobalPresenceSection: React.FC<GlobalPresenceSectionProps> = ({ on
                   >
                     {selectedOffice.otherLabel}
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => {
+                  <PageLink page="contact"
+                    onFollow={() => {
                       setSelectedHub(null);
                       onNavigate('contact');
                     }}
@@ -589,7 +588,7 @@ export const GlobalPresenceSection: React.FC<GlobalPresenceSectionProps> = ({ on
                   >
                     <span>Contact This Office</span>
                     <ArrowRight className="w-4 h-4 corp-arrow corp-arrow-right" />
-                  </button>
+                  </PageLink>
                 </div>
               </div>
             </motion.div>

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { PageLink } from './PageLink';
 import { AnimatePresence, motion } from 'motion/react';
 import { CarouselSlide, PageId } from '../types';
 import { CORPORATE_EASE } from './MotionPrimitives';
@@ -261,14 +262,13 @@ export const ImageCarousel: React.FC<ImageCarouselProps> = ({ slides, onNavigate
             })}
           </div>
 
-          <button
-            type="button"
-            onClick={() => onNavigate(activeSlide.targetPage)}
+          <PageLink page={activeSlide.targetPage}
+            onFollow={() => onNavigate(activeSlide.targetPage)}
             className="text-[11px] font-semibold text-[#90CDF4] hover:text-white inline-flex items-center gap-1 whitespace-nowrap shrink-0 transition-colors group"
           >
             <span>{activeSlide.ctaLabel}</span>
             <ArrowRight className="w-3.5 h-3.5 corp-arrow corp-arrow-right" />
-          </button>
+          </PageLink>
         </div>
       </div>
     </div>

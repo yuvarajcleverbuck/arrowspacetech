@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { PageLink } from '../components/PageLink';
 import { PageId } from '../types';
 import { BUSINESS_CATEGORY_LABELS, SERVICES_DATA, STRUCTURAL_ELEMENTS, INDUSTRIES, IMAGES } from '../data/companyData';
 import { Breadcrumbs } from '../components/Breadcrumbs';
@@ -63,12 +64,12 @@ export const ServicePage: React.FC<ServicePageProps> = ({ pageId, onNavigate }) 
     return (
       <div className="py-20 text-center">
         <h2 className="text-xl font-bold text-[#142D49]">Service Not Found</h2>
-        <button
-          onClick={() => onNavigate('home')}
+        <PageLink page="home"
+          onFollow={() => onNavigate('home')}
           className="mt-4 text-sm text-[#2563A6] underline"
         >
           Return to Home
-        </button>
+        </PageLink>
       </div>
     );
   }
@@ -151,19 +152,19 @@ export const ServicePage: React.FC<ServicePageProps> = ({ pageId, onNavigate }) 
             </p>
 
             <div className="pt-2 flex flex-wrap items-center gap-3">
-              <button
-                onClick={() => onNavigate('quote')}
+              <PageLink page="quote"
+                onFollow={() => onNavigate('quote')}
                 className="corp-btn px-5 py-3 text-sm font-semibold text-white bg-[#2563A6] hover:bg-[#1D4E83] rounded-lg transition-colors flex items-center gap-2 group shadow-sm"
               >
                 <span>Request a Quote for this Service</span>
                 <ArrowRight className="w-4 h-4 corp-arrow corp-arrow-right" />
-              </button>
-              <button
-                onClick={() => onNavigate('contact')}
+              </PageLink>
+              <PageLink page="contact"
+                onFollow={() => onNavigate('contact')}
                 className="corp-btn px-5 py-3 text-sm font-semibold text-[#142D49] hover:bg-[#EAF3FB] border border-[#CBD5E1] rounded-lg transition-colors"
               >
                 Inquire Directly
-              </button>
+              </PageLink>
             </div>
           </HeroReveal>
 
@@ -392,9 +393,8 @@ export const ServicePage: React.FC<ServicePageProps> = ({ pageId, onNavigate }) 
             <StaggerGrid staggerDelay={0.045} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {relatedServices.map((rel) => (
                 <StaggerItem key={rel.id} className="flex">
-                  <button
-                    type="button"
-                    onClick={() => onNavigate(rel.id)}
+                  <PageLink page={rel.id}
+                    onFollow={() => onNavigate(rel.id)}
                     className="corp-card corp-btn w-full text-left p-4 rounded-xl border border-[#E2E8F0] bg-white hover:border-[#2563A6] transition-colors flex flex-col justify-between group"
                   >
                     <div>
@@ -409,7 +409,7 @@ export const ServicePage: React.FC<ServicePageProps> = ({ pageId, onNavigate }) 
                       <span>View Service</span>
                       <ArrowRight className="w-3.5 h-3.5 corp-arrow corp-arrow-right" />
                     </span>
-                  </button>
+                  </PageLink>
                 </StaggerItem>
               ))}
             </StaggerGrid>
@@ -424,13 +424,13 @@ export const ServicePage: React.FC<ServicePageProps> = ({ pageId, onNavigate }) 
               {ctaDescription}
             </p>
           </div>
-          <button
-            onClick={() => onNavigate('quote')}
+          <PageLink page="quote"
+            onFollow={() => onNavigate('quote')}
             className="corp-btn group px-6 py-3 text-sm font-semibold text-white bg-[#2563A6] hover:bg-[#1D4E83] rounded-lg transition-colors whitespace-nowrap flex items-center gap-2"
           >
             <span>Request a Quote</span>
             <ArrowRight className="w-4 h-4 corp-arrow corp-arrow-right" />
-          </button>
+          </PageLink>
         </SectionReveal>
 
       </div>

@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { PageLink } from '../components/PageLink';
 import { PageId } from '../types';
 import {
   COMPANY_INFO,
@@ -81,6 +82,24 @@ const DivisionVideoPreview: React.FC<DivisionVideoPreviewProps> = ({
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [videoError, setVideoError] = useState(false);
   const [isPaused, setIsPaused] = useState(prefersReducedMotion);
+  const [isNearView, setIsNearView] = useState(false);
+
+  // Videos are several MB each, so only request one once it is close to the screen.
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsNearView(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '200px' },
+    );
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     setIsPaused(prefersReducedMotion);
@@ -123,13 +142,13 @@ const DivisionVideoPreview: React.FC<DivisionVideoPreviewProps> = ({
     <div className="relative rounded-xl overflow-hidden border border-[#E2E8F0] bg-[#142D49] aspect-video mb-5">
       <video
         ref={videoRef}
-        src={src}
+        src={isNearView ? src : undefined}
         poster={poster}
         autoPlay={!prefersReducedMotion}
         loop
         muted
         playsInline
-        preload="metadata"
+        preload="none"
         onError={() => setVideoError(true)}
         onPlay={() => setIsPaused(false)}
         onPause={() => setIsPaused(true)}
@@ -274,20 +293,18 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                     <span>Explore Our Services</span>
                     <ArrowRight className="w-4 h-4 corp-arrow corp-arrow-right" />
                   </a>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('quote')}
+                  <PageLink page="quote"
+                    onFollow={() => onNavigate('quote')}
                     className="corp-btn px-6 py-3.5 text-sm font-semibold text-white bg-white/10 hover:bg-white/15 border border-white/25 rounded-lg whitespace-nowrap"
                   >
                     Request a Quote
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('contact')}
+                  </PageLink>
+                  <PageLink page="contact"
+                    onFollow={() => onNavigate('contact')}
                     className="corp-btn px-4 py-3.5 text-sm font-semibold text-white/85 hover:text-white underline underline-offset-4 whitespace-nowrap"
                   >
                     Contact Us
-                  </button>
+                  </PageLink>
                 </div>
               </HeroReveal>
 
@@ -338,14 +355,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 Our AI, software consulting, and engineering teams design scalable applications and connected AI workflows that integrate cleanly into existing business platforms and improve operational efficiency under disciplined quality reviews.
               </p>
               <div className="pt-2">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('about')}
+                <PageLink page="about"
+                  onFollow={() => onNavigate('about')}
                   className="text-sm font-semibold text-[#2563A6] hover:text-[#1D4E83] inline-flex items-center gap-1.5 transition-colors group"
                 >
                   <span>Learn More About Our Company</span>
                   <ArrowRight className="w-4 h-4 corp-arrow corp-arrow-right" />
-                </button>
+                </PageLink>
               </div>
             </SectionReveal>
 
@@ -446,14 +462,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               </div>
               <div className="pt-4 border-t border-[#F1F5F9] flex flex-col items-start gap-1.5">
                 <span className="text-xs text-[#667487]">Technology Teams</span>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('ai-development')}
+                <PageLink page="ai-development"
+                  onFollow={() => onNavigate('ai-development')}
                   className="text-sm font-semibold text-[#2563A6] group-hover:text-[#1D4E83] inline-flex items-center gap-1.5 text-left leading-snug transition-colors"
                 >
                   <span>Explore AI &amp; Software Consulting Services</span>
                   <ArrowRight className="w-4 h-4 shrink-0 corp-arrow corp-arrow-right" />
-                </button>
+                </PageLink>
               </div>
             </div>
             </StaggerItem>
@@ -503,14 +518,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               </div>
               <div className="pt-4 border-t border-[#F1F5F9] flex flex-col items-start gap-1.5">
                 <span className="text-xs text-[#667487]">Contractors &amp; Fabricators</span>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('rebar-estimation')}
+                <PageLink page="rebar-estimation"
+                  onFollow={() => onNavigate('rebar-estimation')}
                   className="text-sm font-semibold text-[#2563A6] group-hover:text-[#1D4E83] inline-flex items-center gap-1.5 text-left leading-snug transition-colors"
                 >
                   <span>Explore Construction &ndash; Rebar Detailing &amp; Estimation</span>
                   <ArrowRight className="w-4 h-4 shrink-0 corp-arrow corp-arrow-right" />
-                </button>
+                </PageLink>
               </div>
             </div>
             </StaggerItem>
@@ -559,14 +573,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               </div>
               <div className="pt-4 border-t border-[#F1F5F9] flex flex-col items-start gap-1.5">
                 <span className="text-xs text-[#667487]">Title Agents &amp; Attorneys</span>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('title-abstracting')}
+                <PageLink page="title-abstracting"
+                  onFollow={() => onNavigate('title-abstracting')}
                   className="text-sm font-semibold text-[#2563A6] group-hover:text-[#1D4E83] inline-flex items-center gap-1.5 text-left leading-snug transition-colors"
                 >
                   <span>Explore Property Title Services</span>
                   <ArrowRight className="w-4 h-4 shrink-0 corp-arrow corp-arrow-right" />
-                </button>
+                </PageLink>
               </div>
             </div>
             </StaggerItem>
@@ -591,14 +604,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 We partner with organizations to modernize technology systems, transform manual workflows into intelligent digital operations, and build scalable AI, web, mobile, and consulting solutions that connect seamlessly with existing business platforms.
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('software-consulting')}
+            <PageLink page="software-consulting"
+              onFollow={() => onNavigate('software-consulting')}
               className="text-sm font-semibold text-[#2563A6] hover:text-[#1D4E83] inline-flex items-center gap-1.5 shrink-0 self-start md:self-auto transition-colors group"
             >
               <span>Discuss an AI or Software Project</span>
               <ArrowUpRight className="w-4 h-4 corp-arrow corp-arrow-diag" />
-            </button>
+            </PageLink>
           </SectionReveal>
 
           <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -648,14 +660,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 </div>
 
                 <div className="px-6 pb-5 pt-3 border-t border-[#E2E8F0] flex items-center justify-between">
-                  <button
-                    type="button"
-                    onClick={() => onNavigate(item.id)}
+                  <PageLink page={item.id}
+                    onFollow={() => onNavigate(item.id)}
                     className="text-xs font-semibold text-[#2563A6] hover:underline inline-flex items-center gap-1"
                   >
                     <span>Explore {item.title}</span>
                     <ArrowRight className="w-3.5 h-3.5 corp-arrow corp-arrow-right" />
-                  </button>
+                  </PageLink>
                 </div>
               </div>
               </StaggerItem>
@@ -676,14 +687,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 </p>
               </div>
               <div className="pt-5">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('quote')}
+                <PageLink page="quote"
+                  onFollow={() => onNavigate('quote')}
                   className="corp-btn w-full py-2.5 px-4 text-xs sm:text-sm font-semibold text-white bg-[#2563A6] hover:bg-[#1D4E83] rounded-lg inline-flex items-center justify-center gap-2 group"
                 >
                   <span>Request AI &amp; Software Consultation</span>
                   <ArrowRight className="w-4 h-4 corp-arrow corp-arrow-right" />
-                </button>
+                </PageLink>
               </div>
             </div>
             </StaggerItem>
@@ -806,14 +816,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   <p className="text-xs text-[#667487] leading-relaxed">
                     Retrieving and organizing chains of title, recorded warranty and quitclaim deeds, open mortgages, deeds of trust, assignments, tax certificates, and judgment dockets.
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('title-abstracting')}
+                  <PageLink page="title-abstracting"
+                    onFollow={() => onNavigate('title-abstracting')}
                     className="mt-2 text-xs font-semibold text-[#2563A6] hover:underline inline-flex items-center gap-1 group"
                   >
                     <span>View Title Abstracting Deliverables</span>
                     <ArrowRight className="w-3.5 h-3.5 corp-arrow corp-arrow-right" />
-                  </button>
+                  </PageLink>
                 </div>
 
                 <div className="corp-card p-4 rounded-xl bg-white border border-[#E2E8F0] hover:border-[#2563A6] hover:shadow-sm">
@@ -826,26 +835,24 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   <p className="text-xs text-[#667487] leading-relaxed">
                     Reviewing vesting, entity authority, probate records, divorce decrees, and legal descriptions to identify title defects and prepare clear commitment requirements.
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('title-examination')}
+                  <PageLink page="title-examination"
+                    onFollow={() => onNavigate('title-examination')}
                     className="mt-2 text-xs font-semibold text-[#2563A6] hover:underline inline-flex items-center gap-1 group"
                   >
                     <span>View Title Examination Process</span>
                     <ArrowRight className="w-3.5 h-3.5 corp-arrow corp-arrow-right" />
-                  </button>
+                  </PageLink>
                 </div>
               </div>
 
               <div className="pt-2">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('quote')}
+                <PageLink page="quote"
+                  onFollow={() => onNavigate('quote')}
                   className="corp-btn px-5 py-2.5 text-xs font-semibold text-white bg-[#142D49] hover:bg-[#1B3B60] rounded-lg inline-flex items-center gap-2 group"
                 >
                   <span>Request Title Search Quote</span>
                   <ArrowRight className="w-3.5 h-3.5 corp-arrow corp-arrow-right" />
-                </button>
+                </PageLink>
               </div>
 
             </SectionReveal>
@@ -873,21 +880,19 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             </div>
             
             <div className="flex flex-wrap items-center gap-4 shrink-0">
-              <button
-                type="button"
-                onClick={() => onNavigate('rebar-detailing')}
+              <PageLink page="rebar-detailing"
+                onFollow={() => onNavigate('rebar-detailing')}
                 className="text-sm font-semibold text-[#2563A6] hover:text-[#1D4E83] inline-flex items-center gap-1 transition-colors group"
               >
                 <span>Detailing Overview</span>
                 <ArrowUpRight className="w-4 h-4 corp-arrow corp-arrow-diag" />
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('quote')}
+              </PageLink>
+              <PageLink page="quote"
+                onFollow={() => onNavigate('quote')}
                 className="corp-btn px-4 py-2 text-xs font-semibold text-white bg-[#2563A6] hover:bg-[#1D4E83] rounded-lg"
               >
                 Inquire About Rebar
-              </button>
+              </PageLink>
             </div>
           </SectionReveal>
 
@@ -934,21 +939,19 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 </div>
 
                 <div className="px-6 pb-5 pt-3 border-t border-[#E2E8F0] flex items-center justify-between">
-                  <button
-                    type="button"
-                    onClick={() => onNavigate(offering.targetPage)}
+                  <PageLink page={offering.targetPage}
+                    onFollow={() => onNavigate(offering.targetPage)}
                     className="text-xs font-semibold text-[#2563A6] hover:underline inline-flex items-center gap-1"
                   >
                     <span>View Service Details</span>
                     <ArrowRight className="w-3.5 h-3.5 corp-arrow corp-arrow-right" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('contact')}
+                  </PageLink>
+                  <PageLink page="contact"
+                    onFollow={() => onNavigate('contact')}
                     className="text-xs font-medium text-[#667487] hover:text-[#142D49] transition-colors"
                   >
                     Inquire
-                  </button>
+                  </PageLink>
                 </div>
               </div>
               </StaggerItem>
@@ -972,21 +975,19 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 </p>
               </div>
               <div className="pt-6 space-y-2">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('quote')}
+                <PageLink page="quote"
+                  onFollow={() => onNavigate('quote')}
                   className="corp-btn w-full py-2.5 px-4 text-xs font-semibold text-white bg-[#142D49] hover:bg-[#1B3B60] rounded-lg inline-flex items-center justify-center gap-2 group/btn"
                 >
                   <span>Request Rebar Quote</span>
                   <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover/btn:translate-x-0.5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('structural-elements-industries')}
+                </PageLink>
+                <PageLink page="structural-elements-industries"
+                  onFollow={() => onNavigate('structural-elements-industries')}
                   className="corp-btn w-full py-2 px-4 text-xs font-semibold text-[#2563A6] hover:bg-[#EAF3FB] rounded-lg"
                 >
                   View All Supported Structures
-                </button>
+                </PageLink>
               </div>
             </div>
             </StaggerItem>
@@ -1033,14 +1034,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 We help organizations across diverse sectors modernize core systems, turn manual workflows into intelligent digital operations, and apply specialized Construction &ndash; Rebar Detailing &amp; Estimation and Property Title Services where domain precision matters.
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('structural-elements-industries')}
+            <PageLink page="structural-elements-industries"
+              onFollow={() => onNavigate('structural-elements-industries')}
               className="text-sm font-semibold text-[#2563A6] hover:text-[#1D4E83] inline-flex items-center gap-1 shrink-0 self-start md:self-auto transition-colors group"
             >
               <span>Explore Structures &amp; Industries</span>
               <ArrowRight className="w-4 h-4 corp-arrow corp-arrow-right" />
-            </button>
+            </PageLink>
           </SectionReveal>
 
           {/* Unified Industry Cards Grid (All 10 Cards Equal Size) */}
@@ -1202,20 +1202,18 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             </div>
 
             <div className="flex flex-col sm:flex-row gap-3 shrink-0">
-              <button
-                type="button"
-                onClick={() => onNavigate('quote')}
+              <PageLink page="quote"
+                onFollow={() => onNavigate('quote')}
                 className="corp-btn px-6 py-3.5 text-sm font-semibold text-white bg-[#2563A6] hover:bg-[#1D4E83] rounded-lg whitespace-nowrap shadow-sm"
               >
                 Request a Quote
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('contact')}
+              </PageLink>
+              <PageLink page="contact"
+                onFollow={() => onNavigate('contact')}
                 className="corp-btn px-6 py-3.5 text-sm font-semibold text-white/90 hover:text-white bg-white/10 hover:bg-white/15 border border-white/20 rounded-lg whitespace-nowrap"
               >
                 Contact Us
-              </button>
+              </PageLink>
             </div>
           </SectionReveal>
         </div>
