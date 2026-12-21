@@ -92,7 +92,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
     <>
       {/* Top Utility Bar for Direct Contact */}
       <div className="bg-[#142D49] text-white/80 text-xs py-2 px-4 sm:px-6 border-b border-white/10 hidden sm:block">
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
+        <div className="max-w-[93rem] mx-auto flex items-center justify-between gap-4">
           <div className="flex items-center gap-4 lg:gap-6">
             <span className="flex items-center gap-1.5 whitespace-nowrap">
               <span className="text-white/50">US HQ:</span>
@@ -124,7 +124,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
 
       {/* Main Top Bar */}
       <header className="sticky top-0 z-40 bg-white border-b border-[#E2E8F0] shadow-xs">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
+        <div className="max-w-[96rem] mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
 
           {/* Zone 1: Brand logo */}
           <PageLink page="home"
@@ -141,7 +141,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
 
           {/* Zone 2: Desktop Navigation (Standardized Full Service Labels at xl+ so zero overlap/wrap occurs) */}
           <nav
-            className="hidden xl:flex items-center gap-3 2xl:gap-5 text-[12.5px] 2xl:text-sm font-medium text-[#263445]"
+            className="hidden xl:flex items-center gap-4 min-[1440px]:gap-6 text-[14.5px] min-[1536px]:text-[15px] font-semibold text-[#142D49]"
             aria-label="Main Navigation"
           >
             {/* 1. Home */}
@@ -167,7 +167,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
                 aria-expanded={openDropdown === 'ai'}
                 aria-haspopup="true"
               >
-                <span>AI &amp; Software Consulting Services</span>
+                <span className="text-left leading-tight">AI &amp; Software <br className="min-[1720px]:hidden" />Consulting Services</span>
                 <ChevronDown
                   className={`w-4 h-4 shrink-0 transition-transform duration-200 ${
                     openDropdown === 'ai' ? 'rotate-180 text-[#2563A6]' : 'text-[#667487]'
@@ -279,7 +279,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
                 aria-expanded={openDropdown === 'rebar'}
                 aria-haspopup="true"
               >
-                <span>Construction &ndash; Rebar Detailing &amp; Estimation</span>
+                <span className="text-left leading-tight">Construction &ndash; Rebar <br className="min-[1720px]:hidden" />Detailing &amp; Estimation</span>
                 <ChevronDown
                   className={`w-4 h-4 shrink-0 transition-transform duration-200 ${
                     openDropdown === 'rebar' ? 'rotate-180 text-[#2563A6]' : 'text-[#667487]'
@@ -378,7 +378,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
                 aria-expanded={openDropdown === 'title'}
                 aria-haspopup="true"
               >
-                <span>Property Title Services</span>
+                <span className="text-left leading-tight">Property <br className="min-[1720px]:hidden" />Title Services</span>
                 <ChevronDown
                   className={`w-4 h-4 shrink-0 transition-transform duration-200 ${
                     openDropdown === 'title' ? 'rotate-180 text-[#2563A6]' : 'text-[#667487]'

@@ -11,7 +11,6 @@ import {
   LEGACY_REBAR_OFFERINGS,
   STRUCTURAL_ELEMENTS,
   HOMEPAGE_INDUSTRIES,
-  HOW_WE_WORK_STEPS,
   FAQ_ITEMS,
 } from '../data/companyData';
 import { ImageCarousel } from '../components/ImageCarousel';
@@ -26,6 +25,7 @@ import {
 } from '../components/MotionPrimitives';
 import { GlobalPresenceSection } from '../components/GlobalPresenceSection';
 import { FAQAccordion } from '../components/FAQAccordion';
+import { ProcessFlow } from '../components/ProcessFlow';
 import {
   ArrowRight,
   CheckCircle,
@@ -418,9 +418,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           <StaggerGrid className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             
             {/* Pathway 1: AI & Software Consulting Services */}
-            <StaggerItem className="h-full">
-            <div className="corp-card h-full bg-white border border-[#E2E8F0] rounded-2xl p-7 hover:border-[#2563A6] hover:shadow-md shadow-xs flex flex-col justify-between group">
-              <div>
+            <StaggerItem className="h-full lg:grid lg:row-span-4 lg:grid-rows-subgrid lg:gap-y-0">
+            <div className="corp-card h-full bg-white border border-[#E2E8F0] rounded-2xl p-7 hover:border-[#2563A6] hover:shadow-md shadow-xs flex flex-col justify-between group lg:grid lg:row-span-4 lg:grid-rows-subgrid lg:gap-y-0">
+              <div className="lg:contents">
+                <div>
                 <div className="w-12 h-12 rounded-xl bg-[#EAF3FB] text-[#2563A6] flex items-center justify-center mb-5 group-hover:bg-[#2563A6] group-hover:text-white group-hover:scale-105 transition-all duration-200">
                   <Cpu className="w-6 h-6" />
                 </div>
@@ -436,6 +437,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 <p className="text-sm text-[#667487] leading-relaxed mb-5">
                   Applied AI, custom software engineering, and technology strategy—helping businesses modernize core systems, reimagine manual workflows with AI, and deploy scalable web, mobile, and cloud platforms.
                 </p>
+                </div>
                 <DivisionVideoPreview
                   src="/assets/aistudio/396017_medium_beeb505a.mp4"
                   poster={aiDevelopmentService?.heroImage || IMAGES.aiDevelopment}
@@ -474,9 +476,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             </StaggerItem>
 
             {/* Pathway 2: Construction – Rebar Detailing & Estimation */}
-            <StaggerItem className="h-full">
-            <div className="corp-card h-full bg-white border border-[#E2E8F0] rounded-2xl p-7 hover:border-[#2563A6] hover:shadow-md shadow-xs flex flex-col justify-between group">
-              <div>
+            <StaggerItem className="h-full lg:grid lg:row-span-4 lg:grid-rows-subgrid lg:gap-y-0">
+            <div className="corp-card h-full bg-white border border-[#E2E8F0] rounded-2xl p-7 hover:border-[#2563A6] hover:shadow-md shadow-xs flex flex-col justify-between group lg:grid lg:row-span-4 lg:grid-rows-subgrid lg:gap-y-0">
+              <div className="lg:contents">
+                <div>
                 <div className="w-12 h-12 rounded-xl bg-[#EAF3FB] text-[#2563A6] flex items-center justify-center mb-5 group-hover:bg-[#2563A6] group-hover:text-white group-hover:scale-105 transition-all duration-200">
                   <Layers className="w-6 h-6" />
                 </div>
@@ -492,6 +495,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 <p className="text-sm text-[#667487] leading-relaxed mb-5">
                   Construction-focused Rebar Detailing and Estimation for general contractors and fabricators—covering slabs, columns, beams, 2D shop drawings, and fabrication schedules.
                 </p>
+                </div>
                 <DivisionVideoPreview
                   src="/assets/aistudio/214661_tiny_59a3e157.mp4"
                   poster={IMAGES.heroEngineering}
@@ -530,9 +534,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             </StaggerItem>
 
             {/* Pathway 3: Property Title Services */}
-            <StaggerItem className="h-full">
-            <div className="corp-card h-full bg-white border border-[#E2E8F0] rounded-2xl p-7 hover:border-[#2563A6] hover:shadow-md shadow-xs flex flex-col justify-between group">
-              <div>
+            <StaggerItem className="h-full lg:grid lg:row-span-4 lg:grid-rows-subgrid lg:gap-y-0">
+            <div className="corp-card h-full bg-white border border-[#E2E8F0] rounded-2xl p-7 hover:border-[#2563A6] hover:shadow-md shadow-xs flex flex-col justify-between group lg:grid lg:row-span-4 lg:grid-rows-subgrid lg:gap-y-0">
+              <div className="lg:contents">
+                <div>
                 <div className="w-12 h-12 rounded-xl bg-[#EAF3FB] text-[#2563A6] flex items-center justify-center mb-5 group-hover:bg-[#2563A6] group-hover:text-white group-hover:scale-105 transition-all duration-200">
                   <FileCheck2 className="w-6 h-6" />
                 </div>
@@ -548,6 +553,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 <p className="text-sm text-[#667487] leading-relaxed mb-5">
                   Thorough public records searches and title examination supporting title insurance agencies, underwriters, and real estate attorneys across US jurisdictions.
                 </p>
+                </div>
                 <DivisionVideoPreview
                   src="/assets/aistudio/10822-226624975_medium_0cd5f40a.mp4"
                   poster={IMAGES.titleAbstract}
@@ -1127,41 +1133,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       <GlobalPresenceSection onNavigate={onNavigate} />
 
       {/* 11. Company Strengths (Workflow) & FAQ */}
-      <section className="py-20 bg-[#F5F7FA] border-b border-[#E2E8F0]">
+      <section className="py-8 sm:py-10 bg-[#F5F7FA] border-b border-[#E2E8F0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <SectionReveal className="text-center max-w-2xl mx-auto mb-14 space-y-3">
-            <div className="text-xs font-semibold text-[#2563A6] uppercase tracking-wider">
-              Our Process
-            </div>
-            <h2 className="text-3xl font-bold text-[#142D49] tracking-tight">
-              How We Work
-            </h2>
-            <p className="text-sm text-[#667487] leading-relaxed">
-              A clear, four-stage engagement process across AI &amp; Software Consulting Services, Construction &ndash; Rebar Detailing &amp; Estimation, and Property Title Services.
-            </p>
-          </SectionReveal>
-
-          <StaggerGrid staggerDelay={0.055} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {HOW_WE_WORK_STEPS.map((step, idx) => (
-              <StaggerItem key={idx} className="h-full">
-              <div
-                className="corp-card h-full bg-white border border-[#E2E8F0] hover:border-[#2563A6] hover:shadow-md rounded-xl p-6 flex flex-col justify-between shadow-xs"
-              >
-                <div>
-                  <div className="text-2xl font-mono font-bold text-[#2563A6] mb-3 tabular-nums">
-                    {step.stepNumber}.
-                  </div>
-                  <h3 className="text-base font-bold text-[#142D49] mb-2 leading-snug">
-                    {step.title}
-                  </h3>
-                  <p className="text-xs text-[#667487] leading-relaxed">
-                    {step.description}
-                  </p>
-                </div>
-              </div>
-              </StaggerItem>
-            ))}
-          </StaggerGrid>
+          <ProcessFlow />
         </div>
       </section>
 
