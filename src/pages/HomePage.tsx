@@ -26,6 +26,7 @@ import {
 import { GlobalPresenceSection } from '../components/GlobalPresenceSection';
 import { FAQAccordion } from '../components/FAQAccordion';
 import { ProcessFlow } from '../components/ProcessFlow';
+import { WhyChoose } from '../components/WhyChoose';
 import {
   ArrowRight,
   CheckCircle,
@@ -1094,40 +1095,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       </section>
 
       {/* 10. Why Choose Arrowspace Technology (Business Benefits, Quality & Coordination) */}
-      <section className="py-16 bg-[#142D49] text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <SectionReveal className="max-w-3xl space-y-4">
-            <div className="text-xs font-semibold text-[#90CDF4] uppercase tracking-wider">
-              Why Choose Arrowspace Technology
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
-              Built for Business Outcomes, System Modernization &amp; Coordinated Delivery
-            </h2>
-            <p className="text-sm text-white/80 leading-relaxed">
-              As AI builders and engineering specialists, we help businesses modernize existing systems, transform manual workflows into digital operations, and execute specialized rebar detailing and property title research:
-            </p>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 text-xs text-white/85">
-              <div className="flex items-start gap-2.5">
-                <CheckCircle className="w-4 h-4 text-[#90CDF4] shrink-0 mt-0.5" />
-                <span><strong>Modernization &amp; connected AI:</strong> Practical AI solutions and scalable software engineered to integrate with your existing systems and accelerate daily operations.</span>
-              </div>
-              <div className="flex items-start gap-2.5">
-                <CheckCircle className="w-4 h-4 text-[#90CDF4] shrink-0 mt-0.5" />
-                <span><strong>Multi-tier quality review:</strong> Senior software architects, AI engineers, rebar detailers, and title examiners verify every deliverable before release.</span>
-              </div>
-              <div className="flex items-start gap-2.5">
-                <CheckCircle className="w-4 h-4 text-[#90CDF4] shrink-0 mt-0.5" />
-                <span><strong>Standards &amp; governance:</strong> Disciplined software architecture, human-in-the-loop AI checkpoints, ACI/CRSI detailing standards, and title guidelines.</span>
-              </div>
-              <div className="flex items-start gap-2.5">
-                <CheckCircle className="w-4 h-4 text-[#90CDF4] shrink-0 mt-0.5" />
-                <span><strong>US &amp; India coordination:</strong> Responsive US account support paired with dedicated delivery capacity under strict data confidentiality.</span>
-              </div>
-            </div>
-          </SectionReveal>
-        </div>
-      </section>
+      <WhyChoose />
 
       {/* Global Presence & Animated World Map */}
       <GlobalPresenceSection onNavigate={onNavigate} />
