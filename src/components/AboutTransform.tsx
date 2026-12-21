@@ -60,11 +60,19 @@ const clean = (idx: number) => {
 
 export const AboutTransform: React.FC<{ onNavigate: (page: PageId) => void }> = ({ onNavigate }) => {
   const ref = useRef<HTMLDivElement>(null);
-  const seen = useInView(ref, { once: true, amount: 0.3 });
+  // Starts a little before the section arrives, so the entrance is done by the time it is read.
+  const seen = useInView(ref, { once: true, margin: '0px 0px 160px 0px' });
   const onScreen = useInView(ref, { amount: 'some' });
   const reduceMotion = useReducedMotion();
   const [active, setActive] = useState(0);
-  const running = onScreen && !reduceMotion;
+  // The moving parts wait until the entrance has finished, so they never compete with it.
+  const [settled, setSettled] = useState(false);
+  const running = onScreen && settled && !reduceMotion;
+
+  useEffect(() => {
+    if (!seen) return;
+    return runWhenStill(() => setSettled(true), 900);
+  }, [seen]);
   const playState = { animationPlayState: onScreen ? 'running' : 'paused' } as const;
   // Keeps walking through the threads; pointing at a row moves it there.
   useEffect(() => {
@@ -155,28 +163,29 @@ export const AboutTransform: React.FC<{ onNavigate: (page: PageId) => void }> = 
                 { box: '0 0 100 304', place: 'right-0 w-[calc(50%-5.15rem)]', base: '#93C5FD', glow: '#2563A6' },
               ] as const
             ).map((half, side) => (
-              <svg
+              <motion.svg
                 key={half.box}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: seen ? 1 : 0 }}
+                transition={{ duration: 0.6, delay: 0.2 + side * 0.25 }}
                 aria-hidden="true"
                 viewBox={half.box}
                 preserveAspectRatio="none"
-                className={`hidden lg:block absolute inset-y-0 h-full overflow-visible ${half.place}`}
+                className={`hidden lg:block absolute inset-y-0 h-full overflow-visible transform-gpu ${half.place}`}
               >
                 {THREADS.map((thread, idx) => {
                   const on = idx === active;
                   const d = side === 0 ? thread.tangle : clean(idx);
                   return (
                     <g key={thread.challenge} fill="none" strokeLinecap="round">
-                      <motion.path
+                      <path
                         d={d}
                         stroke={on ? half.glow : half.base}
                         strokeWidth={on ? 2 : 1.25}
                         strokeOpacity={on ? 0.9 : 0.7}
-                        initial={{ pathLength: 0 }}
-                        animate={{ pathLength: seen ? 1 : 0 }}
-                        transition={{ duration: 0.9, delay: side * 0.6, ease: CORPORATE_EASE }}
                       />
                       {/* Data that never stops moving through */}
+                      {settled && (
                       <path
                         d={d}
                         pathLength={100}
@@ -186,16 +195,24 @@ export const AboutTransform: React.FC<{ onNavigate: (page: PageId) => void }> = 
                         className="motion-safe:animate-[beam_3s_linear_infinite] motion-reduce:hidden"
                         style={{ ...playState, animationDelay: `${idx * -0.7 - side * 1.5}s` }}
                       />
+                      )}
                     </g>
                   );
                 })}
-              </svg>
+              </motion.svg>
             ))}
 
             {/* The logo where it gets worked out */}
             {/* A painted halo, far cheaper than a glow filter on a moving drawing */}
             <span aria-hidden="true" className="absolute w-64 h-52 bg-[radial-gradient(closest-side,rgba(56,189,248,0.22),transparent)]" />
-            <SplashEmblem className="relative w-44 h-auto overflow-visible" />
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: seen ? 1 : 0 }}
+              transition={{ duration: 0.6 }}
+              className={`relative transform-gpu ${settled ? '' : 'is-offscreen'}`}
+            >
+              <SplashEmblem className="w-44 h-auto overflow-visible" />
+            </motion.div>
           </div>
         </div>
       </div>
