@@ -1,4 +1,5 @@
 import React from 'react';
+import { mailtoUrl, openEmail, trackMailAttempt } from '../components/emailFallback';
 import { PageId } from '../types';
 import { COMPANY_INFO } from '../data/companyData';
 import { Breadcrumbs } from '../components/Breadcrumbs';
@@ -32,7 +33,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
               <LogoCircuit
                 badges={[
                   { x: 62, y: 88, label: 'Call', detail: COMPANY_INFO.phoneDisplay, icon: <Phone className="w-5 h-5" />, href: `tel:${COMPANY_INFO.phoneRaw}` },
-                  { x: 62, y: 252, label: 'Email', detail: COMPANY_INFO.salesEmail, icon: <Mail className="w-5 h-5" />, href: `mailto:${COMPANY_INFO.salesEmail}` },
+                  { x: 62, y: 252, label: 'Email', detail: COMPANY_INFO.salesEmail, icon: <Mail className="w-5 h-5" />, href: mailtoUrl({ to: COMPANY_INFO.salesEmail }), onFollow: () => openEmail({ to: COMPANY_INFO.salesEmail }) },
                   { x: 418, y: 252, label: 'Hours', detail: 'Mon–Fri, 8–6 EST', icon: <Clock className="w-5 h-5" /> },
                   {
                     x: 418,
@@ -54,14 +55,15 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
         <ul className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-10">
           {[
             { Icon: Phone, label: 'Call us', value: COMPANY_INFO.phoneDisplay, href: `tel:${COMPANY_INFO.phoneRaw}` },
-            { Icon: Mail, label: 'Email us', value: COMPANY_INFO.salesEmail, href: `mailto:${COMPANY_INFO.salesEmail}` },
+            { Icon: Mail, label: 'Email us', value: COMPANY_INFO.salesEmail, href: mailtoUrl({ to: COMPANY_INFO.salesEmail }), email: true },
             { Icon: Clock, label: 'Business hours', value: COMPANY_INFO.operatingHours },
-          ].map(({ Icon, label, value, href }) => {
+          ].map(({ Icon, label, value, href, email }) => {
             const Tag = href ? 'a' : 'div';
             return (
               <li key={label} className="flex">
                 <Tag
                   {...(href ? { href } : {})}
+                  {...(email ? { onClick: () => trackMailAttempt({ to: COMPANY_INFO.salesEmail }) } : {})}
                   className="group w-full flex items-center gap-3 rounded-2xl bg-white border border-[#E2E8F0] p-4 transition-all hover:border-[#2563A6] hover:shadow-md"
                 >
                   <span className="w-11 h-11 shrink-0 rounded-xl bg-[#142D49] text-[#67E8F9] flex items-center justify-center group-hover:scale-110 transition-transform">
@@ -81,7 +83,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
           
           {/* Main Direct Message Form (col-span-7) */}
           <HeroReveal delay={0.08} className="lg:col-span-7">
-            <ContactForm />
+            <ContactForm onNavigate={onNavigate} />
           </HeroReveal>
 
           {/* Office Directory & Coordinates (col-span-5) */}

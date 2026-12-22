@@ -1,4 +1,5 @@
 import React from 'react';
+import { EmailLink } from './EmailLink';
 import { PageLink } from './PageLink';
 import { PageId } from '../types';
 import { COMPANY_INFO } from '../data/companyData';
@@ -46,13 +47,12 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <Phone className="w-4 h-4 text-[#2563A6]" />
                 <span>{COMPANY_INFO.phoneDisplay}</span>
               </a>
-              <a
-                href={`mailto:${COMPANY_INFO.salesEmail}`}
+              <EmailLink to={COMPANY_INFO.salesEmail}
                 className="flex items-center gap-2 hover:text-[#90CDF4] transition-colors"
               >
                 <Mail className="w-4 h-4 text-[#2563A6]" />
                 <span>{COMPANY_INFO.salesEmail}</span>
-              </a>
+              </EmailLink>
             </div>
           </div>
 

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { EmailLink } from './EmailLink';
 import { PageLink } from './PageLink';
 import { AnimatePresence, motion } from 'motion/react';
 import { PageId } from '../types';
@@ -112,12 +113,11 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
               Direct: {COMPANY_INFO.phoneDisplay}
             </a>
             <span className="text-white/20" aria-hidden="true">|</span>
-            <a
-              href={`mailto:${COMPANY_INFO.salesEmail}`}
+            <EmailLink to={COMPANY_INFO.salesEmail}
               className="text-white/90 hover:text-white transition-colors whitespace-nowrap"
             >
               {COMPANY_INFO.salesEmail}
-            </a>
+            </EmailLink>
           </div>
         </div>
       </div>

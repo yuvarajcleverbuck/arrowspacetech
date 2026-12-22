@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react';
+import { EmailLink } from './EmailLink';
 import { motion, useInView } from 'motion/react';
 import { ArrowRight, Check, Cpu, FileCheck2, Layers, Mail, Phone, Rocket, User, Users } from 'lucide-react';
 import { PageId, ServiceCategory } from '../types';
@@ -210,10 +211,10 @@ export const QuotePicker: React.FC<QuotePickerProps> = ({ onNavigate, onRequestQ
             <Phone className="w-3.5 h-3.5" aria-hidden="true" />
             Call our US office: {COMPANY_INFO.phoneDisplay}
           </a>
-          <a href={`mailto:${COMPANY_INFO.salesEmail}`} className="inline-flex items-center gap-1.5 hover:text-white">
+          <EmailLink to={COMPANY_INFO.salesEmail} className="inline-flex items-center gap-1.5 hover:text-white">
             <Mail className="w-3.5 h-3.5" aria-hidden="true" />
             {COMPANY_INFO.salesEmail}
-          </a>
+          </EmailLink>
         </div>
         </div>
 

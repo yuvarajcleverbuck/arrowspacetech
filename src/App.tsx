@@ -6,6 +6,7 @@ import { getPageMetadata } from './seo';
 import { SITE_URL, pagePath, readLocation } from './routes';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
+import { EmailFallbackPanel } from './components/EmailFallbackPanel';
 import { useCalmScrolling } from './performance';
 import { PageTransition } from './components/MotionPrimitives';
 import { SvgSplashScreen } from './components/SvgSplashScreen';
@@ -208,6 +209,8 @@ export default function App() {
             {/* Corporate Footer */}
             <Footer onNavigate={handleNavigate} />
       </div>
+
+      <EmailFallbackPanel />
 
       <AnimatePresence>
         {showSplash && (

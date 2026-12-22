@@ -1,4 +1,5 @@
 import React from 'react';
+import { EmailLink } from '../components/EmailLink';
 import { PageId } from '../types';
 import { COMPANY_INFO } from '../data/companyData';
 import { Breadcrumbs } from '../components/Breadcrumbs';
@@ -67,7 +68,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ pageId, onNavigate }) => {
               <section className="space-y-3">
                 <h2 className="text-lg font-bold text-[#142D49]">5. Contact Regarding Privacy</h2>
                 <p>
-                  Inquiries regarding data confidentiality, file purge requests, or security protocols may be directed to <a href={`mailto:${COMPANY_INFO.salesEmail}`} className="text-[#2563A6] font-medium hover:underline">{COMPANY_INFO.salesEmail}</a> or via mail to our headquarters: 19083 Lutterworth CT, Land O&apos; Lakes, FL 34638, USA.
+                  Inquiries regarding data confidentiality, file purge requests, or security protocols may be directed to <EmailLink to={COMPANY_INFO.salesEmail} className="text-[#2563A6] font-medium hover:underline">{COMPANY_INFO.salesEmail}</EmailLink> or via mail to our headquarters: 19083 Lutterworth CT, Land O&apos; Lakes, FL 34638, USA.
                 </p>
               </section>
             </>

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { EmailLink } from './EmailLink';
 import { PageLink } from './PageLink';
 import { AnimatePresence, motion } from 'motion/react';
 import { PageId } from '../types';
@@ -551,13 +552,12 @@ export const GlobalPresenceSection: React.FC<GlobalPresenceSectionProps> = ({ on
                       <span>{selectedOffice.phoneDisplay}</span>
                     </a>
                   )}
-                  <a
-                    href={`mailto:${selectedOffice.email}`}
+                  <EmailLink to={selectedOffice.email}
                     className="flex items-center gap-2.5 text-[#142D49] font-medium hover:text-[#2563A6] transition-colors break-all"
                   >
                     <Mail className="w-4 h-4 text-[#2563A6] shrink-0" />
                     <span>{selectedOffice.email}</span>
-                  </a>
+                  </EmailLink>
                   {selectedOffice.hours && (
                     <div className="flex items-start gap-2.5 text-xs text-[#475569] pt-0.5">
                       <Clock className="w-4 h-4 text-[#2563A6] shrink-0 mt-0.5" />

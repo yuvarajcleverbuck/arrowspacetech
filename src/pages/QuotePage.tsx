@@ -1,4 +1,5 @@
 import React from 'react';
+import { EmailLink } from '../components/EmailLink';
 import { PageId, ServiceCategory } from '../types';
 import { COMPANY_INFO } from '../data/companyData';
 import { Breadcrumbs } from '../components/Breadcrumbs';
@@ -51,7 +52,7 @@ export const QuotePage: React.FC<QuotePageProps> = ({ onNavigate, initialCategor
           
           {/* Main Interactive Form Column (col-span-8) */}
           <HeroReveal delay={0.08} className="lg:col-span-8">
-            <QuoteForm initialCategory={initialCategory} />
+            <QuoteForm initialCategory={initialCategory} onNavigate={onNavigate} />
           </HeroReveal>
 
           {/* Sidebar Guidelines & Direct Contact (col-span-4) */}
@@ -67,19 +68,19 @@ export const QuotePage: React.FC<QuotePageProps> = ({ onNavigate, initialCategor
                   <div className="flex items-start gap-2.5">
                     <Clock className="w-4 h-4 text-[#2563A6] shrink-0 mt-0.5" />
                     <span>
-                      <strong>Standard Response:</strong> Within 24 hours during normal business operating days.
+                      <strong>Reply time:</strong> We aim to reply within one business day.
                     </span>
                   </div>
                   <div className="flex items-start gap-2.5">
                     <FileSpreadsheet className="w-4 h-4 text-[#2563A6] shrink-0 mt-0.5" />
                     <span>
-                      <strong>Rebar Drawing Sets:</strong> Include structural general notes, foundation plans, and framing schedules for complete take-offs.
+                      <strong>Rebar drawings:</strong> Include general notes, foundation plans and framing schedules for complete take-offs.
                     </span>
                   </div>
                   <div className="flex items-start gap-2.5">
                     <ShieldCheck className="w-4 h-4 text-[#2563A6] shrink-0 mt-0.5" />
                     <span>
-                      <strong>Title Orders:</strong> Provide County, State, APN/Tax ID, and desired search depth (Current Owner, 2-Owner, 40-year).
+                      <strong>Title orders:</strong> Give the county, state, parcel number (APN/Tax ID) and search depth (current owner, two-owner, 40-year).
                     </span>
                   </div>
                 </div>
@@ -103,13 +104,12 @@ export const QuotePage: React.FC<QuotePageProps> = ({ onNavigate, initialCategor
                     <Phone className="w-4 h-4 text-[#90CDF4]" />
                     <span>{COMPANY_INFO.phoneDisplay}</span>
                   </a>
-                  <a
-                    href={`mailto:${COMPANY_INFO.salesEmail}`}
+                  <EmailLink to={COMPANY_INFO.salesEmail}
                     className="flex items-center gap-2 hover:text-[#90CDF4] transition-colors"
                   >
                     <Mail className="w-4 h-4 text-[#90CDF4]" />
                     <span>{COMPANY_INFO.salesEmail}</span>
-                  </a>
+                  </EmailLink>
                 </div>
               </div>
             </StaggerItem>

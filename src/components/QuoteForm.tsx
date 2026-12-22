@@ -1,14 +1,28 @@
 import React, { useState } from 'react';
-import { ServiceCategory } from '../types';
+import { PageId, ServiceCategory } from '../types';
+import { PageLink } from './PageLink';
+import { focusFirstError } from './formMail';
+import { EmailChoices } from './EmailChoices';
+import { EmailDraft, composeBody, mailtoUrl, openEmail } from './emailFallback';
 import { BUSINESS_CATEGORY_LABELS, COMPANY_INFO } from '../data/companyData';
 import { UploadCloud, CheckCircle2, AlertCircle, FileText, X, ArrowRight, Info } from 'lucide-react';
 
+const MAX_FILE_MB = 50;
+const ALLOWED_FILE_TYPES = ['.pdf', '.dwg', '.dxf', '.zip', '.xlsx', '.doc', '.docx'];
+
+// What the client would like, per service; these are requests, not promises.
+const TIMELINES: Record<ServiceCategory, string[]> = {
+  'software-ai': ['As soon as possible', 'Within 1 month', '1 to 3 months', 'Just exploring for now'],
+  'construction-rebar': ['Urgent bid (24-48 hours)', 'Standard (3-5 business days)', 'Multi-phase milestones (1-2 weeks)', 'Ongoing detailing support'],
+  'property-title': ['Urgent (24-48 hours)', 'Standard (3-5 business days)', 'Ongoing orders'],
+};
+
 interface QuoteFormProps {
   initialCategory?: ServiceCategory;
-  onSuccess?: () => void;
+  onNavigate: (page: PageId) => void;
 }
 
-export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'construction-rebar' }) => {
+export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'construction-rebar', onNavigate }) => {
   const [serviceCategory, setServiceCategory] = useState<ServiceCategory>(initialCategory);
   const [fullName, setFullName] = useState('');
   const [organization, setOrganization] = useState('');
@@ -16,15 +30,16 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'constru
   const [phone, setPhone] = useState('');
   const [projectType, setProjectType] = useState('');
   const [scopeDescription, setScopeDescription] = useState('');
-  const [estimatedTimeline, setEstimatedTimeline] = useState('Standard (3-5 business days)');
+  const [estimatedTimeline, setEstimatedTimeline] = useState(TIMELINES[initialCategory][1]);
   const [attachedFile, setAttachedFile] = useState<{ name: string; size: string } | null>(null);
+  const [fileError, setFileError] = useState('');
+  const [dragging, setDragging] = useState(false);
 
   // Validation errors
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedData, setSubmittedData] = useState<{
-    referenceId: string;
-    submittedAt: string;
+    draft: EmailDraft;
     details: {
       fullName: string;
       email: string;
@@ -35,6 +50,12 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'constru
       fileName?: string;
     };
   } | null>(null);
+
+  const chooseCategory = (category: ServiceCategory) => {
+    setServiceCategory(category);
+    setProjectType('');
+    setEstimatedTimeline(TIMELINES[category][1]);
+  };
 
   const softwareAiProjectTypes = [
     'AI Development & Workflow Automation',
@@ -68,84 +89,97 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'constru
     const newErrors: { [key: string]: string } = {};
 
     if (!fullName.trim()) {
-      newErrors.fullName = 'Please enter your full name.';
+      newErrors.fullName = 'Please enter your name.';
     }
 
     if (!workEmail.trim()) {
-      newErrors.workEmail = 'Please provide a valid work email.';
+      newErrors.workEmail = 'Please enter your email address.';
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(workEmail)) {
-      newErrors.workEmail = 'Please enter a valid email address format.';
+      newErrors.workEmail = 'That email address does not look right. Please check it.';
     }
 
     if (!projectType) {
-      newErrors.projectType = 'Please select a project type.';
+      newErrors.projectType = 'Please choose what you need.';
     }
 
     if (!scopeDescription.trim() || scopeDescription.length < 15) {
-      newErrors.scopeDescription = 'Please provide at least 15 characters describing project scope, drawing references, or county jurisdiction.';
+      newErrors.scopeDescription = 'Please tell us a little more (at least 15 characters).';
     }
 
     setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
+    return newErrors;
+  };
+
+  const acceptFile = (file?: File) => {
+    if (!file) return;
+    const extension = `.${file.name.split('.').pop()?.toLowerCase() ?? ''}`;
+    if (!ALLOWED_FILE_TYPES.includes(extension)) {
+      setFileError(`We can't accept ${extension} files. Please use PDF, DWG, DXF, ZIP, Excel or Word.`);
+      return;
+    }
+    if (file.size > MAX_FILE_MB * 1024 * 1024) {
+      setFileError(`That file is ${(file.size / (1024 * 1024)).toFixed(0)} MB. The limit is ${MAX_FILE_MB} MB; a ZIP often helps.`);
+      return;
+    }
+    setFileError('');
+    setAttachedFile({ name: file.name, size: `${(file.size / (1024 * 1024)).toFixed(2)} MB` });
   };
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      // Calculate readable size
-      const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
-      setAttachedFile({
-        name: file.name,
-        size: `${sizeMB} MB`,
-      });
-    }
+    acceptFile(e.target.files?.[0]);
+    e.target.value = '';
   };
 
   const handleDragOver = (e: React.DragEvent) => {
     e.preventDefault();
+    setDragging(true);
   };
 
   const handleDrop = (e: React.DragEvent) => {
     e.preventDefault();
-    const file = e.dataTransfer.files?.[0];
-    if (file) {
-      const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
-      setAttachedFile({
-        name: file.name,
-        size: `${sizeMB} MB`,
-      });
-    }
+    setDragging(false);
+    acceptFile(e.dataTransfer.files?.[0]);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!validate()) return;
-
-    setIsSubmitting(true);
-
-    // Simulate verified form validation and state packaging
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setSubmittedData({
-        referenceId: `AST-${Date.now().toString().slice(-6)}`,
-        submittedAt: new Date().toLocaleDateString('en-US', {
-          month: 'short',
-          day: 'numeric',
-          year: 'numeric',
-          hour: '2-digit',
-          minute: '2-digit',
-        }),
-        details: {
-          fullName,
-          email: workEmail,
-          organization: organization || 'Direct Inquirer',
-          category: BUSINESS_CATEGORY_LABELS[serviceCategory],
-          projectType,
-          timeline: estimatedTimeline,
-          fileName: attachedFile?.name,
-        },
-      });
-    }, 800);
+    const errs = validate();
+    if (Object.keys(errs).length) {
+      focusFirstError(
+        [['fullName', 'quote-fullName'], ['workEmail', 'quote-email'], ['projectType', 'quote-type'], ['scopeDescription', 'quote-scope']],
+        errs,
+      );
+      return;
+    }
+    const category = BUSINESS_CATEGORY_LABELS[serviceCategory];
+    const next: EmailDraft = {
+      to: COMPANY_INFO.salesEmail,
+      subject: `Quote request: ${category} (${projectType})`,
+      body: composeBody([
+        ['Name', fullName],
+        ['Company', organization],
+        ['Email', workEmail],
+        ['Phone', phone],
+        ['Service', category],
+        ['Project type', projectType],
+        ['Wanted by', estimatedTimeline],
+        ['Attachment', attachedFile ? `${attachedFile.name} (please attach this file to the email)` : undefined],
+        ['Details', scopeDescription],
+      ]),
+    };
+    setSubmittedData({
+      draft: next,
+      details: {
+        fullName,
+        email: workEmail,
+        organization: organization || 'Direct inquiry',
+        category,
+        projectType,
+        timeline: estimatedTimeline,
+        fileName: attachedFile?.name,
+      },
+    });
+    openEmail(next);
   };
 
   const resetForm = () => {
@@ -157,6 +191,7 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'constru
     setProjectType('');
     setScopeDescription('');
     setAttachedFile(null);
+    setFileError('');
     setErrors({});
   };
 
@@ -166,17 +201,14 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'constru
       {/* Category Segmented Switcher */}
       <div className="p-4 sm:p-6 bg-[#F8FAFC] border-b border-[#E2E8F0]">
         <div className="text-xs font-semibold text-[#667487] uppercase tracking-wider mb-2">
-          Step 1: Select Service Division
+          What do you need?
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3" role="radiogroup" aria-label="Service Category">
           <button
             type="button"
             role="radio"
             aria-checked={serviceCategory === 'software-ai'}
-            onClick={() => {
-              setServiceCategory('software-ai');
-              setProjectType('');
-            }}
+            onClick={() => chooseCategory('software-ai')}
             className={`p-4 text-left rounded-xl border transition-all ${
               serviceCategory === 'software-ai'
                 ? 'border-[#2563A6] bg-[#EAF3FB] shadow-xs'
@@ -195,10 +227,7 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'constru
             type="button"
             role="radio"
             aria-checked={serviceCategory === 'construction-rebar'}
-            onClick={() => {
-              setServiceCategory('construction-rebar');
-              setProjectType('');
-            }}
+            onClick={() => chooseCategory('construction-rebar')}
             className={`p-4 text-left rounded-xl border transition-all ${
               serviceCategory === 'construction-rebar'
                 ? 'border-[#2563A6] bg-[#EAF3FB] shadow-xs'
@@ -217,10 +246,7 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'constru
             type="button"
             role="radio"
             aria-checked={serviceCategory === 'property-title'}
-            onClick={() => {
-              setServiceCategory('property-title');
-              setProjectType('');
-            }}
+            onClick={() => chooseCategory('property-title')}
             className={`p-4 text-left rounded-xl border transition-all ${
               serviceCategory === 'property-title'
                 ? 'border-[#2563A6] bg-[#EAF3FB] shadow-xs'
@@ -240,24 +266,23 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'constru
       {submittedData ? (
         /* Confirmation State */
         <div className="p-6 sm:p-10 space-y-6">
-          <div className="flex items-start gap-4 p-5 bg-[#EAF3FB] border border-[#BFDBFE] rounded-xl text-[#142D49]">
-            <CheckCircle2 className="w-6 h-6 text-[#2563A6] shrink-0 mt-0.5" />
+          <div role="status" className="flex items-start gap-4 p-5 bg-[#EAF3FB] border border-[#BFDBFE] rounded-xl text-[#142D49]">
+            <CheckCircle2 className="w-6 h-6 text-[#2563A6] shrink-0 mt-0.5" aria-hidden="true" />
             <div>
-              <h3 className="font-bold text-lg text-[#142D49]">
-                Quote Request Package Validated
-              </h3>
-              <p className="text-sm text-[#263445] mt-1">
-                Your project scope has been structured and validated with reference ID{' '}
-                <span className="font-mono font-semibold text-[#142D49]">
-                  {submittedData.referenceId}
-                </span>.
+              <h3 className="font-bold text-lg text-[#142D49]">One last step: send the email</h3>
+              <p className="text-sm text-[#263445] mt-1 leading-relaxed">
+                Your email app should have opened with your request ready. Press <strong>Send</strong> there and it reaches our team
+                at <span className="font-semibold">{COMPANY_INFO.salesEmail}</span>. We aim to reply within one business day.
+                {submittedData.details.fileName && (
+                  <> Please attach <strong>{submittedData.details.fileName}</strong> to that email, as files can&apos;t be added automatically.</>
+                )}
               </p>
             </div>
           </div>
 
           <div className="border border-[#E2E8F0] rounded-xl p-5 bg-[#F8FAFC] space-y-3 text-sm">
             <h4 className="font-semibold text-[#142D49] border-b border-[#E2E8F0] pb-2 text-xs uppercase tracking-wider">
-              Summary of Inquiry Package
+              Your request
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
               <div>
@@ -273,26 +298,26 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'constru
                 </span>
               </div>
               <div>
-                <span className="text-[#667487] block">Service Track:</span>
+                <span className="text-[#667487] block">Service:</span>
                 <span className="font-medium text-[#142D49]">
                   {submittedData.details.category}
                 </span>
               </div>
               <div>
-                <span className="text-[#667487] block">Project Typology:</span>
+                <span className="text-[#667487] block">Project type:</span>
                 <span className="font-medium text-[#142D49]">
                   {submittedData.details.projectType}
                 </span>
               </div>
               <div>
-                <span className="text-[#667487] block">Turnaround Preference:</span>
+                <span className="text-[#667487] block">Wanted by:</span>
                 <span className="font-medium text-[#142D49]">
                   {submittedData.details.timeline}
                 </span>
               </div>
               {submittedData.details.fileName && (
                 <div>
-                  <span className="text-[#667487] block">Attached Document:</span>
+                  <span className="text-[#667487] block">Attachment to add:</span>
                   <span className="font-medium text-[#2563A6] flex items-center gap-1">
                     <FileText className="w-3.5 h-3.5" />
                     {submittedData.details.fileName}
@@ -302,15 +327,9 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'constru
             </div>
           </div>
 
-          {/* Prototype Backend Notice */}
-          <div className="p-4 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-900 flex items-start gap-3">
-            <Info className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
-            <div className="space-y-1">
-              <span className="font-bold block">Frontend Prototype Status &amp; Integration Notice</span>
-              <p className="leading-relaxed text-amber-800">
-                This inquiry has been verified and processed by the frontend validation engine. To connect live delivery to the sales desk, link this form handler to an Express endpoint (`/api/quote`) or direct SMTP webhook to <code className="bg-amber-100 px-1 py-0.5 rounded font-mono">{COMPANY_INFO.salesEmail}</code>. For urgent production bids, you may also email documents directly to our team.
-              </p>
-            </div>
+          <div className="rounded-xl border border-[#E2E8F0] bg-white p-4 space-y-2">
+            <p className="text-xs text-[#667487]">No email app opened? Send it another way:</p>
+            <EmailChoices draft={submittedData.draft} copyWhat="message" />
           </div>
 
           <div className="flex flex-col sm:flex-row gap-3 pt-2">
@@ -319,13 +338,13 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'constru
               onClick={resetForm}
               className="py-2.5 px-5 text-sm font-semibold text-[#142D49] bg-white border border-[#CBD5E1] rounded-lg hover:bg-[#F8FAFC] transition-colors"
             >
-              Submit Another Project
+              Start a new request
             </button>
             <a
-              href={`mailto:${COMPANY_INFO.salesEmail}?subject=Project Quote Inquiry ${submittedData.referenceId}`}
+              href={mailtoUrl(submittedData.draft)}
               className="py-2.5 px-5 text-sm font-semibold text-white bg-[#2563A6] rounded-lg hover:bg-[#1D4E83] transition-colors text-center"
             >
-              Email Directly to Sales Desk
+              Open email again
             </a>
           </div>
         </div>
@@ -334,10 +353,10 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'constru
         <form onSubmit={handleSubmit} className="p-6 sm:p-8 space-y-6" noValidate>
           <div className="space-y-1">
             <h3 className="text-lg font-bold text-[#142D49]">
-              Project Details &amp; Specifications
+              Tell us about your project
             </h3>
             <p className="text-xs text-[#667487]">
-              Provide your project scope, system specifications, structural drawings, or title parameters for our specialists.
+              Share the basics and our specialists will take it from there.
             </p>
           </div>
 
@@ -350,9 +369,10 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'constru
               <input
                 id="quote-fullName"
                 type="text"
+                autoComplete="name"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
-                placeholder="e.g., Marcus Vance"
+                placeholder="Your full name"
                 className={`w-full px-3.5 py-2.5 text-sm rounded-lg border bg-white text-[#263445] transition-colors ${
                   errors.fullName ? 'border-rose-500 bg-rose-50/20' : 'border-[#CBD5E1] focus:border-[#2563A6]'
                 }`}
@@ -360,7 +380,7 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'constru
                 aria-describedby={errors.fullName ? 'fullName-error' : undefined}
               />
               {errors.fullName && (
-                <p id="fullName-error" className="mt-1 text-xs text-rose-600 flex items-center gap-1">
+                <p id="fullName-error" role="alert" className="mt-1 text-xs text-rose-600 flex items-center gap-1">
                   <AlertCircle className="w-3.5 h-3.5" />
                   {errors.fullName}
                 </p>
@@ -374,9 +394,10 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'constru
               <input
                 id="quote-org"
                 type="text"
+                autoComplete="organization"
                 value={organization}
                 onChange={(e) => setOrganization(e.target.value)}
-                placeholder="e.g., Tri-State Steel Fabricators LLC"
+                placeholder="Your company name"
                 className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#CBD5E1] bg-white text-[#263445] focus:border-[#2563A6] transition-colors"
               />
             </div>
@@ -388,6 +409,8 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'constru
               <input
                 id="quote-email"
                 type="email"
+                autoComplete="email"
+                inputMode="email"
                 value={workEmail}
                 onChange={(e) => setWorkEmail(e.target.value)}
                 placeholder="name@company.com"
@@ -398,7 +421,7 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'constru
                 aria-describedby={errors.workEmail ? 'email-error' : undefined}
               />
               {errors.workEmail && (
-                <p id="email-error" className="mt-1 text-xs text-rose-600 flex items-center gap-1">
+                <p id="email-error" role="alert" className="mt-1 text-xs text-rose-600 flex items-center gap-1">
                   <AlertCircle className="w-3.5 h-3.5" />
                   {errors.workEmail}
                 </p>
@@ -412,9 +435,11 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'constru
               <input
                 id="quote-phone"
                 type="tel"
+                autoComplete="tel"
+                inputMode="tel"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                placeholder="+1 (555) 000-0000"
+                placeholder="+1 555 000 0000"
                 className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#CBD5E1] bg-white text-[#263445] focus:border-[#2563A6] transition-colors"
               />
             </div>
@@ -424,17 +449,20 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'constru
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label htmlFor="quote-type" className="block text-xs font-semibold text-[#263445] mb-1.5">
-                Project Classification <span className="text-rose-500">*</span>
+                Project Type <span className="text-rose-500">*</span>
               </label>
               <select
                 id="quote-type"
                 value={projectType}
                 onChange={(e) => setProjectType(e.target.value)}
+                aria-required="true"
+                aria-invalid={!!errors.projectType}
+                aria-describedby={errors.projectType ? 'type-error' : undefined}
                 className={`w-full px-3.5 py-2.5 text-sm rounded-lg border bg-white text-[#263445] transition-colors ${
                   errors.projectType ? 'border-rose-500 bg-rose-50/20' : 'border-[#CBD5E1] focus:border-[#2563A6]'
                 }`}
               >
-                <option value="">-- Choose Classification --</option>
+                <option value="">Select a project type</option>
                 {(serviceCategory === 'software-ai'
                   ? softwareAiProjectTypes
                   : serviceCategory === 'construction-rebar'
@@ -447,7 +475,7 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'constru
                 ))}
               </select>
               {errors.projectType && (
-                <p className="mt-1 text-xs text-rose-600 flex items-center gap-1">
+                <p id="type-error" role="alert" className="mt-1 text-xs text-rose-600 flex items-center gap-1">
                   <AlertCircle className="w-3.5 h-3.5" />
                   {errors.projectType}
                 </p>
@@ -456,7 +484,7 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'constru
 
             <div>
               <label htmlFor="quote-timeline" className="block text-xs font-semibold text-[#263445] mb-1.5">
-                Target Turnaround Schedule
+                When do you need it?
               </label>
               <select
                 id="quote-timeline"
@@ -464,10 +492,11 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'constru
                 onChange={(e) => setEstimatedTimeline(e.target.value)}
                 className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#CBD5E1] bg-white text-[#263445] focus:border-[#2563A6] transition-colors"
               >
-                <option value="Urgent Bid (24-48 hours)">Urgent Bid (24-48 hours)</option>
-                <option value="Standard (3-5 business days)">Standard (3-5 business days)</option>
-                <option value="Multi-Phase Milestone (1-2 weeks)">Multi-Phase Milestone (1-2 weeks)</option>
-                <option value="Ongoing Continuous Detailing Support">Ongoing Continuous Detailing Support</option>
+                {TIMELINES[serviceCategory].map((t) => (
+                  <option key={t} value={t}>
+                    {t}
+                  </option>
+                ))}
               </select>
             </div>
           </div>
@@ -475,11 +504,12 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'constru
           {/* Project Description */}
           <div>
             <label htmlFor="quote-scope" className="block text-xs font-semibold text-[#263445] mb-1.5">
-              Project Scope, Drawing References, or County Jurisdiction <span className="text-rose-500">*</span>
+              Project Details <span className="text-rose-500">*</span>
             </label>
             <textarea
               id="quote-scope"
               rows={4}
+              aria-required="true"
               value={scopeDescription}
               onChange={(e) => setScopeDescription(e.target.value)}
               placeholder={
@@ -496,7 +526,7 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'constru
               aria-describedby={errors.scopeDescription ? 'scope-error' : undefined}
             />
             {errors.scopeDescription && (
-              <p id="scope-error" className="mt-1 text-xs text-rose-600 flex items-center gap-1">
+              <p id="scope-error" role="alert" className="mt-1 text-xs text-rose-600 flex items-center gap-1">
                 <AlertCircle className="w-3.5 h-3.5" />
                 {errors.scopeDescription}
               </p>
@@ -505,8 +535,8 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'constru
 
           {/* Secure File Upload Zone */}
           <div>
-            <label className="block text-xs font-semibold text-[#263445] mb-1.5">
-              Attach Contract Drawings / Title Order Documents <span className="text-[#667487] font-normal">(optional, max 50MB)</span>
+            <label htmlFor="file-upload-input" className="block text-xs font-semibold text-[#263445] mb-1.5">
+              Attach Drawings or Documents <span className="text-[#667487] font-normal">(optional, up to 50 MB)</span>
             </label>
             
             {attachedFile ? (
@@ -518,7 +548,7 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'constru
                       {attachedFile.name}
                     </span>
                     <span className="text-[11px] text-[#667487] block">
-                      Size: {attachedFile.size} · Document Attached
+                      {attachedFile.size} · Ready to attach to your email
                     </span>
                   </div>
                 </div>
@@ -535,33 +565,46 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'constru
               <div
                 onDragOver={handleDragOver}
                 onDrop={handleDrop}
-                className="border-2 border-dashed border-[#CBD5E1] hover:border-[#2563A6] rounded-xl p-6 text-center cursor-pointer bg-[#F8FAFC] hover:bg-[#F1F5F9] transition-colors"
+                onDragLeave={() => setDragging(false)}
+                className={`border-2 border-dashed rounded-xl p-6 text-center cursor-pointer transition-colors ${
+                  dragging ? 'border-[#2563A6] bg-[#EAF3FB]' : 'border-[#CBD5E1] hover:border-[#2563A6] bg-[#F8FAFC] hover:bg-[#F1F5F9]'
+                }`}
               >
                 <input
                   type="file"
                   id="file-upload-input"
                   className="hidden"
                   onChange={handleFileUpload}
-                  accept=".pdf,.dwg,.dxf,.zip,.xlsx,.doc,.docx"
+                  accept={ALLOWED_FILE_TYPES.join(',')}
                 />
                 <label htmlFor="file-upload-input" className="cursor-pointer block">
                   <UploadCloud className="w-8 h-8 text-[#2563A6] mx-auto mb-2" />
                   <span className="text-sm font-semibold text-[#142D49] block">
-                    Click to select files or drag and drop
+                    Click to choose a file, or drop it here
                   </span>
                   <span className="text-xs text-[#667487] mt-1 block">
-                    Supported formats: PDF drawing sets, AutoCAD DWG/DXF, ZIP archive, Excel, or Word documents.
+                    PDF, DWG, DXF, ZIP, Excel or Word.
                   </span>
                 </label>
               </div>
             )}
+            {fileError && (
+              <p role="alert" className="mt-2 text-xs text-rose-600 flex items-center gap-1">
+                <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                {fileError}
+              </p>
+            )}
           </div>
 
-          {/* Prototype Integration Footnote */}
+          {/* Confidentiality and consent */}
           <div className="p-3 bg-[#F1F5F9] rounded-lg text-xs text-[#667487] flex items-center gap-2">
             <Info className="w-4 h-4 text-[#2563A6] shrink-0" />
             <span>
-              All submissions are strictly confidential. For immediate file delivery via FTP or SharePoint, you can also contact our US desk directly at {COMPANY_INFO.phoneDisplay}.
+              Your drawings and details are kept confidential and used only to prepare your quote (see our{' '}
+              <PageLink page="privacy-policy" onFollow={() => onNavigate('privacy-policy')} className="font-semibold text-[#2563A6] underline">
+                Privacy Policy
+              </PageLink>
+              ). Prefer FTP or SharePoint? Call us on {COMPANY_INFO.phoneDisplay}.
             </span>
           </div>
 
@@ -575,11 +618,11 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'constru
               {isSubmitting ? (
                 <>
                   <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
-                  <span>Validating Project Specifications...</span>
+                  <span>Preparing your request...</span>
                 </>
               ) : (
                 <>
-                  <span>Submit Quote Request for Review</span>
+                  <span>Send Quote Request</span>
                   <ArrowRight className="w-4 h-4" />
                 </>
               )}
