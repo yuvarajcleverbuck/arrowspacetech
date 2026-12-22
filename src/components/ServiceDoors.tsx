@@ -10,7 +10,6 @@ import { CORPORATE_EASE } from './MotionPrimitives';
 const DOORS: {
   page: PageId;
   Icon: typeof Cpu;
-  kicker: string;
   title: string;
   tagline: string;
   text: string;
@@ -23,7 +22,6 @@ const DOORS: {
   {
     page: 'ai-development',
     Icon: Cpu,
-    kicker: 'Technology & AI Division',
     title: 'AI & Software Consulting Services',
     tagline: 'Intelligence Into Action. Technology Into Results.',
     text: 'Applied AI, custom software engineering, and technology strategy—helping businesses modernize core systems, reimagine manual workflows with AI, and deploy scalable web, mobile, and cloud platforms.',
@@ -40,7 +38,6 @@ const DOORS: {
   {
     page: 'rebar-estimation',
     Icon: Layers,
-    kicker: 'Construction Steel Services',
     title: 'Construction – Rebar Detailing & Estimation',
     tagline: 'Precision That Shapes Every Structure.',
     text: 'Construction-focused Rebar Detailing and Estimation for general contractors and fabricators—covering slabs, columns, beams, 2D shop drawings, and fabrication schedules.',
@@ -57,7 +54,6 @@ const DOORS: {
   {
     page: 'title-abstracting',
     Icon: FileCheck2,
-    kicker: 'Real Estate Due Diligence',
     title: 'Property Title Services',
     tagline: 'Clarity Behind Every Property Record',
     text: 'Thorough public records searches and title examination supporting title insurance agencies, underwriters, and real estate attorneys across US jurisdictions.',
@@ -173,10 +169,9 @@ export const ServiceDoors: React.FC<ServiceDoorsProps> = ({ onNavigate }) => {
                 <span className="w-11 h-11 shrink-0 rounded-xl bg-[#22D3EE] text-[#0B1C31] flex items-center justify-center">
                   <Icon className="w-5 h-5" aria-hidden="true" />
                 </span>
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#90CDF4]">{door.kicker}</span>
+                <h3 className="text-base sm:text-lg font-bold leading-snug text-balance">{door.title}</h3>
               </div>
-              <h3 className="text-xl sm:text-2xl font-bold leading-snug text-balance">{door.title}</h3>
-              <p className="text-xs font-semibold text-[#67E8F9] mt-1.5">{door.tagline}</p>
+              <p className="text-xl sm:text-2xl font-bold leading-snug text-[#67E8F9] text-balance">{door.tagline}</p>
               <p className="text-[13px] leading-relaxed text-white/85 mt-3">{door.text}</p>
               <ul className="mt-3 space-y-1.5">
                 {door.points.map((point) => (
