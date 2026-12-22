@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, lazy, Suspense } from 'react';
+import { useState, useEffect, useLayoutEffect, useRef, useCallback, lazy, Suspense } from 'react';
 import { AnimatePresence, MotionConfig } from 'motion/react';
 import { PageId, ServiceCategory } from './types';
 import { SERVICES_DATA } from './data/companyData';
@@ -64,6 +64,33 @@ export default function App() {
     updateMeta('meta[name="twitter:description"]', description);
   }, [currentPage]);
 
+  // Where to scroll once the next page is on screen: a section, or (by default) the top.
+  const pendingAnchor = useRef<string | null>(null);
+  const hasNavigated = useRef(false);
+
+  // Every page change, including Back and Forward, starts at the right place. Doing it here, after
+  // the new page is in place, avoids a smooth scroll from the old page getting cut short.
+  useLayoutEffect(() => {
+    if (!hasNavigated.current) {
+      hasNavigated.current = true;
+      return;
+    }
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    const anchor = pendingAnchor.current;
+    pendingAnchor.current = null;
+    if (!anchor) return;
+
+    let tries = 0;
+    const timer = window.setInterval(() => {
+      const target = document.getElementById(anchor);
+      if (target || ++tries > 20) {
+        window.clearInterval(timer);
+        target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, 50);
+    return () => window.clearInterval(timer);
+  }, [currentPage]);
+
   const handleNavigate = (page: PageId, anchorId?: string) => {
     const activeService = SERVICES_DATA[currentPage];
     if (page === 'quote' && activeService) {
@@ -72,24 +99,21 @@ export default function App() {
       setQuoteCategory(SERVICES_DATA[page].category);
     }
 
-    setCurrentPage(page);
     const path = pagePath(page);
     if (window.location.pathname !== path || window.location.hash) {
       window.history.pushState(null, '', path);
     }
 
-    if (anchorId) {
-      window.setTimeout(() => {
-        const el = document.getElementById(anchorId);
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        } else {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-      }, 60);
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (page === currentPage) {
+      // Already on this page: just glide to the section, or back to the top.
+      const target = anchorId ? document.getElementById(anchorId) : null;
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      else window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
     }
+
+    pendingAnchor.current = anchorId ?? null;
+    setCurrentPage(page);
   };
 
   return (
