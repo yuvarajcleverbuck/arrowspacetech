@@ -21,7 +21,14 @@ const COMPANY_PHONE = env.COMPANY_PHONE || '+1 (813) 810-1331';
 const AUTO_REPLY_DAILY_CAP = Number(env.AUTO_REPLY_DAILY_CAP) || 100;
 const CORS_ORIGINS = (env.CORS_ORIGINS || '').split(',').map((s) => s.trim()).filter(Boolean);
 const ALLOWED_EXTENSIONS = ['.pdf', '.dwg', '.dxf', '.zip', '.xlsx', '.doc', '.docx'];
-const DIST = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'dist');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const DIST = path.join(ROOT, 'dist');
+// The logo is attached inside the email (shown in the header), so it works without hosting it anywhere.
+const LOGO_FILE = path.join(ROOT, 'public', 'assets', 'aistudio', 'arrowspace-logo.png');
+const LOGO = fs.existsSync(LOGO_FILE) ? { filename: 'arrowspace-logo.png', path: LOGO_FILE, cid: 'arrowspace-logo', contentDisposition: 'inline' } : null;
+const logoHtml = LOGO
+  ? '<div style="background:#fff;padding:16px 24px;border-bottom:1px solid #E2E8F0"><img src="cid:arrowspace-logo" alt="Arrowspace Technology" width="190" style="display:block;width:190px;height:auto;border:0"></div>'
+  : '';
 
 const smtpReady = Boolean(env.SMTP_HOST && env.SMTP_USER && env.SMTP_PASS);
 const transport = smtpReady
@@ -76,7 +83,7 @@ const when = () =>
   new Date().toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'America/New_York' }) + ' ET';
 
 // kind: "Quote request" or "Inquiry"; rows: short facts; note: [label, long text]
-const render = ({ kind, headline, rows, note, replyTo, attachmentName }) => {
+const render = ({ kind, headline, rows, note, replyTo, attachmentName, preview }) => {
   const facts = rows.filter(([, v]) => v && v !== '-');
   const text = [
     `${kind}: ${headline}`,
@@ -96,8 +103,11 @@ const render = ({ kind, headline, rows, note, replyTo, attachmentName }) => {
         `<tr><td style="padding:7px 18px 7px 0;color:#667487;font-size:13px;white-space:nowrap;vertical-align:top">${escapeHtml(k)}</td><td style="padding:7px 0;color:#142D49;font-size:14px;font-weight:600">${escapeHtml(v)}</td></tr>`,
     )
     .join('');
-  const html = `<div style="background:#F1F5F9;padding:24px 12px;font-family:Arial,Helvetica,sans-serif">
+  // The grey line shown after the subject in the inbox list
+  const preheader = `<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#F1F5F9">${escapeHtml(preview || headline)}${'&zwnj;&nbsp;'.repeat(40)}</div>`;
+  const html = `${preheader}<div style="background:#F1F5F9;padding:24px 12px;font-family:Arial,Helvetica,sans-serif">
 <div style="max-width:620px;margin:0 auto;background:#fff;border-radius:12px;overflow:hidden;border:1px solid #E2E8F0">
+  ${logoHtml}
   <div style="background:#142D49;padding:18px 24px">
     <div style="color:#6FD3F5;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700">Arrowspace Technology &middot; Website</div>
     <div style="color:#fff;font-size:20px;font-weight:700;margin-top:6px">New ${escapeHtml(kind.toLowerCase())}</div>
@@ -122,7 +132,7 @@ async function deliver({ subject, replyTo, attachment, ackName: _a, ackLines: _l
   const id = crypto.randomBytes(3).toString('hex');
   if (DRY_RUN) {
     console.log(`\n[dry run ${id}] would send to ${MAIL_TO}\nSubject: ${subject}\nReply-To: ${replyTo}\n${body.text}${attachment ? `\n(file: ${attachment.filename}, ${attachment.content.length} bytes)` : ''}\n`);
-    if (env.MAIL_PREVIEW_DIR) fs.writeFileSync(path.join(env.MAIL_PREVIEW_DIR, `mail-${id}.html`), body.html); // lets you look at the email in a browser
+    if (env.MAIL_PREVIEW_DIR) fs.writeFileSync(path.join(env.MAIL_PREVIEW_DIR, `mail-${id}.html`), LOGO ? body.html.replace('cid:arrowspace-logo', `data:image/png;base64,${fs.readFileSync(LOGO_FILE).toString('base64')}`) : body.html); // lets you look at the email in a browser
     return id;
   }
   if (!transport) throw Object.assign(new Error('mail_not_configured'), { code: 'mail_not_configured' });
@@ -133,7 +143,7 @@ async function deliver({ subject, replyTo, attachment, ackName: _a, ackLines: _l
     subject,
     text: body.text,
     html: body.html,
-    attachments: attachment ? [attachment] : [],
+    attachments: [...(LOGO ? [LOGO] : []), ...(attachment ? [attachment] : [])],
   });
   console.log(`[mail ${id}] sent: ${subject}`);
   return id;
@@ -174,7 +184,8 @@ async function sendAutoReply({ replyTo, ackName, ackLines, kind }) {
   ].join('\n');
   const html = `<div style="background:#F1F5F9;padding:24px 12px;font-family:Arial,Helvetica,sans-serif">
 <div style="max-width:560px;margin:0 auto;background:#fff;border-radius:12px;overflow:hidden;border:1px solid #E2E8F0">
-  <div style="background:#142D49;padding:18px 24px;color:#fff;font-size:18px;font-weight:700">Arrowspace Technology</div>
+  ${logoHtml}
+  <div style="background:#142D49;padding:14px 24px;color:#fff;font-size:16px;font-weight:700">We received your ${escapeHtml(kind.toLowerCase())}</div>
   <div style="padding:24px;color:#263445;font-size:14px;line-height:1.65">
     <p style="margin:0 0 12px">Hello ${escapeHtml(ackName)},</p>
     <p style="margin:0 0 16px">Thank you for contacting us. We have received your ${escapeHtml(kind.toLowerCase())} and our team will reply within <strong>one business day</strong> (Monday to Friday, 8 AM &ndash; 6 PM EST).</p>
@@ -185,7 +196,7 @@ async function sendAutoReply({ replyTo, ackName, ackLines, kind }) {
 </div></div>`;
 
   if (DRY_RUN) return console.log(`[dry run] auto-reply to ${replyTo}\nSubject: ${subject}\n${text}\n`);
-  await transport.sendMail({ from: FROM, to: replyTo, replyTo: MAIL_TO, subject, text, html, headers: { 'Auto-Submitted': 'auto-replied' } });
+  await transport.sendMail({ from: FROM, to: replyTo, replyTo: MAIL_TO, subject, text, html, attachments: LOGO ? [LOGO] : [], headers: { 'Auto-Submitted': 'auto-replied' } });
   console.log(`[mail] acknowledgement sent to ${replyTo}`);
 }
 
@@ -224,7 +235,8 @@ app.post(
     if (message.length < 10) errors.message = 'too_short';
     if (Object.keys(errors).length) return { errors };
     return {
-      subject: `Inquiry: ${name} - ${topic}`,
+      subject: `New inquiry from Arrowspace website - ${name}`,
+      preview: `${topic}: ${message.replace(/\s+/g, ' ').slice(0, 90)}`,
       replyTo: email,
       kind: 'Inquiry',
       ackName: name,
@@ -266,7 +278,8 @@ app.post(
     if (Object.keys(errors).length) return { errors };
     const company = clean(req.body.organization, 160);
     return {
-      subject: `Quote request: ${name}${company ? ` (${company})` : ''} - ${projectType}`,
+      subject: `New quote request from Arrowspace website - ${name}`,
+      preview: `${projectType}${category ? ` · ${category}` : ''}${attachment ? ' · file attached' : ''}`,
       replyTo: email,
       kind: 'Quote request',
       ackName: name,
