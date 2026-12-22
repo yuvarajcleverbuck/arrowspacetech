@@ -1,5 +1,10 @@
-// Sends a form to the Arrowspace server. Set VITE_API_URL only if the server runs at another address than the website.
-const API = (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, '') ?? '';
+import { FORM_SERVER_URL } from '../config';
+
+// Sends a form to the Arrowspace server. When the website is served by the server itself (or run locally) the address is
+// relative; when it is published elsewhere (Google AI Studio) the forms go to FORM_SERVER_URL.
+const host = typeof window !== 'undefined' ? window.location.hostname : '';
+const sameServer = /^(localhost|127\.|\[::1\])/i.test(host) || host === new URL(FORM_SERVER_URL).hostname;
+const API = ((import.meta.env.VITE_API_URL as string | undefined) || (sameServer ? '' : FORM_SERVER_URL)).replace(/\/$/, '');
 
 export type SendResult =
   | { ok: true }
@@ -13,7 +18,11 @@ export const sendForm = async (path: '/api/contact' | '/api/quote', body: FormDa
     const response = await fetch(`${API}${path}`, {
       method: 'POST',
       signal: controller.signal,
-      headers: isFiles ? undefined : { 'Content-Type': 'application/json' },
+      headers: {
+        // Skips ngrok's free-plan warning page, which would otherwise answer instead of the server
+        ...(API ? { 'ngrok-skip-browser-warning': '1' } : {}),
+        ...(isFiles ? {} : { 'Content-Type': 'application/json' }),
+      },
       body: isFiles ? body : JSON.stringify(body),
     });
     const data = await response.json().catch(() => null);

@@ -63,10 +63,10 @@ app.use(helmet({ contentSecurityPolicy: false, crossOriginResourcePolicy: { poli
 // Only needed if the website itself is hosted on a different address than this server.
 app.use('/api', (req, res, next) => {
   const origin = req.headers.origin;
-  if (origin && CORS_ORIGINS.includes(origin)) {
+  if (origin && (CORS_ORIGINS.includes('*') || CORS_ORIGINS.includes(origin))) {
     res.setHeader('Access-Control-Allow-Origin', origin);
     res.setHeader('Vary', 'Origin');
-    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, ngrok-skip-browser-warning');
     res.setHeader('Access-Control-Allow-Methods', 'POST, GET, OPTIONS');
   }
   if (req.method === 'OPTIONS') return res.sendStatus(204);

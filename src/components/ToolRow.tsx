@@ -1,7 +1,7 @@
 import React from 'react';
 import { Sparkles } from 'lucide-react';
 import {
-  SimpleIcon,
+  ToolLogo,
   siClaude,
   siCrewai,
   siCursor,
@@ -12,12 +12,12 @@ import {
   siN8n,
   siPerplexity,
   siZapier,
-} from 'simple-icons';
+} from '../data/toolLogos';
 import { PageId } from '../types';
 
-type Tool = [name: string, logo?: SimpleIcon];
+type Tool = [name: string, logo?: ToolLogo];
 
-// ChatGPT has no logo in the icon library, so it gets a neutral mark.
+// ChatGPT has no logo in the set we use, so it gets a neutral mark.
 const chatGpt: Tool = ['ChatGPT'];
 const coding: Tool[] = [['GitHub Copilot', siGithubcopilot], ['Cursor', siCursor], ['Claude Code', siClaude]];
 
