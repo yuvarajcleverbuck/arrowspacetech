@@ -3,11 +3,12 @@ import { PageId, ServiceCategory } from '../types';
 import { PageLink } from './PageLink';
 import { focusFirstError } from './formMail';
 import { EmailChoices } from './EmailChoices';
-import { EmailDraft, composeBody, mailtoUrl, openEmail } from './emailFallback';
+import { EmailDraft, composeBody, mailtoUrl } from './emailFallback';
+import { sendForm } from './sendForm';
 import { BUSINESS_CATEGORY_LABELS, COMPANY_INFO } from '../data/companyData';
 import { UploadCloud, CheckCircle2, AlertCircle, FileText, X, ArrowRight, Info } from 'lucide-react';
 
-const MAX_FILE_MB = 50;
+const MAX_FILE_MB = 20; // most email providers stop at about 25 MB
 const ALLOWED_FILE_TYPES = ['.pdf', '.dwg', '.dxf', '.zip', '.xlsx', '.doc', '.docx'];
 
 // What the client would like, per service; these are requests, not promises.
@@ -31,15 +32,18 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'constru
   const [projectType, setProjectType] = useState('');
   const [scopeDescription, setScopeDescription] = useState('');
   const [estimatedTimeline, setEstimatedTimeline] = useState(TIMELINES[initialCategory][1]);
-  const [attachedFile, setAttachedFile] = useState<{ name: string; size: string } | null>(null);
+  const [attachedFile, setAttachedFile] = useState<{ name: string; size: string; file: File } | null>(null);
   const [fileError, setFileError] = useState('');
   const [dragging, setDragging] = useState(false);
 
   // Validation errors
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState('');
+  const [trap, setTrap] = useState(''); // hidden field that real visitors leave empty
   const [submittedData, setSubmittedData] = useState<{
     draft: EmailDraft;
+    sent: boolean;
     details: {
       fullName: string;
       email: string;
@@ -122,7 +126,7 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'constru
       return;
     }
     setFileError('');
-    setAttachedFile({ name: file.name, size: `${(file.size / (1024 * 1024)).toFixed(2)} MB` });
+    setAttachedFile({ name: file.name, size: `${(file.size / (1024 * 1024)).toFixed(2)} MB`, file });
   };
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -141,8 +145,9 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'constru
     acceptFile(e.dataTransfer.files?.[0]);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (sending) return;
     const errs = validate();
     if (Object.keys(errs).length) {
       focusFirstError(
@@ -167,19 +172,47 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'constru
         ['Details', scopeDescription],
       ]),
     };
-    setSubmittedData({
-      draft: next,
-      details: {
-        fullName,
-        email: workEmail,
-        organization: organization || 'Direct inquiry',
-        category,
-        projectType,
-        timeline: estimatedTimeline,
-        fileName: attachedFile?.name,
-      },
-    });
-    openEmail(next);
+    const details = {
+      fullName,
+      email: workEmail,
+      organization: organization || 'Direct inquiry',
+      category,
+      projectType,
+      timeline: estimatedTimeline,
+      fileName: attachedFile?.name,
+    };
+
+    const data = new FormData();
+    data.set('name', fullName);
+    data.set('organization', organization);
+    data.set('email', workEmail);
+    data.set('phone', phone);
+    data.set('category', category);
+    data.set('projectType', projectType);
+    data.set('timeline', estimatedTimeline);
+    data.set('scope', scopeDescription);
+    data.set('website', trap);
+    if (attachedFile) data.set('file', attachedFile.file);
+
+    setSendError('');
+    setSending(true);
+    const result = await sendForm('/api/quote', data);
+    setSending(false);
+
+    if (result.ok) {
+      setSubmittedData({ draft: next, sent: true, details });
+      return;
+    }
+    if (result.reason === 'too_many') {
+      setSendError(`You have sent a few requests already. Please wait a few minutes, or call us on ${COMPANY_INFO.phoneDisplay}.`);
+      return;
+    }
+    if (result.reason === 'file_too_large') {
+      setSendError(`That file is too large for us to receive (the limit is ${MAX_FILE_MB} MB). Please remove it, or send a link to it in the details.`);
+      return;
+    }
+    // The server could not take it: offer another way to send it
+    setSubmittedData({ draft: next, sent: false, details });
   };
 
   const resetForm = () => {
@@ -269,14 +302,26 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'constru
           <div role="status" className="flex items-start gap-4 p-5 bg-[#EAF3FB] border border-[#BFDBFE] rounded-xl text-[#142D49]">
             <CheckCircle2 className="w-6 h-6 text-[#2563A6] shrink-0 mt-0.5" aria-hidden="true" />
             <div>
-              <h3 className="font-bold text-lg text-[#142D49]">One last step: send the email</h3>
-              <p className="text-sm text-[#263445] mt-1 leading-relaxed">
-                Your email app should have opened with your request ready. Press <strong>Send</strong> there and it reaches our team
-                at <span className="font-semibold">{COMPANY_INFO.salesEmail}</span>. We aim to reply within one business day.
-                {submittedData.details.fileName && (
-                  <> Please attach <strong>{submittedData.details.fileName}</strong> to that email, as files can&apos;t be added automatically.</>
-                )}
-              </p>
+              {submittedData.sent ? (
+                <>
+                  <h3 className="font-bold text-lg text-[#142D49]">Request sent</h3>
+                  <p className="text-sm text-[#263445] mt-1 leading-relaxed">
+                    Thank you, {submittedData.details.fullName}. Our team has your request and will reply to{' '}
+                    <span className="font-semibold">{submittedData.details.email}</span>, usually within one business day.
+                  </p>
+                </>
+              ) : (
+                <>
+                  <h3 className="font-bold text-lg text-[#142D49]">We couldn&apos;t send it from here</h3>
+                  <p className="text-sm text-[#263445] mt-1 leading-relaxed">
+                    Sorry, your request wasn&apos;t sent. You can email it to <span className="font-semibold">{COMPANY_INFO.salesEmail}</span> instead,
+                    with everything already filled in.
+                    {submittedData.details.fileName && (
+                      <> Please attach <strong>{submittedData.details.fileName}</strong> to that email.</>
+                    )}
+                  </p>
+                </>
+              )}
             </div>
           </div>
 
@@ -317,7 +362,7 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'constru
               </div>
               {submittedData.details.fileName && (
                 <div>
-                  <span className="text-[#667487] block">Attachment to add:</span>
+                  <span className="text-[#667487] block">Attachment:</span>
                   <span className="font-medium text-[#2563A6] flex items-center gap-1">
                     <FileText className="w-3.5 h-3.5" />
                     {submittedData.details.fileName}
@@ -327,10 +372,12 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'constru
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#E2E8F0] bg-white p-4 space-y-2">
-            <p className="text-xs text-[#667487]">No email app opened? Send it another way:</p>
-            <EmailChoices draft={submittedData.draft} copyWhat="message" />
-          </div>
+          {!submittedData.sent && (
+            <div className="rounded-xl border border-[#E2E8F0] bg-white p-4 space-y-2">
+              <p className="text-xs text-[#667487]">Send it another way:</p>
+              <EmailChoices draft={submittedData.draft} copyWhat="message" />
+            </div>
+          )}
 
           <div className="flex flex-col sm:flex-row gap-3 pt-2">
             <button
@@ -340,17 +387,28 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'constru
             >
               Start a new request
             </button>
-            <a
-              href={mailtoUrl(submittedData.draft)}
-              className="py-2.5 px-5 text-sm font-semibold text-white bg-[#2563A6] rounded-lg hover:bg-[#1D4E83] transition-colors text-center"
-            >
-              Open email again
-            </a>
+            {!submittedData.sent && (
+              <>
+                <a
+                  href={mailtoUrl(submittedData.draft)}
+                  className="py-2.5 px-5 text-sm font-semibold text-[#142D49] bg-white border border-[#CBD5E1] rounded-lg hover:bg-[#F8FAFC] transition-colors text-center"
+                >
+                  Open my email app
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setSubmittedData(null)}
+                  className="py-2.5 px-5 text-sm font-semibold text-white bg-[#2563A6] rounded-lg hover:bg-[#1D4E83] transition-colors"
+                >
+                  Try sending again
+                </button>
+              </>
+            )}
           </div>
         </div>
       ) : (
         /* Form Inputs */
-        <form onSubmit={handleSubmit} className="p-6 sm:p-8 space-y-6" noValidate>
+        <form onSubmit={handleSubmit} className="relative overflow-hidden p-6 sm:p-8 space-y-6" noValidate>
           <div className="space-y-1">
             <h3 className="text-lg font-bold text-[#142D49]">
               Tell us about your project
@@ -536,7 +594,7 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'constru
           {/* Secure File Upload Zone */}
           <div>
             <label htmlFor="file-upload-input" className="block text-xs font-semibold text-[#263445] mb-1.5">
-              Attach Drawings or Documents <span className="text-[#667487] font-normal">(optional, up to 50 MB)</span>
+              Attach Drawings or Documents <span className="text-[#667487] font-normal">(optional, up to 20 MB)</span>
             </label>
             
             {attachedFile ? (
@@ -548,7 +606,7 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'constru
                       {attachedFile.name}
                     </span>
                     <span className="text-[11px] text-[#667487] block">
-                      {attachedFile.size} · Ready to attach to your email
+                      {attachedFile.size} · Will be sent with your request
                     </span>
                   </div>
                 </div>
@@ -596,6 +654,17 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'constru
             )}
           </div>
 
+          <input
+            type="text"
+            name="website"
+            value={trap}
+            onChange={(e) => setTrap(e.target.value)}
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            className="absolute -left-[9999px] h-0 w-0 opacity-0"
+          />
+
           {/* Confidentiality and consent */}
           <div className="p-3 bg-[#F1F5F9] rounded-lg text-xs text-[#667487] flex items-center gap-2">
             <Info className="w-4 h-4 text-[#2563A6] shrink-0" />
@@ -609,16 +678,22 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ initialCategory = 'constru
           </div>
 
           {/* Submit Action */}
-          <div>
+          <div className="space-y-3">
+            {sendError && (
+              <p role="alert" className="text-xs text-rose-600 flex items-start gap-1.5">
+                <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" aria-hidden="true" />
+                {sendError}
+              </p>
+            )}
             <button
               type="submit"
-              disabled={isSubmitting}
+              disabled={sending}
               className="w-full py-3.5 px-6 font-semibold text-white bg-[#2563A6] hover:bg-[#1D4E83] rounded-lg transition-colors flex items-center justify-center gap-2 shadow-sm disabled:opacity-75"
             >
-              {isSubmitting ? (
+              {sending ? (
                 <>
                   <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
-                  <span>Preparing your request...</span>
+                  <span>Sending...</span>
                 </>
               ) : (
                 <>
