@@ -296,56 +296,64 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onRequestQuote }
             <SectionReveal className="min-w-0 lg:col-span-6 order-1 lg:order-2 space-y-4">
               
               <div className="space-y-3">
-                <div className="corp-card p-3.5 rounded-xl bg-white border border-[#E2E8F0] hover:border-[#2563A6] hover:shadow-sm">
-                  <div className="flex items-center gap-2 mb-1">
-                    <Search className="w-4 h-4 text-[#2563A6]" />
-                    <h3 className="text-sm font-bold text-[#142D49]">
+                <div className="group/card corp-card flex items-start gap-4 p-4 rounded-xl bg-white border border-[#E2E8F0] hover:border-[#2563A6] hover:shadow-sm">
+                  <span className="w-11 h-11 shrink-0 rounded-xl bg-[#142D49] text-[#67E8F9] flex items-center justify-center shadow-sm transition-transform duration-200 group-hover/card:scale-110 group-hover/card:bg-[#2563A6]">
+                      <Search className="w-5 h-5" aria-hidden="true" />
+                    </span>
+                  <div className="min-w-0">
+                    <h3 className="text-sm font-bold text-[#142D49] leading-snug">
                       Title Abstracting &mdash; Every Record Matters. Every Detail Counts.
                     </h3>
+                    <p className="text-xs text-[#667487] leading-relaxed mt-1">
+                      Retrieving and organizing chains of title, recorded warranty and quitclaim deeds, open mortgages, deeds of trust, assignments, tax certificates, and judgment dockets.
+                    </p>
+                    <PageLink page="title-abstracting"
+                      onFollow={() => onNavigate('title-abstracting')}
+                      className="mt-2 text-xs font-semibold text-[#2563A6] hover:underline inline-flex items-center gap-1 group"
+                    >
+                      <span>View Title Abstracting Deliverables</span>
+                      <ArrowRight className="w-3.5 h-3.5 corp-arrow corp-arrow-right" />
+                    </PageLink>
                   </div>
-                  <p className="text-xs text-[#667487] leading-relaxed">
-                    Retrieving and organizing chains of title, recorded warranty and quitclaim deeds, open mortgages, deeds of trust, assignments, tax certificates, and judgment dockets.
-                  </p>
-                  <PageLink page="title-abstracting"
-                    onFollow={() => onNavigate('title-abstracting')}
-                    className="mt-2 text-xs font-semibold text-[#2563A6] hover:underline inline-flex items-center gap-1 group"
-                  >
-                    <span>View Title Abstracting Deliverables</span>
-                    <ArrowRight className="w-3.5 h-3.5 corp-arrow corp-arrow-right" />
-                  </PageLink>
                 </div>
 
-                <div className="corp-card p-3.5 rounded-xl bg-white border border-[#E2E8F0] hover:border-[#2563A6] hover:shadow-sm">
-                  <div className="flex items-center gap-2 mb-1">
-                    <Scale className="w-4 h-4 text-[#2563A6]" />
-                    <h3 className="text-sm font-bold text-[#142D49]">
+                <div className="group/card corp-card flex items-start gap-4 p-4 rounded-xl bg-white border border-[#E2E8F0] hover:border-[#2563A6] hover:shadow-sm">
+                  <span className="w-11 h-11 shrink-0 rounded-xl bg-[#142D49] text-[#67E8F9] flex items-center justify-center shadow-sm transition-transform duration-200 group-hover/card:scale-110 group-hover/card:bg-[#2563A6]">
+                      <Scale className="w-5 h-5" aria-hidden="true" />
+                    </span>
+                  <div className="min-w-0">
+                    <h3 className="text-sm font-bold text-[#142D49] leading-snug">
                       Title Examination &mdash; Bringing Clarity to Complex Property Records
                     </h3>
+                    <p className="text-xs text-[#667487] leading-relaxed mt-1">
+                      Reviewing vesting, entity authority, probate records, divorce decrees, and legal descriptions to identify title defects and prepare clear commitment requirements.
+                    </p>
+                    <PageLink page="title-examination"
+                      onFollow={() => onNavigate('title-examination')}
+                      className="mt-2 text-xs font-semibold text-[#2563A6] hover:underline inline-flex items-center gap-1 group"
+                    >
+                      <span>View Title Examination Process</span>
+                      <ArrowRight className="w-3.5 h-3.5 corp-arrow corp-arrow-right" />
+                    </PageLink>
                   </div>
-                  <p className="text-xs text-[#667487] leading-relaxed">
-                    Reviewing vesting, entity authority, probate records, divorce decrees, and legal descriptions to identify title defects and prepare clear commitment requirements.
-                  </p>
-                  <PageLink page="title-examination"
-                    onFollow={() => onNavigate('title-examination')}
-                    className="mt-2 text-xs font-semibold text-[#2563A6] hover:underline inline-flex items-center gap-1 group"
-                  >
-                    <span>View Title Examination Process</span>
-                    <ArrowRight className="w-3.5 h-3.5 corp-arrow corp-arrow-right" />
-                  </PageLink>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                 <div>
-                  <div className="flex items-center gap-2 font-semibold text-[#142D49] mb-1">
-                    <Search className="w-4 h-4 text-[#2563A6] shrink-0" />
+                  <div className="flex items-center gap-2.5 font-semibold text-[#142D49] mb-1.5">
+                    <span className="w-8 h-8 shrink-0 rounded-lg bg-[#EAF3FB] text-[#2563A6] flex items-center justify-center">
+                      <Search className="w-4 h-4" aria-hidden="true" />
+                    </span>
                     <span>Thorough Research. Organized Findings.</span>
                   </div>
                   <p className="text-[#667487] leading-relaxed">Systematic multi-county research across deed books, docket indices, tax rolls, and plat maps.</p>
                 </div>
                 <div>
-                  <div className="flex items-center gap-2 font-semibold text-[#142D49] mb-1">
-                    <ShieldCheck className="w-4 h-4 text-[#2563A6] shrink-0" />
+                  <div className="flex items-center gap-2.5 font-semibold text-[#142D49] mb-1.5">
+                    <span className="w-8 h-8 shrink-0 rounded-lg bg-[#EAF3FB] text-[#2563A6] flex items-center justify-center">
+                      <ShieldCheck className="w-4 h-4" aria-hidden="true" />
+                    </span>
                     <span>Precision You Can Review With Confidence.</span>
                   </div>
                   <p className="text-[#667487] leading-relaxed">Multi-tier quality verification before every abstract or examination package is released.</p>
