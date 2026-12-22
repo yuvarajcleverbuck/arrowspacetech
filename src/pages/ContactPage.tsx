@@ -5,7 +5,7 @@ import { Breadcrumbs } from '../components/Breadcrumbs';
 import { ContactForm } from '../components/ContactForm';
 import { GlobalPresenceSection } from '../components/GlobalPresenceSection';
 import { PageHero } from '../components/PageHero';
-import { SplashEmblem } from '../components/SplashEmblem';
+import { LogoCircuit } from '../components/LogoCircuit';
 import { HeroReveal, StaggerGrid, StaggerItem } from '../components/MotionPrimitives';
 import { MapPin, Phone, Mail, Clock, Building2, Globe } from 'lucide-react';
 
@@ -28,7 +28,25 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
             eyebrow="Let’s Build What’s Next Together"
             title="Contact Arrowspace Technology"
             text={<p>Get in touch with our AI &amp; Software Consulting Services team, Construction &ndash; Rebar Detailing &amp; Estimation desk, or Property Title Services specialists. We are available for technical consultations, scope reviews, and project kickoff meetings.</p>}
-            aside={<SplashEmblem className="w-full max-w-[16rem] mx-auto h-auto overflow-visible" />}
+            aside={
+              <LogoCircuit
+                badges={[
+                  { x: 62, y: 88, label: 'Call', detail: COMPANY_INFO.phoneDisplay, icon: <Phone className="w-5 h-5" />, href: `tel:${COMPANY_INFO.phoneRaw}` },
+                  { x: 62, y: 252, label: 'Email', detail: COMPANY_INFO.salesEmail, icon: <Mail className="w-5 h-5" />, href: `mailto:${COMPANY_INFO.salesEmail}` },
+                  { x: 418, y: 252, label: 'Hours', detail: 'Mon–Fri, 8–6 EST', icon: <Clock className="w-5 h-5" /> },
+                  {
+                    x: 418,
+                    y: 88,
+                    label: 'Visit',
+                    detail: 'Land O’ Lakes, FL',
+                    icon: <MapPin className="w-5 h-5" />,
+                    from: 'tip',
+                    href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${COMPANY_INFO.headquarters.street}, ${COMPANY_INFO.headquarters.cityStateZip}`)}`,
+                    external: true,
+                  },
+                ]}
+              />
+            }
           />
         </div>
 

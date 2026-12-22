@@ -124,7 +124,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
 
       {/* Main Top Bar */}
       <header className="sticky top-0 z-40 bg-white border-b border-[#E2E8F0] shadow-xs">
-        <div className="max-w-[96rem] mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
+        <div className="max-w-[96rem] min-[1720px]:max-w-[116rem] mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4 min-[1720px]:gap-8">
 
           {/* Zone 1: Brand logo */}
           <PageLink page="home"
@@ -133,9 +133,9 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
             aria-label="Arrowspace Technology Home"
           >
             <img
-              src="/assets/aistudio/image_9f56418d.png"
+              src="/assets/aistudio/arrowspace-logo.png"
               alt="Arrowspace Technology"
-              className="h-9 sm:h-10 w-auto object-contain"
+              className="h-11 sm:h-14 w-auto object-contain"
             />
           </PageLink>
 

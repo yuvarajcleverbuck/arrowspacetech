@@ -29,9 +29,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               aria-label="Arrowspace Technology Home"
             >
               <img
-                src="/assets/aistudio/image_9f56418d.png"
+                src="/assets/aistudio/arrowspace-logo.png"
                 alt="Arrowspace Technology"
-                className="h-10 w-auto object-contain"
+                className="h-12 sm:h-14 w-auto object-contain"
               />
             </PageLink>
 

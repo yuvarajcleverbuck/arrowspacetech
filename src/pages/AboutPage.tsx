@@ -6,7 +6,8 @@ import { GlobalPresenceSection } from '../components/GlobalPresenceSection';
 import { IndustrySwitchboard } from '../components/IndustrySwitchboard';
 import { PageHero } from '../components/PageHero';
 import { QuotePicker } from '../components/QuotePicker';
-import { SplashEmblem } from '../components/SplashEmblem';
+import { LogoCircuit } from '../components/LogoCircuit';
+import { pagePath } from '../routes';
 import {
   COMPANY_INFO,
   IMAGES,
@@ -46,6 +47,7 @@ import {
   Building2,
   Compass,
   CheckCircle,
+  Target,
 } from 'lucide-react';
 
 interface AboutPageProps {
@@ -118,7 +120,23 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onRequestQuote
                 </p>
               </>
             }
-            aside={<SplashEmblem className="w-full max-w-xs mx-auto h-auto overflow-visible" />}
+            aside={
+              <LogoCircuit
+                badges={[
+                  { x: 62, y: 88, label: 'AI & Software', icon: <BrainCircuit className="w-5 h-5" />, href: pagePath('ai-development'), onFollow: () => onNavigate('ai-development') },
+                  { x: 62, y: 252, label: 'Rebar Detailing', icon: <Building2 className="w-5 h-5" />, href: pagePath('rebar-estimation'), onFollow: () => onNavigate('rebar-estimation') },
+                  { x: 418, y: 252, label: 'Property Title', icon: <FileCheck2 className="w-5 h-5" />, href: pagePath('title-abstracting'), onFollow: () => onNavigate('title-abstracting') },
+                  { x: 418, y: 88, label: 'Practical results', icon: <Target className="w-5 h-5" />, from: 'tip' },
+                ]}
+                caption={
+                  <>
+                    <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1">Florida, US</span>
+                    <span aria-hidden="true" className="text-[#67E8F9]">⇄</span>
+                    <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1">Salem, India</span>
+                  </>
+                }
+              />
+            }
           />
         </div>
 
