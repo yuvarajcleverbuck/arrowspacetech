@@ -77,6 +77,8 @@ interface ServiceDoorsProps {
 export const ServiceDoors: React.FC<ServiceDoorsProps> = ({ onNavigate }) => {
   const ref = useRef<HTMLUListElement>(null);
   const videos = useRef<(HTMLVideoElement | null)[]>([]);
+  // the posters are below the first screen, so fetch them only as the visitor gets close
+  const near = useInView(ref, { once: true, margin: '0px 0px 300px 0px' });
   const seen = useInView(ref, { once: true, amount: 'some', margin: '0px 0px -60px 0px' });
   const onScreen = useInView(ref, { amount: 'some' });
   const reduceMotion = useReducedMotion();
@@ -117,7 +119,7 @@ export const ServiceDoors: React.FC<ServiceDoorsProps> = ({ onNavigate }) => {
                 videos.current[idx] = el;
               }}
               src={seen && open ? door.video : undefined}
-              poster={door.poster}
+              poster={near ? door.poster : undefined}
               loop
               muted
               playsInline

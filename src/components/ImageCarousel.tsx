@@ -19,6 +19,11 @@ export const ImageCarousel: React.FC<ImageCarouselProps> = ({ slides, onNavigate
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
   const touchStartX = useRef<number | null>(null);
+  // Fetch a slide's picture only when it is shown, plus the next one once the page has loaded
+  const [pageLoaded, setPageLoaded] = useState(() => document.readyState === 'complete');
+  const fetched = useRef(new Set<number>());
+  fetched.current.add(currentIndex);
+  if (pageLoaded) fetched.current.add((currentIndex + 1) % slides.length);
   const touchEndX = useRef<number | null>(null);
 
   useEffect(() => {
@@ -32,6 +37,13 @@ export const ImageCarousel: React.FC<ImageCarouselProps> = ({ slides, onNavigate
     mediaQuery.addEventListener('change', handleChange);
     return () => mediaQuery.removeEventListener('change', handleChange);
   }, []);
+
+  useEffect(() => {
+    if (pageLoaded) return;
+    const done = () => setPageLoaded(true);
+    window.addEventListener('load', done, { once: true });
+    return () => window.removeEventListener('load', done);
+  }, [pageLoaded]);
 
   const goToNext = useCallback(() => {
     setCurrentIndex((prev) => (prev + 1) % slides.length);
@@ -142,7 +154,7 @@ export const ImageCarousel: React.FC<ImageCarouselProps> = ({ slides, onNavigate
             >
               {!isFailed ? (
                 <img
-                  src={slide.image}
+                  src={fetched.current.has(idx) || Math.abs(idx - currentIndex) === slides.length - 1 && pageLoaded ? slide.image : undefined}
                   alt={slide.alt}
                   referrerPolicy="no-referrer"
                   loading={idx === 0 ? 'eager' : 'lazy'}
